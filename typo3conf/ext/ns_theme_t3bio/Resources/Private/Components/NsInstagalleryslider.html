@@ -1,0 +1,45 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{file2}">
+        <f:then>
+            <f:for each="{file2}" as="img">
+                <f:variable	name="bgimage" value="{f:uri.image(image:'{img}', maxWidth: '1920')}" />
+            </f:for>
+        </f:then>
+        <f:else>
+            <f:variable name="bg_color">{content.backgroundcolor}</f:variable>
+        </f:else>
+    </f:if>
+    <section id="c{data.uid}" class="content-section wow {content.animation} frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')} {f:if(condition: bgimage, then: 'bg-img lozad')}" style="{f:if(condition: '{bg_color}', then: 'background-color: {bg_color}')}; {f:if(condition: '{bgimage}', then: 'background-image: url({bgimage})')}">
+        <div class="container">
+            <div class="social-slider-wrap">
+                <f:if condition="{content.headline}">
+                    <h5 class="slider-title">{content.headline}</h5>
+                </f:if>
+                <f:if condition="{content.slide}">
+                    <div class="social-slider-init owl-carousel">
+                        <f:for each="{content.slide}" as="item" iteration="iterator">
+                            <div class="social-slide">
+                                <f:if condition="{item.image}">
+                                    <div class="overlay-block overlay-bg lozad" data-background-image="{f:uri.image(src: '{item.image}', height:'290c')}">
+                                        <div class="overlay">
+                                            <div class="overlay-icon-link">
+                                                <div class="action-icon">
+                                                    <a href="{f:uri.image(src: '{item.image}')}" data-fancybox="gallery-{data.uid}">
+                                                        <i class="fa {item.icon}"></i>
+                                                    </a>
+                                                    <f:if condition="{item.content}">
+                                                        <p>{item.content}</p>
+                                                    </f:if>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </f:if>
+                            </div>
+                        </f:for>
+                    </div>
+                </f:if>
+            </div>
+        </div>
+    </section>
+</html>

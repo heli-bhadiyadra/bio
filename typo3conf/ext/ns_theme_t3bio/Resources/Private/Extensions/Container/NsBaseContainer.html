@@ -1,0 +1,24 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+	<section id="c{data.uid}" class="frame frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}">
+		<f:if condition="{content.fuidsection}">
+			<f:then>
+				<div class="container-fluid">
+				<f:for each="{children_101}" as="record">
+					<f:format.raw>
+						{record.renderedContent}
+					</f:format.raw>
+				</f:for>
+			</div>
+			</f:then>
+			<f:else>
+				<div class="container">
+				<f:for each="{children_101}" as="record">
+					<f:format.raw>
+						{record.renderedContent}
+					</f:format.raw>
+				</f:for>
+			</div>
+			</f:else>
+		</f:if>
+	</section>
+</html>

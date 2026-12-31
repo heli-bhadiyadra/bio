@@ -1,0 +1,21 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Nitsan\NsGoogleMap\:
+    resource: '../Classes/*'
+
+  Nitsan\NsGoogleMap\EventListener\Setup:
+    tags:
+      - name: event.listener
+        identifier: 'ns-google-map'
+        method: 'executeOnSignal'
+        event: TYPO3\CMS\Core\Package\Event\AfterPackageActivationEvent
+
+  Nitsan\NsGoogleMap\EventListener\BackendUserLogin:
+    tags:
+      - name: event.listener
+        identifier: 'ns-google-map-backend-login'
+        event: TYPO3\CMS\Core\Authentication\Event\AfterUserLoggedInEvent

@@ -1,0 +1,36 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div class="ns-backend-preview">
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_slider"/></h2>
+        <f:if condition="{flexformData.slider}">
+            <div id="nsSlider-{data.uid}" class="ns-slider carousel slide" data-ride="carousel">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <f:for each="{flexformData.slider}" as="item" iteration="iterator">
+                        <li data-target="#nsSlider-{data.uid}" data-slide-to="{iterator.cycle - 1}" class="{f:if(condition: iterator.isFirst, then: 'active')}"></li>
+                    </f:for>
+                </ol>
+                <div class="carousel-inner" role="listbox">
+                    <f:for each="{flexformData.slider}" as="item" iteration="iterator">
+                        <div class="ns-slide item {f:if(condition: iterator.isFirst, then: 'active')}">
+                            <f:if condition="{item.container.image}">
+                                <f:image src="{item.container.image}" alt="{item.container.heading}" class="ns-slide__img" height="500c"/>
+                            </f:if>
+                        <div class="carousel-caption">
+                            <f:if condition="{item.container.heading} && {item.container.subheading}">
+                                <h2><strong>{item.container.heading}</strong> {item.container.subheading}</h2>
+                            </f:if>
+                        </div>
+                        </div>
+                    </f:for>
+                </div>
+                <!-- Controls -->
+                <a class="left carousel-control" href="#nsSlider-{data.uid}" role="button" data-slide="prev">
+                    <span class="fa fa-angle-left" aria-hidden="true"></span>
+                </a>
+                <a class="right carousel-control" href="#nsSlider-{data.uid}" role="button" data-slide="next">
+                    <span class="fa fa-angle-right" aria-hidden="true"></span>
+                </a>
+            </div>
+        </f:if>
+    </div>
+</html>

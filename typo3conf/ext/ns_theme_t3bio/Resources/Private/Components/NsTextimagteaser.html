@@ -1,0 +1,24 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{image}">
+        <f:then>
+            <f:for each="{image}" as="img">
+                <f:variable	name="bgimage" value="{f:uri.image(image:'{img}', maxWidth: '1920')}" />
+            </f:for>	
+        </f:then>
+        <f:else>
+            <f:variable name="bg_color">{content.backgroundcolor}</f:variable>
+        </f:else>
+    </f:if>
+    <section id="c{data.uid}" class="content-section frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')} {f:if(condition: bgimage, then: 'bg-img lozad')}" data-background-image="{bgimage}" style="{f:if(condition: bg_color, then: ' background-color:{bg_color}')}">
+        <div class="container">
+            <div class="title-with-text wow {content.animation}">
+                <f:if condition="{content.image}">
+                    <div class="profile-pic lozad" data-background-image="{f:uri.image(image: '{media.0}', width: '128c', height: '128c')}"></div>
+                </f:if>
+                <f:if condition="{content.content}">
+                    <f:format.html>{content.content}</f:format.html>
+                </f:if>
+            </div>
+        </div>
+    </section>
+</html>

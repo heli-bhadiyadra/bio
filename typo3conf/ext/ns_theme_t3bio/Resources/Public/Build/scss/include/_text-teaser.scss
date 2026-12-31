@@ -1,0 +1,67 @@
+/****************************************************************************
+ * Text Teaser Element
+ ***************************************************************************/
+.text-teaser-block {
+  @include flexbox();
+  @include flex-direction(column);
+  @include justify-content(flex-end);
+  min-height: 300px;
+  padding: 30px 20px 50px;
+  position: relative;
+  text-align: left;
+
+
+  .text-teaser-content {
+    color: $white;
+
+    h4 {
+      @extend %fontsize24;
+      color: inherit;
+      font-weight: $bold-weight;
+      margin-bottom: 25px;
+
+      a {
+        color: inherit;
+        font-weight: $light-weight;
+
+        &:hover {
+          color: $tumblr-color;
+        }
+      }
+    }
+
+    p {
+      color: inherit;
+
+      a {
+        color: inherit;
+
+        &:hover {
+          color: $tumblr-color;
+        }
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(sm) { 
+  .text-teaser-block { 
+    height: 100%;
+  }
+}
+
+@include media-breakpoint-up(md) {
+  .text-teaser-block {
+    min-height: 440px;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .text-teaser-block {
+    padding: 50px 50px 40px;
+
+    h4 {
+      margin-bottom: 40px;
+    }
+  }
+}

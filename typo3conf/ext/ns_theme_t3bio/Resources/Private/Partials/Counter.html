@@ -1,0 +1,39 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{content.counter}">
+        <div class="two-col-content">
+            <div class="two-col-content-data">
+                <f:if condition="{content.content}">
+                    <f:format.html>{content.content}</f:format.html>
+                </f:if>
+                <f:if condition="{content.counter}">
+                    <div class="row justify-content-center">
+                        <f:for each="{content.counter}" as="item" iteration="iterator">
+                            {f:variable(name: 'datadelay', value: '{iterator.cycle * 0.1}')}
+                            <div class="col-md-6 col-sm-4 col-6 col-xl-4">
+                                <div class="social-action-block wow {content.counteranimation}" data-wow-delay="{datadelay}s">
+                                    <f:if condition="{item.icon}">
+                                        <div class="social-action-icon">
+                                            <i class="far {item.icon}"></i>
+                                        </div>
+                                    </f:if>
+                                    <div class="animation-counter-box count-block" data-ll-item-delay="0" data-number-format="(ddd).ddd">
+                                        <div class="animation-counter">
+                                            <f:if condition="{item.number}">
+                                                <h3 class="animation-counter-number">
+                                                    <span class="animation-counter-odometer odometer odometer-auto-theme" data-to="{item.number}"></span>
+                                                </h3>
+                                            </f:if>
+                                            <f:if condition="{item.headline}">
+                                                <h4 class="animation-counter-text">{item.headline}</h4>
+                                            </f:if>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </f:for>
+                    </div>
+                </f:if>
+            </div>
+        </div>
+    </f:if>
+</html>

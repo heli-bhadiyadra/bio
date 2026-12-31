@@ -1,0 +1,20 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div class="ns-backend-preview">
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_contact"/></h2>
+        <f:if condition="{flexformData.contact}">
+            <div class="row row-no-gutters">
+                <f:for each="{flexformData.contact}" as="item" iteration="iterator">
+                    <div class="col-sm-6 col-md-4 ">
+                        <div class="contact-teaser {item.container.color}">
+                            <div class="contact-teaser__content">
+                                <f:if condition="{item.container.content}">
+                                    <f:format.raw>{item.container.content}</f:format.raw>
+                                </f:if>
+                            </div>
+                        </div>
+                    </div>
+                </f:for>
+            </div>
+        </f:if>
+    </div>
+</html>

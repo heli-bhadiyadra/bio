@@ -1,0 +1,52 @@
+.boxed-view {
+  background-color: $gray-color;
+  overflow-x: hidden;
+
+  body {
+    position: relative;
+  }
+}
+
+@include media-breakpoint-up(xl) {
+  .boxed-view {
+    body {
+      margin: 0 4%;
+      overflow-x: hidden;
+    }
+
+    header.page,
+    .navigation,
+    .header-main__search-wrap {
+      margin: 0 auto;
+      width: 92%;
+    }
+  }
+}
+
+@media (min-width: 1400px) {
+  .boxed-view {
+    body {
+      margin: 0 10%;
+    }
+
+    header.page,
+    .navigation,
+    .header-main__search-wrap {
+      width: 80%;
+    }
+  }
+}
+
+@media (min-width: 1920px) {
+  .boxed-view {
+    body {
+      margin: 0 15%;
+    }
+
+    header.page,
+    .navigation,
+    .header-main__search-wrap {
+      width: 70%;
+    }
+  }
+}

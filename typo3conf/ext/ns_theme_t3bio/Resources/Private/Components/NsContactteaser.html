@@ -1,0 +1,30 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{image}">
+        <f:variable name="contactTeaserImg" value="{f:uri.image(image: '{image.0}', maxWidth: '880')}" />
+    </f:if>
+
+    <section class="contact-section d-flex align-items-center lozad frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}" data-background-image="{f:if(condition: '{contactTeaserImg}', then: '{contactTeaserImg}')}" {f:if(condition: content.backgroundcolor, then: "style='background-color: {content.backgroundcolor}'")}>
+        <div class="container">
+            <div class="promote-brand wow {content.animation}">
+                <f:if condition="{content.heading}">
+                    <h3>
+                        {content.heading}
+                        <f:if condition="{content.subheading}">
+                            <span>{content.subheading}</span>
+                        </f:if>
+                    </h3>
+                </f:if>
+                <div class="promote-content">
+                    <f:if condition="{content.content}">
+                        <f:format.html>{content.content}</f:format.html>
+                    </f:if>
+                </div>
+                <f:if condition="{content.buttontext} && {content.buttonlink}">
+                    <f:link.typolink class="btn" parameter="{content.buttonlink}">
+                        {content.buttontext}
+                    </f:link.typolink>
+                </f:if>
+            </div>
+        </div>
+    </section>
+</html>

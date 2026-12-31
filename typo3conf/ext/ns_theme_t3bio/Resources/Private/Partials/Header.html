@@ -1,0 +1,114 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <!-- Navigation -->
+    <header class="page headroom">
+        <div class="container-fluid">
+            <div class="header-main overlay-menu d-flex align-items-center justify-content-between {f:if(condition: '{settings.childSettings.reverseHeader} == 1', then: 'flex-row-reverse')}">
+                <div class="brand-logo">
+                    <f:link.page pageUid="{f:cObject(typoscriptObjectPath: 'lib.rootPageId')}" class="navbar-brand">
+                        <f:if condition="{settings.logo}">
+                            <f:image src="{settings.logo}" alt="logo" class="desktop-logo"  absolute="1"/>
+                        </f:if>
+                       
+                    </f:link.page>
+                </div>
+                <div class="header-main__action">
+                    <a href="javascript:;" class="search-trigger">
+                        <em class="fa fa-search"></em>
+                    </a>
+                    <div class="menu-trigger">
+                        <div class="bars"></div>
+                        <div class="bars"></div>
+                        <div class="bars"></div>
+                    </div>
+                </div>
+                <div class="navigation ">
+                    <div class="container">
+                        <nav class="text-center d-flex align-items-center justify-content-center">
+                            <ul class="menu-item">
+                                <f:render section="MainMenu" arguments="{MainMenu: MainMenu}" />
+                                <f:if condition="{settings.childSettings.disabledLanguage} == 0">
+                                    <li class="language">      
+                                        <f:for each="{languages}" as="language" iteration="i">
+                                            <f:variable name="flag"><f:format.case mode="upper">{language.twoLetterIsoCode}</f:format.case></f:variable>
+                                            <f:if condition="{language.twoLetterIsoCode} == 'en'">
+                                                <f:then>
+                                                    <f:variable name="flag" value="en-us-gb" />
+                                                </f:then>
+                                            </f:if>
+                                            <f:link.typolink parameter="{language.link}" target="_self">
+                                                <img src="/fileadmin/ns_theme_t3bio/{language.twoLetterIsoCode}.png" alt="language flag" >
+                                            </f:link.typolink>
+                                        </f:for>
+                                    </li>
+                                </f:if>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="header-main__search-wrap">
+        <div class="header-main__search-form" >
+            <f:cObject typoscriptObjectPath="lib.ke_search" data="data" />
+        </div>
+    </div>
+    <f:section name="MainMenu">
+        <f:if condition="{MainMenu}">
+        
+                <f:for each="{MainMenu}" as="item">
+                    <f:if condition="{item.spacer}">
+                        <f:then>
+                            
+                        </f:then>
+                        <f:else>
+                            <li class="has-sub-menu {f:if(condition: item.current, then:' active')} {f:if(condition: '{item.children} && {item.active}' , then:'active')}">
+                                <a href="{item.link}" id="nav-item-{item.data.uid}" {f:if(condition: item.target, then: ' target="{item.target}"')} title="{item.title}"{f:if(condition: item.children, then:' aria-haspopup="true" aria-expanded="false"')}>
+                                    {item.title}
+                                </a>
+                                <f:if condition="{item.children}">
+                                    <div class="nav-arrow"><i class="fa fa-angle-right"></i> </div>
+                                    <ul class="submenu" aria-labelledby="nav-item-{item.data.uid}">
+                                        <f:for each="{item.children}" as="child">
+                                            <f:if condition="{child.spacer}">
+                                                <f:then>
+                                                    <li class="dropdown-divider"></li>
+                                                </f:then>
+                                                <f:else>
+                                                    <li>
+                                                        <a href="{child.link}" class="" title="{child.title}">
+                                                            {child.title}
+                                                        </a>
+                                                        <f:if condition="{child.children}">
+                                                            <div class="nav-arrow"><i class="fa fa-angle-right"></i> </div>
+                                                            <ul class="submenu">
+                                                                <f:for each="{child.children}" as="child">
+                                                                    <f:if condition="{child.spacer}">
+                                                                        <f:then>
+                                                                            <li class="dropdown-divider"></li>
+                                                                        </f:then>
+                                                                        <f:else>
+                                                                            <li class="{f:if(condition: child.active, then:' active')}">
+                                                                                <a href="{child.link}" class="" title="{child.title}">
+                                                                                    {child.title}
+                                                                                </a>
+                                                                            </li>
+                                                                        </f:else>
+                                                                    </f:if>
+                                                                </f:for>
+                                                            </ul>
+                                                        </f:if>
+                                                    </li>
+                                                </f:else>
+                                            </f:if>
+                                        </f:for>
+                                    </ul>
+                                </f:if>
+                            </li>
+                        </f:else>
+                    </f:if>
+                </f:for>
+        
+        </f:if>
+    </f:section>
+</html>

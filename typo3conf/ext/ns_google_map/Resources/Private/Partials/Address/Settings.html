@@ -1,0 +1,722 @@
+{namespace nsgooglemap=Nitsan\NsGoogleMap\ViewHelpers}
+<nsgooglemap:script>
+setTimeout(() => {
+    (function ($, window, document, undefined) {
+    $(function () {
+    var ROADMAP = new google.maps.StyledMapType([
+
+          ]);
+    var ExpressRoute = new google.maps.StyledMapType(
+        [{
+            "featureType": "water",
+            "elementType": "geometry",
+            "stylers": [{
+                "color": "#808080"
+            }, {
+                "lightness": -32
+            }]
+        }, {
+            "featureType": "landscape",
+            "stylers": [{
+                "color": "#808080"
+            }]
+        }, {
+            "featureType": "poi",
+            "elementType": "geometry",
+            "stylers": [{
+                "color": "#808080"
+            }, {
+                "lightness": -14
+            }]
+        }, {
+            "featureType": "administrative",
+            "elementType": "geometry.stroke",
+            "stylers": [{
+                "color": "#808080"
+            }, {
+                "lightness": 32
+            }]
+        }, {
+            "featureType": "road",
+            "elementType": "geometry.fill",
+            "stylers": [{
+                "lightness": 11
+            }, {
+                "color": "#e69b24"
+            }]
+        }, {
+            "featureType": "road",
+            "elementType": "geometry.stroke",
+            "stylers": [{
+                "color": "#ebbc63"
+            }, {
+                "lightness": 11
+            }]
+        }, {
+            "elementType": "labels.icon",
+            "stylers": [{
+                "hue": "#ff0000"
+            }]
+        }, {
+            "elementType": "labels.text.fill",
+            "stylers": [{
+                "saturation": -100
+            }]
+        }, {
+            "featureType": "transit",
+            "elementType": "geometry",
+            "stylers": [{
+                "saturation": -100
+            }]
+        }]);
+    var DARKBLUEPOWER = new google.maps.StyledMapType(
+        [{
+            "stylers": [{
+                "hue": "#00eeff"
+            }, {
+                "invert_lightness": true
+            }]
+        }, {
+            "featureType": "road",
+            "stylers": [{
+                "hue": "#ff6e00"
+            }, {
+                "gamma": 2
+            }, {
+                "lightness": -11
+            }]
+        }, {
+            "featureType": "water",
+            "stylers": [{
+                "hue": "#0099ff"
+            }, {
+                "saturation": 100
+            }, {
+                "lightness": -83
+            }, {
+                "gamma": 1.96
+            }]
+        }]);
+    var Energy = new google.maps.StyledMapType([{
+        "featureType": "water",
+        "stylers": [{
+            "invert_lightness": true
+        }, {
+            "lightness": -26
+        }]
+    }, {
+        "featureType": "landscape",
+        "elementType": "geometry",
+        "stylers": [{
+            "color": "#80a2b7"
+        }, {
+            "lightness": -76
+        }, {
+            "saturation": 59
+        }]
+    }, {
+        "featureType": "poi",
+        "stylers": [{
+            "visibility": "off"
+        }]
+    }, {
+        "featureType": "transit",
+        "stylers": [{
+            "visibility": "off"
+        }]
+    }, {
+        "featureType": "road",
+        "elementType": "geometry.fill",
+        "stylers": [{
+            "lightness": 9
+        }, {
+            "color": "#80aedf"
+        }]
+    }, {
+        "featureType": "road",
+        "elementType": "geometry.stroke",
+        "stylers": [{
+            "color": "#80aedf"
+        }, {
+            "lightness": 41
+        }, {
+            "weight": 0.7
+        }]
+    }, {
+        "elementType": "labels.text.fill"
+    }, {
+        "elementType": "labels.text.stroke",
+        "stylers": [{
+            "color": "#80aedf"
+        }, {
+            "weight": 1.9
+        }, {
+            "lightness": 1
+        }]
+    }, {
+        "featureType": "administrative",
+        "elementType": "geometry.fill",
+        "stylers": [{
+            "color": "#80b1ff"
+        }, {
+            "lightness": -78
+        }, {
+            "saturation": -67
+        }]
+    }, {
+        "elementType": "labels.icon",
+        "stylers": [{
+            "hue": "#007fff"
+        }]
+    }]);
+    var UltraLight = new google.maps.StyledMapType(
+        [{
+            "featureType": "water",
+            "stylers": [{
+                "color": "#eeeeee"
+            }]
+        }, {
+            "featureType": "landscape",
+            "stylers": [{
+                "color": "#dddddd"
+            }]
+        }, {
+            "featureType": "road",
+            "elementType": "geometry",
+            "stylers": [{
+                "color": "#808080"
+            }]
+        }, {
+            "featureType": "poi",
+            "stylers": [{
+                "weight": 0.1
+            }, {
+                "color": "#cccccc"
+            }]
+        }, {
+            "featureType": "road",
+            "elementType": "labels.icon",
+            "stylers": [{
+                "visibility": "off"
+            }]
+        }, {}, {}]);
+    var GreenSerenity = new google.maps.StyledMapType(
+        [{
+            "stylers": [{
+                "hue": "#00ff19"
+            }]
+        }, {
+            "featureType": "water",
+            "stylers": [{
+                "hue": "#00ccff"
+            }]
+        }]);
+    var BlackAndWhite = new google.maps.StyledMapType(
+        [{
+            "featureType": "water",
+            "elementType": "geometry",
+            "stylers": [{
+                "saturation": -100
+            }, {
+                "lightness": 100
+            }]
+        }, {
+            "featureType": "landscape",
+            "elementType": "geometry.fill",
+            "stylers": [{
+                "color": "#808080"
+            }, {
+                "lightness": -75
+            }]
+        }, {
+            "featureType": "poi",
+            "elementType": "geometry",
+            "stylers": [{
+                "visibility": "off"
+            }]
+        }, {
+            "featureType": "road",
+            "elementType": "geometry",
+            "stylers": [{
+                "color": "#808080"
+            }, {
+                "lightness": 32
+            }]
+        }, {
+            "featureType": "transit.line",
+            "elementType": "geometry",
+            "stylers": [{
+                "color": "#808080"
+            }, {
+                "lightness": 41
+            }]
+        }, {
+            "featureType": "administrative",
+            "elementType": "geometry",
+            "stylers": [{
+                "visibility": "off"
+            }]
+        }, {
+            "elementType": "labels.text.fill",
+            "stylers": [{
+                "color": "#808080"
+            }, {
+                "lightness": -100
+            }]
+        }, {
+            "elementType": "labels.text.stroke",
+            "stylers": [{
+                "color": "#808080"
+            }, {
+                "lightness": 100
+            }]
+        }, {
+            "elementType": "labels.icon",
+            "stylers": [{
+                "saturation": -100
+            }, {
+                "lightness": 13
+            }, {
+                "gamma": 0.41
+            }]
+        }]);
+    var theme;
+     var selMap = document.getElementById('gmaptheme').value;
+        switch (selMap) {
+            case 'ExpressRoute':
+                    theme = ExpressRoute;
+                break;
+            case 'DarkBluePower':
+                    theme = DARKBLUEPOWER;
+                break;
+            case 'Energy':
+                    theme = Energy;
+                break;
+            case 'UltraLight':
+                    theme = UltraLight;
+                break;
+            case 'GreenSerenity':
+                theme = GreenSerenity;
+                break;
+            case 'BlackAndWhite':
+                theme = BlackAndWhite;
+                break;
+            case 'default':
+                  theme = ROADMAP;
+                break;
+            default:
+                theme = ROADMAP;
+        }
+
+    var googlemap = new Object();
+    <f:variable name="iconBase">{f:uri.resource(path:'Images/', extensionName: 'NsGoogleMap')}</f:variable>
+    <f:variable name="default">{f:uri.resource(path:'Images/Circle.png', extensionName: 'NsGoogleMap')}</f:variable>
+    <f:variable name="people">{f:uri.resource(path:'Images/People.png', extensionName: 'NsGoogleMap')}</f:variable>
+    <f:variable name="message">{f:uri.resource(path:'Images/Message.png', extensionName: 'NsGoogleMap')}</f:variable>
+    <f:variable name="heart">{f:uri.resource(path:'Images/Heart.png', extensionName: 'NsGoogleMap')}</f:variable>
+   <f:variable name="placeIcon">{f:uri.resource(path:'Images/pin.png', extensionName: 'NsGoogleMap')}</f:variable>
+    googlemap.iconBase = "{iconBase}";
+    googlemap.placeIcon = "{placeIcon}";
+    googlemap.default = "{default}";
+    googlemap.people = "{people}";
+    googlemap.message = "{message}";
+    googlemap.heart= "{heart}";
+    googlemap.zoomTypes = new Array(google.maps.ZoomControlStyle.DEFAULT,
+    google.maps.ZoomControlStyle.SMALL,
+    google.maps.ZoomControlStyle.LARGE);
+
+    googlemap.defaultMapTypes = new Array(google.maps.MapTypeId.ROADMAP,
+    google.maps.MapTypeId.SATELLITE,
+    google.maps.MapTypeId.HYBRID,
+    google.maps.MapTypeId.TERRAIN);
+    googlemap.theme = theme;
+    googlemap.mapSettings = <f:format.raw>{</f:format.raw>
+    id: 'map_' + {data.uid},
+    <f:if condition="{settings.width} ==''">
+        <f:then>
+            width: '900px',
+        </f:then>
+        <f:else>
+            width : '{settings.width}',
+        </f:else>
+    </f:if>
+    <f:if condition="{settings.height} == ''">
+        <f:then>
+            height : '500px',
+        </f:then>
+        <f:else>
+            height : '{settings.height}',
+        </f:else>
+    </f:if>
+    zoom: {f:if(condition:"{settings.zoom}", then:"{settings.zoom}", else:"0")},
+    <f:if condition="{settings.scrollzoom}">
+        <f:then>
+            scrollwheel: "true",
+        </f:then>
+        <f:else>
+            scrollwheel:'false',
+        </f:else>
+    </f:if>
+
+    draggable: {f:if(condition:"{settings.draggable}", then:"true", else:"false")},
+    doubleClickZoom: {f:if(condition:"{settings.doubleclickzoom}", then:"false", else:"true")},
+
+    markerLabel:{settings.label},
+    markerOpacity : {settings.opacity},
+    markerCluster: {f:if(condition:"{settings.markercluster}", then:"1", else:"0")},
+    markerClusterZoom: {f:if(condition:"{settings.zoom} != ''", then:"{settings.zoom}", else:"null")},
+    markerClusterZoomLevel: {f:if(condition:"{settings.maxzoomlevel} != ''", then:"{settings.maxzoomlevel}", else:"null")},
+    markerClusterSize: {f:if(condition:"{settings.gridsize} != ''", then:"{settings.gridsize}", else:"null")},
+    <f:if condition="{settings.markercluster}">
+        <f:then>
+            markerClusterStyle: <f:format.raw>{f:if(condition: '{settings.styles}', then: '{settings.styles}', else: '0')}</f:format.raw>,
+        </f:then>
+        <f:else>
+            markerClusterStyle: null,
+        </f:else>
+    </f:if>
+    defaultType: '{settings.defaulttype}',
+    mapTypeControl: {f:if(condition:"{settings.mapcontrol}", then:"true", else:"false")},
+    <f:if condition="{settings.mapcontrol}">
+    mapTypeControlOptions: {
+        style: google.maps.MapTypeControlStyle.<f:format.html parseFuncTSPath="lib.parseFunc">{settings.controlstyle}</f:format.html>,
+        position: google.maps.ControlPosition.<f:format.html parseFuncTSPath="lib.parseFunc">{settings.mapcontrolposition}</f:format.html>,
+        mapTypeIds: [<f:for each="{maptypes}" as="map">{map}</f:for>]
+    },
+    </f:if>
+    zoomControl: {f:if(condition:"{settings.zoomcontrol}", then:"true", else:"false")},
+    <f:if condition="{settings.zoomcontrol}">
+    zoomControlOptions: {
+        position: google.maps.ControlPosition.<f:format.raw>{settings.zoomcontrolposition}</f:format.raw>
+    },
+    </f:if>
+    scaleControl: {f:if(condition:"{settings.scalecontrol}", then:"true", else:"false")},
+    streetViewControl: {f:if(condition:"{settings.streetviewcontrol}", then:"true", else:"false")},
+    <f:if condition="{settings.streetviewcontrol}">
+    streetViewControlOptions: {
+        position: google.maps.ControlPosition.<f:format.raw>{settings.streetcontrolposition}</f:format.raw>
+    },
+    </f:if>
+    fullscreenControl: {f:if(condition:"{settings.fullscreencontrol}", then:"true", else:"false")},
+    <f:if condition="{settings.fullscreencontrol}">
+    fullscreenControlOptions: {
+        position: google.maps.ControlPosition.<f:format.raw>{settings.screencontrolposition}</f:format.raw>
+    },
+    </f:if>
+
+    defaultZoom: 11
+    <f:format.raw>}</f:format.raw>
+    googlemap.mapSettings.mapTypes = new Array();
+    <f:for each="{maptypes}" as="type" iteration="i">
+        googlemap.mapSettings.mapTypes[{i.index}] = googlemap.defaultMapTypes['{type}'];
+    </f:for>
+
+    googlemap.locations = new Array();
+    <f:for each="{locations}" as="address" iteration="i">
+
+        googlemap.locations[{i.index}]  = <f:format.raw>{</f:format.raw>
+        uid: {address.uid},
+        icon: '<nsgooglemap:escape><f:if condition="{address.markerImage}"><f:uri.image image="{address.markerImage}" /></f:if></nsgooglemap:escape>',
+        title: '<nsgooglemap:escape>{address.title}</nsgooglemap:escape>',
+        latitude: {address.latitude -> f:format.number(decimals:6, thousandsSeparator:'')},
+        longitude: {address.longitude -> f:format.number(decimals:6, thousandsSeparator:'')},
+        address: '<nsgooglemap:escape>{address.address}</nsgooglemap:escape>',
+        infoWindowContent: '<f:format.raw><nsgooglemap:escape><f:render partial="Address/InfoWindow" arguments="{_all}" /></nsgooglemap:escape></f:format.raw>',
+        infoWindowLink: {f:if(condition:"{address.maplink}", then:"1", else:"0")},
+        openByClick: {f:if(condition:"{address.openByClick}", then:"1", else:"0")},
+        closeByClick: {f:if(condition:"{address.closeByClick}", then:"1", else:"0")},
+        opened: {f:if(condition:"{address.opened}", then:"1", else:"0")},
+        position: new google.maps.LatLng({address.latitude -> f:format.number(decimals:6, thousandsSeparator:'')}, {address.longitude -> f:format.number(decimals:6, thousandsSeparator:'')}),
+        <f:format.raw>}</f:format.raw>
+    </f:for>
+
+    <f:if condition="{settings.autocomplatelocation}==1">
+        var autocompleteField = 'rdus_src_'+googlemap.mapSettings.id;
+        google.maps.event.addDomListener(window, 'load', initialize(autocompleteField));
+    </f:if>
+
+    <f:if condition="{settings.allowcurrentlocation}==1">
+        var id = 'rdus_src_'+googlemap.mapSettings.id;
+        $('#location_' + googlemap.mapSettings.id).click(function(){
+            navigator.geolocation.getCurrentPosition(function (position) {
+
+              var xhttp = new XMLHttpRequest();
+                xhttp.onreadystatechange = function () {
+                if (this.readyState == 4 && this.status == 200) {
+                    var address = JSON.parse(this.responseText)
+                    document.getElementById(id).value = address.results[3].formatted_address;
+                }
+            };
+            xhttp.open("GET", "https://maps.googleapis.com/maps/api/geocode/json?latlng="+position.coords.latitude+","+ position.coords.longitude+"&key=<f:format.raw>{settings.apiKey}</f:format.raw>", true);
+            xhttp.send();
+
+        });
+    });
+    </f:if>
+    <f:if condition="{settings.radiussearch}==2">
+    $('#rcd_form_'+googlemap.mapSettings.id).submit(function(event){
+        event.preventDefault();
+        var nodata = document.getElementById("nodata");
+        nodata.style.display = "none";
+
+        var map = new google.maps.Map(document.getElementById(googlemap.mapSettings.id), {
+            zoom: googlemap.mapSettings.zoom,
+            center: new google.maps.LatLng(28.704, 77.25),
+            mapTypeId: googlemap.defaultMapTypes[googlemap.mapSettings.defaultType],
+            scrollwheel: googlemap.mapSettings.scrollZoom,
+            draggable: googlemap.mapSettings.draggable,
+            disableDoubleClickZoom: googlemap.mapSettings.doubleClickZoom,
+            mapTypeControl: googlemap.mapSettings.mapTypeControl,
+            zoomControl: googlemap.mapSettings.zoomControl,
+        });
+
+        if(googlemap.defaultMapTypes[googlemap.mapSettings.defaultType] == undefined){
+            map.mapTypes.set('styled_map', googlemap.theme);
+            map.setMapTypeId('styled_map');
+        }
+
+        let formData =$(this).serialize();
+        let url =  $(this).attr('action');
+            $.ajax({
+              method: 'post',
+              url: url,
+              data: formData,
+              dataType: 'json',
+              success: function(response) {
+                if(response != ''){
+                    var bounds = new google.maps.LatLngBounds();
+                    const locations = response;
+                    var marker, i;
+                    let markers = [];
+                    if(locations){
+                        for (i = 0; i < locations.length; i++) {
+                            var markerOptions = {
+                                position: new google.maps.LatLng(locations[i][1], locations[i][2]),
+                                map: map,
+                                opacity: googlemap.mapSettings.markerOpacity
+                            };
+                            var markerImageUrl = locations[i][5];
+                            if (typeof markerImageUrl === 'string' && markerImageUrl.trim() !== '') {
+                                markerOptions.icon = {
+                                    url: markerImageUrl,
+                                    size: new google.maps.Size(50, 50),
+                                    origin: new google.maps.Point(0, 0),
+                                    scaledSize: new google.maps.Size(50, 50)
+                                };
+                            }
+                            marker = new google.maps.Marker(markerOptions);
+
+                            markers.push(marker);
+                            bounds.extend(marker.position);
+                            google.maps.event.addListener(marker, 'click', (function (marker, i) {
+                                return function () {
+                                    infowindow.setContent(
+                                        ' <div class="info-window">'+
+                                        '<div class="title">'+
+                                          '<b> <f:format.raw>'+locations[i][0]+' </f:format.raw></b>'+
+                                        '</div>'+
+                                        '<div class="address"><f:format.raw>'+locations[i][3]+' </f:format.raw></div>'+
+                                    '</div>' );
+                                    infowindow.open(map, marker);
+                                }
+                            })(marker, i));
+                        }
+                        map.fitBounds(bounds);
+
+                        var listener = google.maps.event.addListener(map, "idle", function () {
+                            map.setZoom(9);
+                            google.maps.event.removeListener(listener);
+                        });
+
+                        $('#sidebar_'+googlemap.mapSettings.id).html("");
+                    }
+
+                   <f:if condition="{settings.showresultsidebar}==1">
+    if(locations){
+        $('#sidebar_'+googlemap.mapSettings.id).removeClass('d-none');
+        $html = '';
+        for (let i = 0; i < locations.length; i++) {
+
+            $html += '<div class="map-add" data-markerid='+i+'>';
+            
+            // Only add title div with image if image exists
+            if(locations[i][6] && locations[i][6] != '' && locations[i][6] != null) {
+                $html += '<div class="title">'+
+                            '<img class="profile-avatar" src="'+locations[i][6]+'">'+
+                            '<b>'+locations[i][0]+'</b>'+
+                         '</div>';
+            } else {
+                $html += '<div class="title">'+
+                            '<b>'+locations[i][0]+'</b>'+
+                         '</div>';
+            }
+            
+            $html += '<div class="address">'+locations[i][3]+'</div>'+
+                     '<div class="contact"><f:format.raw>'+locations[i][7]+' </f:format.raw></div>'+
+                     '<div class="more-info"><f:format.raw>'+locations[i][8]+' </f:format.raw></div>'+
+                         
+                     '</div>';
+
+        }
+        $($html).appendTo('#sidebar_'+googlemap.mapSettings.id).fadeIn();
+
+        $('.map-add').click(function() {
+            infowindow.close();
+            var addID = $(this).attr('data-markerid');
+            google.maps.event.trigger(markers[addID], 'click');
+            map.setZoom(1);
+            map.setCenter(markers[addID].getPosition());
+        });
+    }
+</f:if>
+                }else{
+                    $('#sidebar_'+googlemap.mapSettings.id).html("");
+                    nodata.style.display = "block";
+                }
+              }
+            });
+    });
+    </f:if>
+    <f:if condition="{settings.enableGdpr} == '1' || {constant.enableGdpr} == '1'">
+        <f:then>
+            attachEvents();
+            function activateVideos(cookieValue,flag) {
+                const iframes = document.querySelectorAll('.ns_google-map-gdpr__notice');
+                document.cookie = cookieValue+"=1";
+
+                iframes.forEach((iframe) => {
+                  if(flag == 1){
+                    if(cookieValue == iframe.id){
+                      document.getElementById("map_"+cookieValue).style.display = "block";
+                      document.getElementById(cookieValue).style.display = "none";
+                      var $element = jQuery("#" + googlemap.mapSettings.id);
+                        $element.nsgooglemap(googlemap);
+                        if(googlemap.mapSettings.width.indexOf('%') != -1) {
+                            $(window).resize(function() {
+                                $element.trigger('mapresize');
+                            });
+                        }
+                    }
+                  } else if(flag == 0) {
+                    if(cookieValue == iframe.id){
+                      document.getElementById("map_"+cookieValue).style.display = "block";
+                      document.getElementById(cookieValue).style.display = "none";
+                      var $element = jQuery("#" + googlemap.mapSettings.id);
+                        $element.nsgooglemap(googlemap);
+                        if(googlemap.mapSettings.width.indexOf('%') != -1) {
+                            $(window).resize(function() {
+                                $element.trigger('mapresize');
+                            });
+                        }
+                    } else if(cookieValue == 'agreeToAll'){
+                      const allMaps = document.getElementsByClassName('map-block');
+                      var allNotice = document.getElementsByClassName('ns_google-map-gdpr__notice ns_google-map-gdpr__notice-bg-img');
+                      var result = Object.values(allNotice);
+                      result.forEach((myNotice) => {
+                        myNotice.style.display = "none";
+                      });
+                      var $element = jQuery("#" + googlemap.mapSettings.id);
+                        $element.nsgooglemap(googlemap);
+                        if(googlemap.mapSettings.width.indexOf('%') != -1) {
+                            $(window).resize(function() {
+                                $element.trigger('mapresize');
+                            });
+                        }
+                    }
+                  } else {
+                    const allMaps = document.getElementsByClassName('map-block');
+                    var allNotice = document.getElementsByClassName('ns_google-map-gdpr__notice ns_google-map-gdpr__notice-bg-img');
+                    var result = Object.values(allNotice);
+                    result.forEach((myNotice) => {
+                    myNotice.style.display = "none";
+                    });
+                    var $element = jQuery("#" + googlemap.mapSettings.id);
+                    $element.nsgooglemap(googlemap);
+                    if(googlemap.mapSettings.width.indexOf('%') != -1) {
+                        $(window).resize(function() {
+                            $element.trigger('mapresize');
+                        });
+                    }
+                  }
+                });
+              }
+
+            function attachEvents() {
+                const agreeToAll = document.querySelectorAll('.agreeToAll');
+                agreeToAll.forEach((noticesBlock) => {
+                  var cookieCheck = getCookie('agreeToAll');
+                  if(cookieCheck != 1){
+                    noticesBlock.addEventListener('click', (event) => {
+                      activateVideos('agreeToAll',0);
+                      event.preventDefault();
+                    });
+                  } else {
+                    activateVideos('agreeToAll',3);
+                  }
+                });
+
+                const noticesBlocks = document.querySelectorAll('.ns_google-map-gdpr__notice-btn');
+                noticesBlocks.forEach((noticesBlock) => {
+                  var cookieCheck = getCookie(noticesBlock.closest('.ns_google-map-gdpr__notice').id);
+                  if(cookieCheck != 1){
+                    noticesBlock.addEventListener('click', (event) => {
+                      activateVideos(noticesBlock.closest('.ns_google-map-gdpr__notice').id,0);
+                      event.preventDefault();
+                    });
+                  } else {
+                    activateVideos(noticesBlock.closest('.ns_google-map-gdpr__notice').id,1);
+                  }
+                });
+              }
+        </f:then>
+        <f:else>
+            var myId = googlemap.mapSettings.id;
+            if(document.getElementById('accept_'+myId.split('_')[1])){
+                document.getElementById('accept_'+myId.split('_')[1]).style.display = "none";
+            }
+            var $element = jQuery("#" + googlemap.mapSettings.id);
+            $element.nsgooglemap(googlemap);
+            if(googlemap.mapSettings.width.indexOf('%') != -1) {
+                $(window).resize(function() {
+                    $element.trigger('mapresize');
+                });
+            }
+        </f:else>
+    </f:if>
+
+
+    }); // end of closure
+    })(jQuery || $, window, document);
+}, 1500);
+
+      function setupRecordSearchForm() {
+        const titleInput = document.getElementById('rcd_src_map_{data.uid}');
+        const addressInput = document.getElementById('rcd_src_type_map_{data.uid}');
+        const findButton = document.getElementById('rcd_btn_map_{data.uid}');
+        const form = document.getElementById('rcd_form_map_{data.uid}');
+
+        if (!form || !findButton) {
+            return;
+        }
+
+        function toggleFindButton() {
+            const title = titleInput?.value.trim();
+            const address = addressInput?.value.trim();
+            findButton.disabled = !(title || address); // Disable if BOTH are empty
+        }
+
+        // Attach listeners
+        if (titleInput) titleInput.addEventListener('input', toggleFindButton);
+        if (addressInput) addressInput.addEventListener('input', toggleFindButton);
+
+        // Initial state on load
+        toggleFindButton();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupRecordSearchForm);
+    } else {
+        setupRecordSearchForm();
+    }
+
+</nsgooglemap:script>

@@ -1,0 +1,69 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{file2}">
+        <f:then>
+            <f:for each="{file2}" as="img">
+                <f:variable	name="bgimage" value="{f:uri.image(image:'{img}', maxWidth: '1920')}" />
+            </f:for>
+        </f:then>
+        <f:else>
+            <f:variable name="bg_color">{content.backgroundcolor}</f:variable>
+        </f:else>
+    </f:if>
+    <section id="c{data.uid}" class="gallery-section{f:if(condition: '{content.type} == default', then: ' gallery-section--album')} wow {content.animation} frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')} {f:if(condition: bgimage, then: 'bg-img lozad')}" data-background-image="{bgimage}" style="{f:if(condition: '{bg_color}', then: 'background-color: {bg_color}')}; {f:if(condition: '{bgimage}', then: 'background-image: url({bgimage})')}">
+        <div class="container">
+            <div class="row">
+                <div class="grid {f:if(condition: '{content.type} == withbg', then: ' journal-gallery')}">
+                    <f:switch expression="{content.type}">
+                        <f:case value="withbg">
+                            <f:render section="galleryWithBg" arguments="{_all}" />
+                        </f:case>
+                        <f:defaultCase>
+                            <f:if condition="{content.gallery}">
+                                <f:for each="{content.gallery}" as="item" iteration="iterator">
+                                    <div class="col-sm-6 grid-item {item.width_column_md} {item.width_column_lg}">
+                                        <f:if condition="{item.image}">
+                                            <a href="{f:uri.image(src: '{item.image}')}" data-fancybox="gallery-{data.uid}"
+                                                class="overlay-block">
+                                                <img src="data:," class="lozad" data-src="{f:uri.image(src: '{item.image}', height:'585c')}" alt="gallery">
+                                                <div class="circle-overlay"></div>
+                                                <div class="circle-overlay-content">
+                                                    <f:if condition="{item.icon}">
+                                                        <span class="circle-ovelay-icon"><i class="fa {item.icon}"></i></span>
+                                                    </f:if>
+                                                </div>
+                                            </a>
+                                        </f:if>
+                                    </div>
+                                </f:for>
+                            </f:if>
+                        </f:defaultCase>
+                    </f:switch>
+                </div>
+            </div>
+        </div>
+    </section>
+</html>
+
+<f:section name="galleryWithBg">
+    <f:if condition="{content.gallery}">
+        <f:for each="{content.gallery}" as="item" iteration="iterator">
+            <f:if condition="{item.image}">
+                <div class="col-sm-6 grid-item {item.width_column_md} {item.width_column_lg}">
+                    <div class="overlay-block lozad" data-background-image="{f:uri.image(src: '{item.image}')}">
+                        <div class="overlay">
+                            <div class="overlay-icon-link">
+                                <div class="action-icon">
+                                    <f:if condition="{item.icon}">
+                                        <a href="{f:uri.image(src: '{item.image}')}" data-fancybox="gallery-{data.uid}">
+                                            <i class="fa {item.icon}"></i>
+                                        </a>
+                                    </f:if>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </f:if>
+        </f:for>
+    </f:if>
+</f:section>

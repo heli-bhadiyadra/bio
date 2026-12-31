@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:general.fields</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <contact>
+                        <section>1</section>
+                        <type>array</type>
+                        <el>
+                            <container>
+                                <title>LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:ns_contact.title</title>
+                                <type>array</type>
+                                <el>
+                                    <animation>
+                                        <TCEforms>
+                                            <label>LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:genaral.animation</label>
+                                            <config>
+                                                <type>select</type>
+                                                <itemsProcFunc>NITSAN\NsThemeT3Bio\Backend\ItemsProcFunc->getAnimationsList</itemsProcFunc>
+                                                <renderType>selectSingle</renderType>
+                                                <minitems>1</minitems>
+                                                <maxitems>1</maxitems>
+                                            </config>
+                                        </TCEforms>
+                                    </animation>
+
+                                    <backgroundcolor>
+                                        <TCEforms>
+                                            <label>LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:general.bgColor</label>
+                                            <config>
+                                                <type>input</type>
+                                                <renderType>colorpicker</renderType>
+                                                <size>10</size>
+                                            </config>
+                                        </TCEforms>
+                                    </backgroundcolor>
+                                    
+                                    <content>
+                                        <TCEforms>
+                                            <label>LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:content</label>
+                                            <config>
+                                                <type>text</type>
+                                                <rows>5</rows>
+                                                <cols>30</cols>
+                                                <eval>trim, required</eval>
+                                                <enableRichtext>1</enableRichtext>
+                                                <richtextConfiguration>default</richtextConfiguration>
+                                            </config>
+                                        </TCEforms>
+                                    </content>
+                                </el>
+                            </container>
+                        </el>
+                    </contact>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

@@ -1,0 +1,107 @@
+/*******************************************************************************
+* Testimonial Section
+*******************************************************************************/
+.testimonial-slider {
+  margin-top: 40px;
+}
+
+.testimonial-slide {
+  margin: 0 auto;
+  max-width: 950px;
+  text-align: center;
+  width: 100%;
+
+  .testimonial-image {
+    @include inline-block;
+    text-align: center;
+    width: 100%;
+
+    img {
+      border-radius: 100%;
+      display: block;
+      height: 80px;
+      margin: 0 auto 20px;
+      object-fit: cover;
+      width: 80px;
+    }
+  }
+  
+  .testimonial-content {
+    @include inline-block;
+    width: 100%;
+
+    h5 {
+      @extend %fontsize14;
+      color: $primary-color;
+      font-weight: $bold-weight;
+      text-transform: uppercase;
+      text-transform: uppercase;
+    }
+
+    blockquote {
+      @extend %fontsize24;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font-family: $font-secondary;
+      font-weight: $light-weight;
+      margin: 20px 0 0;
+      padding: 0 15px;
+      padding: 0;
+      
+      &::after {
+        bottom: 0;
+        color: $primary-color;
+        content: '”';
+        display: block;
+        font-size: 100px;
+        font-weight: $bold-weight;
+        line-height: 100px;
+        padding-top: 20px;
+        position: relative;
+      }
+    }
+
+    blockquote p {
+      line-height: normal;
+    }
+  }
+}
+
+.two-col-slider-wrap {
+  .testimonial-slide {
+    padding: 0 60px;
+  }
+}
+@include media-breakpoint-up(md) {
+  .testimonial-slide {
+    .testimonial-image {
+      img {
+        height: 130px;
+        margin: 0 auto 25px;
+        width: 130px;
+      }
+    }
+  }
+}
+@include media-breakpoint-up(lg) {
+  .two-col-slider-wrap {
+    .testimonial-slide {
+      margin-top: 50px;
+      padding: 0 80px;
+    }
+  }
+
+  .testimonial-slide {
+    .testimonial-content {
+      padding: 0;
+
+      blockquote {
+        &::after {
+          font-size: 160px;
+          line-height: 160px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{content.contact}">
+        <section class="text-teaser-section frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}" id="c{data.uid}" >
+            <div class="row no-gutters">
+                <f:for each="{content.contact}" as="item" iteration="iterator">
+                    {f:variable(name: 'datadelay', value: '{iterator.cycle * 0.2}')}
+                    <div class="col-sm-6 col-md-4">
+                        <f:if condition="{item.content}">
+                            <div class="text-teaser-block wow {item.animation}" data-wow-delay="{datadelay}s" {f:if(condition: item.backgroundcolor, then: "style='background-color: {item.backgroundcolor}'")}>
+                                <div class="text-teaser-content">
+                                    <f:format.html>{item.content}</f:format.html>
+                                </div>
+                            </div>
+                        </f:if>
+                    </div>
+                </f:for>
+            </div>
+        </section>
+    </f:if>
+</html>

@@ -1,0 +1,219 @@
+/*******************************************************************************
+* Footer
+*******************************************************************************/
+.page-footer {
+  background-color: $secondary-color;
+
+  .footer-social-link {
+    padding-bottom: 50px;
+
+    a {
+      i {
+        color: $secondary-color;
+      }
+    }
+  }
+}
+
+.main-footer {
+  padding: 100px 0 80px;
+  text-align: center;
+}
+
+.footer-logo {
+  a {
+    margin-bottom: 60px;
+  }
+
+  img {
+    max-width: 400px;
+    width: auto;
+  }
+}
+
+.footer-social-link {
+  a {
+    @include inline-block();
+    font-size: 20px;
+    margin: 0 6px;
+
+    i {
+      background-color: $body-color;
+      border-radius: 50%;
+      color: $white;
+      height: 32px;
+      position: relative;
+      width: 32px;
+
+      &::before {
+        @include horizontal-vertical-align($position: absolute);
+      }
+    }
+
+    &:hover {
+      .fa-facebook-f {
+        background-color: $facebook-color !important;
+      }
+
+      .fa-twitter {
+        background-color: $twitter-color !important;
+      }
+
+      .fa-pinterest-p {
+        background-color: $pinterest-color !important;
+      }
+
+      .fa-tumblr {
+        background-color: $tumblr-color !important;
+      }
+
+      .fa-reddit-alien {
+        background-color: $reddit-color !important;
+      }
+
+      .fa-linkedin,
+      .fa-linkedin-in {
+        background-color: $linkedin-color !important;
+      }
+
+      .fa-deviantart {
+        background-color: $deviantart-color !important;
+      }
+
+      .fa-vimeo {
+        background-color: $vimeo-color !important;
+      }
+
+      .fa-wordpress {
+        background-color: $wordpress-color !important;
+      }
+
+      .fa-share-alt {
+        background-color: $sharit-color !important;
+      }
+
+      .fa-dribbble {
+        background-color: $dribbble-color !important;
+      }
+
+      .fa-instagram {
+        background-color: $instagram-color !important;
+      }
+
+      .fa-stumbleupon {
+        background-color: $stumbleupon-color !important;
+      }
+    }
+  }
+}
+
+.copyright {
+  p {
+    @extend %fontsize14;
+    color: $gray-color;
+    margin: 0;
+
+    a {
+      color: $primary-color;
+      position: relative;
+
+      &::before {
+        @include transition(all, 0.2s, ease, 0s);
+        background-color: $primary-color;
+        bottom: 0;
+        content: '';
+        height: 1px;
+        left: 0;
+        position: absolute;
+        width: 0;
+      }
+
+      &:hover {
+        &::before {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+.goto-top {
+  @include box-shadow(0 0 9px rgba(0, 0, 0, 0.5));
+  background-color: $primary-color;
+  border-radius: 0;
+  bottom: 95px;
+  color: $white;
+  display: none;
+  height: 40px;
+  opacity: 0;
+  position: fixed;
+  right: 18px;
+  text-align: center;
+  width: 40px;
+  z-index: 9;
+
+  &:hover {
+    background-color: $primary-color;
+    color: $white;
+  }
+
+  &.visible {
+    display: block;
+    opacity: 1;
+  }
+
+  .fa {
+    @include translate(-50%, -50%);
+    font-size: 20px;
+    left: 50%;
+    position: absolute;
+    top: 50%;
+  }
+}
+@include media-breakpoint-only(lg) {
+  .main-footer {
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+
+  .page-footer {
+    .footer-social-link {
+      margin-bottom: 0;
+    }
+  }
+}
+@include media-breakpoint-down(md) {
+  .main-footer {
+    padding: 60px 0 50px;
+    text-align: center;
+  }
+
+  .footer-social-link {
+    margin-bottom: 40px;
+
+    a {
+      margin: 0 6px 8px;
+
+      i {
+        height: 30px;
+        width: 30px;
+      }
+    }
+  }
+
+  .footer-logo {
+    img {
+      margin: 0 5px;
+      max-width: 290px;
+    }
+  }
+}
+@include media-breakpoint-down(sm) {
+  .footer-social-link {
+    margin-bottom: 30px;
+
+    a {
+      margin: 0 5px 5px;
+    }
+  }
+}

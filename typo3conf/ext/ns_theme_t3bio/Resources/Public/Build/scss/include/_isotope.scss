@@ -1,0 +1,655 @@
+/*******************************************************************************
+* All isotope gallery
+*******************************************************************************/
+body {
+  &:-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.journal-wrap {
+  padding: 0 0 50px;
+
+  .overlay-two-col {
+    .overlay-block {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.row.no-gutters {
+  &.grid-packery {
+    div[class*='col-'] {
+      padding: 0;
+    }
+
+    .article {
+      .overlay-block img {
+        width: 100%;
+      }
+    }
+
+    .overlay-block,
+    .overlay-two-col {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.portfolio-section {
+  padding-bottom: 70px;
+
+  &.journal-wrap.grid-packery {
+    .article {
+      .overlay-block img {
+        width: 100%;
+      }
+    }
+  }
+
+  &.portfolio-section--category {
+    padding-top: 40px;
+
+    @include media-breakpoint-up(lg) {
+      padding-top: 70px;
+    }
+  }
+
+  .portfolio-section__title {
+    margin-bottom: 30px;
+
+    @include media-breakpoint-up(lg) {
+      margin-bottom: 50px;
+    }
+  }
+}
+
+.gallery-section {
+  &.gallery-section--album {
+    padding: 100px 0;
+
+    .container {
+      padding: 0 10px;
+
+      .row {
+        margin: 0 -10px;
+
+        [class*='col-'] {
+          padding: 0 7.5px;
+        }
+      }
+    }
+
+    .overlay-block {
+      margin-bottom: 15px;
+    }
+  }
+}
+
+.js-filter {
+  @include inline-block;
+  padding: 100px 0;
+  text-align: center;
+  width: 100%;
+
+  li {
+    @include inline-block;
+
+    + li {
+      margin-left: 15px;
+    }
+
+    .btn {
+      background-color: $light-gray-color;
+      border: 0;
+      border-radius: 15px;
+      color: $gray-color;
+      font-size: 14px;
+      font-weight: $regular-weight;
+      line-height: 18px;
+      padding: 7px 20px 5px;
+      text-transform: uppercase;
+      width: auto;
+
+      &:hover,
+      &.is-active {
+        background-color: $gray-color;
+        color: $white;
+      }
+    }
+  }
+}
+
+.grid {
+  @include inline-block;
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+.journal-gallery {
+  .row {
+    margin: 0 -10px;
+
+    [class^='grid-item'] {
+      padding: 0 10px;
+    }
+  }
+
+  .overlay-block {
+    @include bg-img;
+    height: 422px;
+
+    &:hover {
+      .overlay {
+        opacity: 1;
+
+        .overlay-icon-link {
+          top: 5%;
+        }
+      }
+    }
+  }
+
+  .overlay {
+    height: 100%;
+    opacity: 0;
+
+    .overlay-icon-link {
+      @include transition(top, 0.3s, ease, 0s);
+      top: 100%;
+    }
+  }
+}
+
+.after-overlay {
+  &::after {
+    background: linear-gradient(to bottom, rgba(30, 87, 153, 0) 65%, rgba(0, 0, 0, 0.5) 100%);
+    content: '';
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+}
+
+.overlay-block,
+.overlay-two-col {
+  display: block;
+  margin-bottom: 30px;
+  overflow: hidden;
+  position: relative;
+
+  img {
+    @include transition(all, 0.5s, ease, 0s);
+    width: 100%;  
+  }
+
+  &:hover {
+    img {
+      @include scale(1.15);
+    }
+
+    .overlay-icon-link {
+      top: 5%;
+    }
+
+    .overlay {
+      opacity: 1;
+    }
+
+    .circle-overlay {
+      @include scale(1);
+      border-radius: 0;
+    }
+
+    .circle-overlay-content {
+      @include vertical-align(absolute);
+
+      &.top-content {
+        @include translate(0, 0);
+        left: 20px;
+        top: 30px;
+      }
+    }
+  }
+
+  &.overlay-bg {
+    @include bg-img;
+    height: 290px;
+
+    .overlay {
+      background: linear-gradient(to bottom right, rgba(0, 188, 212, 0.75) 0%, rgba(53, 64, 147, 0.75) 100%) !important;
+    }
+
+    .overlay-icon-link {
+      @include horizontal-vertical-align(absolute);
+      padding: 20px 30px;
+      right: auto;
+      width: 100%;
+
+      .action-icon {
+        text-align: center;
+
+        a {
+          background-color: transparent;
+          color: $white;
+          font-size: 30px;
+        }
+
+        p {
+          color: $white;
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+.album-overlay {
+  .circle-overlay-content {
+    z-index: 999;
+  }
+}
+
+.circle-overlay {
+  @include scale(0);
+  background: linear-gradient(to bottom right, rgba($primary-color, 0.75) 0%, rgba($secondary-color, 0.75) 100%) !important;
+  border-radius: 100%;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  transition: transform 0.4s cubic-bezier(0.3, 0, 0.2, 1) 0s, opacity 0.3s ease 0s;
+  -webkit-transition: transform 0.3s cubic-bezier(0.3, 0, 0.2, 1) 0s, opacity 0.3s ease 0s;
+}
+
+.circle-overlay-content {
+  @include transition(top, 0.4s, ease-in-out, 0s);
+  color: $white;
+  position: absolute;
+  top: 110%;
+  width: 100%;
+
+  .circle-ovelay-icon {
+    @include horizontal-vertical-align(relative);
+    color: inherit;
+    font-size: 30px;
+    line-height: 30px;
+    margin-left: -10px;
+  }
+
+  &.top-content {
+    @include translate(130%, 0);
+    max-width: 85%;
+    opacity: 1;
+    top: 30px;
+    -webkit-transition: opacity 0.3s 0.07s, transform 0.3s 0.07s;
+    transition: opacity 0.3s 0.07s, transform 0.3s 0.07s;
+    z-index: 1;
+
+    p {
+      color: $white;
+    }
+  }
+}
+
+.share-icons-group {
+  .fa-share-alt {
+    color: $white;
+  }
+
+  &.social-active {
+    .social-inline {
+      @include inline-block;
+    }
+  }
+}
+
+.social-inline {
+  display: none;
+
+  a {
+    padding-left: 10px;
+
+    &:hover {
+      .fa-facebook-f {
+        color: $facebook-color;
+      }
+
+      .fa-twitter {
+        color: $twitter-color;
+      }
+
+      .fa-tumblr {
+        color: $tumblr-color;
+      }
+
+      .fa-linkedin {
+        color: $linkedin-color;
+      }
+
+      .fa-reddit-alien {
+        color: $reddit-color;
+      }
+
+      .fa-pinterest-p {
+        color: $pinterest-color;
+      }
+    }
+  }
+}
+
+.journal-content {
+  bottom: 40px;
+  color: $white;
+  left: 15px;
+  position: absolute;
+  z-index: 22;
+
+  p,
+  a,
+  .journal-date {
+    color: inherit;
+    font-family: $font-secondary;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  .journal-date {
+    font-size: 12px;
+  }
+
+  h4 {
+    @extend %fontsize24;
+    color: inherit;
+    font-weight: $bold-weight;
+    padding-top: 5px;
+    text-transform: none;
+  }
+}
+
+.journal-category {
+  bottom: 20px;
+  color: $white;
+  left: 15px;
+  position: absolute;
+  z-index: 22;
+
+  a {
+    color: $white;
+    font-size: 14px;
+
+    &:hover {
+      color: $white;
+      text-decoration: underline;
+    }
+  }
+}
+
+.overlay {
+  @include transition(all, 0.5s, ease-in-out, 0s);
+  background-color: rgba($primary-color, 0.7);
+  display: block;
+  height: 100%;
+  left: 0;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.overlay-icon-link {
+  @include transition(top, 0.3s, ease, 0s);
+  left: 5%;
+  position: absolute;
+  right: 5%;
+  top: 0;
+
+  .action-icon {
+    margin-bottom: 15px;
+
+    a {
+      @extend %fontsize38;
+      @include inline-block();
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      color: $secondary-color;
+      height: 70px;
+      margin-right: 1%;
+      position: relative;
+      width: 70px;
+
+      &:hover {
+        color: $primary-color;
+      }
+
+      i {
+        @include translate(-50%, -50%);
+        left: 50%;
+        position: absolute;
+        top: 50%;
+      }
+
+      div {
+        display: none;
+      }
+    }
+  }
+
+  .social-icon {
+    a {
+      @extend %fontsize19;
+      @include inline-block();
+      color: $white;
+      margin-right: 2%;
+
+      &:hover {
+        color: $secondary-color;
+      }
+    }
+  }
+}
+
+.overlay-text {
+  bottom: 5%;
+  left: 5%;
+  position: absolute;
+  right: 5%;
+
+  h4 {
+    color: $white;
+    font-weight: $bold-weight;
+  }
+
+  ul {
+    display: block;
+
+    li {
+      @extend %fontsize14;
+      @include inline-block();
+      color: $white;
+      padding: 0 6px 0 0;
+      position: relative;
+
+      &:first-child {
+        &::before {
+          display: none;
+        }
+      }
+
+      + li {
+        padding: 0 0 0 9px;
+
+        &::before {
+          background-color: $white;
+          bottom: 0;
+          content: '';
+          height: 100%;
+          left: 0;
+          position: absolute;
+          top: 0;
+          width: 1px;
+        }
+      }
+    }
+  }
+}
+
+.overlay-two-col {
+  background-color: $secondary-color;
+  cursor: pointer;
+  position: relative;
+}
+
+.fancybox-caption__body {
+  h5 {
+    color: $white;
+    font-weight: $bold-weight;
+  }
+}
+
+.fancybox-caption {
+  background: rgba($black, 0.5);
+  padding: 30px 15px;
+}
+
+@include media-breakpoint-down(lg) {
+  .portfolio-section {
+    padding-bottom: 0;
+  }
+
+  .gallery-section {
+    &.gallery-section--album {
+      padding: 40px 0;
+    }
+  }
+
+  .overlay-block {
+    .overlay {
+      .overlay-icon-link {
+        .action-icon {
+          a {
+            height: 50px;
+            margin: 0 1.5%;
+            width: 50px;
+          }
+        }
+
+        .social-icon {
+          a {
+            margin: 0 2%;
+          }
+        }
+      }
+
+      .overlay-text {
+        h4 {
+          margin-bottom: 5px;
+        }
+
+        ul {
+          li {
+            padding: 0 5px;
+
+            + li {
+              padding: 0 5px;
+
+              &::before {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .overlay-block {
+    .overlay {
+      .overlay-icon-link {
+        .action-icon {
+          a {
+            height: 46px;
+            margin: 1%;
+            width: 46px;
+          }
+        }
+
+        .social-icon {
+          a {
+            margin: 0 1.5%;
+          }
+        }
+      }
+
+      .overlay-text {
+        h4 {
+          line-height: normal;
+        }
+
+        ul {
+          li {
+            display: block;
+            line-height: 14px;
+            padding: 0;
+
+            + li {
+              padding: 0;
+
+              &::before {
+                display: none;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.overlay-bg {
+      .overlay-icon-link {
+        padding: 20px 45px;
+      }
+    }
+  }
+
+  .js-filter {
+    padding: 40px 15px 30px;
+
+    li {
+      margin-bottom: 8px;
+
+      .btn {
+        font-size: 12px;
+        padding: 6px 15px 5px;
+      }
+
+      + li {
+        margin-left: 8px;
+      }
+    }
+  }
+
+  .circle-overlay-content {
+    &.top-content {
+      @include translate(0, 0);
+      left: 20px;
+
+      p {
+        display: none;
+      }
+
+      .social-inline {
+        display: inline-block !important;
+      }
+    }
+  }
+}

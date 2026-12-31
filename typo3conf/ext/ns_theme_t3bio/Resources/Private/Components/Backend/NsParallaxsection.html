@@ -1,0 +1,30 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div class="ns-backend-preview">
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_parallaxsection"/></h2>
+        <f:if condition="{image}">
+            <f:for each="{image}" as="img">
+                <f:variable name="parallaxBgImag" value="background-image:url({f:uri.image(image:img)})" />
+            </f:for>
+        </f:if>
+        <section class="ns-parallax-section bg-img bg-fixed" style="{parallaxBgImag}">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="ns-parallax-content">
+                            <f:if condition="{flexformData.headline}">
+                                <h4>{flexformData.headline}</h4>
+                            </f:if>
+                            <f:if condition="{flexformData.sociallinks}">
+                                <ul>
+                                    <f:for each='{flexformData.sociallinks}' as='item' iteration='iterator'>
+                                        <li><f:if condition="{item.container.socialmedianame}">{item.container.socialmedianame}</f:if></li>
+                                    </f:for>
+                                </ul>
+                            </f:if>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</html>

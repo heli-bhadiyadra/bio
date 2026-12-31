@@ -1,0 +1,548 @@
+<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+	<thead>
+		<tr>
+			<th colspan='2'>
+				<h2><f:image src="EXT:ns_google_map/Resources/Public/Icons/user_plugin_map.svg" height="36" width="36" />
+				<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:tx_ns_google_map_domain_model_map" /></h2>
+			</th>
+		</tr>
+	</thead>
+	<tr>
+		<td>
+		<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+			<thead>
+				<tr>
+					<th colspan='2'>
+						<h3><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:tx_nsgooglemap_map.flexform.sheetTitle" /></h3>
+					</th>
+				</tr>
+			</thead>
+			<f:if condition="{record.pi_flexform.sheets.sDEF.settings.address}">
+					<tr>
+						<th style='text-align:left'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:address" />
+					    </th>
+					    <td style='padding-left: 10px;'>
+					    	{record.pi_flexform.sheets.sDEF.settings.address}
+					    </td>
+					</tr>
+			</f:if>	
+			<f:if condition="{record.pi_flexform.sheets.sDEF.settings.width}">
+				<tr>
+					<th style='text-align:left'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:width" />
+				    </th>
+				    <td style='padding-left: 10px;'>
+				    	{record.pi_flexform.sheets.sDEF.settings.width}
+				    </td>
+				</tr>
+			</f:if>	
+			<f:if condition="{record.pi_flexform.sheets.sDEF.settings.height}">
+				<tr>
+					<th style='text-align:left'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:height" />
+				    </th>
+				    <td style='padding-left: 10px;'>
+				    	{record.pi_flexform.sheets.sDEF.settings.height}
+				    </td>
+				</tr>
+			</f:if>
+			<f:if condition="{record.pi_flexform.sheets.searchSetting.settings.radiussearch}">
+				<tr>
+					<th style='text-align:left'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:searchtype" />
+				    </th>
+				    <td style='padding-left: 10px;'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:{f:if(condition: '{record.pi_flexform.sheets.searchSetting.settings.radiussearch}==1', then: 'tx_nsgooglemap_map.flexform.radiussearch', else: 'tx_nsgooglemap_map.flexform.recordsearch')}" />
+				    </td>
+				</tr>
+			</f:if>
+			<f:if condition="{record.pi_flexform.sheets.sDEF.settings.theme}">
+				<tr>
+					<th style='text-align:left'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:theme" />
+				    </th>
+				    <td style='padding-left: 10px;'>
+						<f:switch expression="{record.pi_flexform.sheets.sDEF.settings.theme}">
+							<f:case value="ExpressRoute"><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.ExpressRoute"/></f:case>
+							<f:case value="DarkBluePower"><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.DarkBluePower"/></f:case>
+							<f:case value="Energy"><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.Energy"/></f:case>
+							<f:case value="UltraLight"><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.UltraLight"/></f:case>
+							<f:case value="GreenSerenity"><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.GreenSerenity"/></f:case>
+							<f:case value="BlackAndWhite"><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.BlackAndWhite"/></f:case>
+							<f:defaultCase><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.ChangeTheme"/></f:defaultCase>
+						</f:switch>
+				    	
+				    </td>
+				</tr>
+			</f:if>
+			<f:if condition="{record.pi_flexform.sheets.searchSetting.settings.direction}">
+				<tr>
+					<th style='text-align:left'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:direction" />
+				    </th>
+				    <td style='padding-left: 10px;'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.direction}" />
+				    </td>
+				</tr>
+			</f:if>
+			<f:if condition="{record.pi_flexform.sheets.userSettings.settings.enableGdpr}">
+				<tr>
+					<th style='text-align:left'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:settings.enableGdpr" />
+				    </th>
+				    <td style='padding-left: 10px;'>
+				    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.userSettings.settings.enableGdpr}" />
+				    </td>
+				</tr>
+			</f:if>
+		</table>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+				<thead>
+					<tr>
+						<th colspan='2'>
+							<h3><f:image src="EXT:ns_google_map/Resources/Public/Icons/settings.svg" height="30" width="30" /> <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:tx_nsgooglemap_map.flexform.mapSetting" /></h3>
+						</th>
+					</tr>
+				</thead>
+				<f:if condition="{record.pi_flexform.sheets.searchSetting.settings.autocomplatelocation}">
+					<tr>
+						<th style='text-align:left'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:tx_nsgooglemap_map.flexform.autocomplateLocation" />
+						</th>
+						<td style='padding-left: 10px;'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.autocomplatelocation}" />
+						</td>
+					</tr>
+				</f:if>
+				<f:if condition="{record.pi_flexform.sheets.searchSetting.settings.allowcurrentlocation}">
+					<tr>
+						<th style='text-align:left'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:tx_nsgooglemap_map.flexform.allowCurrentLocation" />
+						</th>
+						<td style='padding-left: 10px;'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.allowcurrentlocation}" />
+						</td>
+					</tr>
+				</f:if>
+				<f:if condition="{record.pi_flexform.sheets.mapSetting.settings.defaulttype}">
+					<tr>
+						<th style='text-align:left'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:defaulttype" />
+						</th>
+						<td style='padding-left: 10px;'>
+							{record.pi_flexform.sheets.mapSetting.settings.defaulttype}
+						</td>
+					</tr>
+				</f:if>
+				<f:if condition="{record.pi_flexform.sheets.mapSetting.settings.zoom}">
+					<tr>
+						<th style='text-align:left'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:zoom" />
+						</th>
+						<td style='padding-left: 10px;'>
+							{record.pi_flexform.sheets.mapSetting.settings.zoom}
+						</td>
+					</tr>
+				</f:if>	
+				<f:if condition="{record.pi_flexform.sheets.mapSetting.settings.scrollzoom}">
+					<tr>
+						<th style='text-align:left'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:scrollzoom" />
+						</th>
+						<td style='padding-left: 10px;'>
+							{record.pi_flexform.sheets.mapSetting.settings.scrollzoom}
+						</td>
+					</tr>
+				</f:if>
+				<f:if condition="{record.pi_flexform.sheets.mapSetting.settings.draggable}">
+					<tr>
+						<th style='text-align:left'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:draggable" />
+						</th>
+						<td style='padding-left: 10px;'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.mapSetting.settings.draggable}" />
+						</td>
+					</tr>
+				</f:if>
+				<f:if condition="{record.pi_flexform.sheets.mapSetting.settings.doubleclickzoom}">
+					<tr>
+						<th style='text-align:left'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:doubleclickzoom" />
+						</th>
+						<td style='padding-left: 10px;'>
+							<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.mapSetting.settings.doubleclickzoom}" />
+						</td>
+					</tr>
+				</f:if>
+			</table>
+		</td>
+	</tr>
+	<f:if condition="{record.pi_flexform.sheets.controls.settings.mapcontrol}">
+		<f:then>		
+			<tr>
+				<td>
+					<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+						<thead>
+							<tr>
+								<th colspan='2'>
+									<h3><f:image src="EXT:ns_google_map/Resources/Public/Icons/pin.svg" height="30" width="30" /><f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:mapcontrol" /></h3>
+								</th>
+							</tr>	
+						</thead>
+						<f:if condition="{record.pi_flexform.sheets.controls.settings.mapcontrol}">
+							<tr>
+								<th style='text-align:left'>
+									<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:mapcontrol" />
+								</th>
+								<td style='padding-left: 10px;'>
+									<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.controls.settings.mapcontrol}" />
+								</td>
+							</tr>
+						</f:if>
+						<f:if condition="{record.pi_flexform.sheets.controls.settings.maptype}">
+							<tr>
+								<th style='text-align:left'>
+									<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:maptype" />
+								</th>
+								<td style='padding-left: 10px;'>
+									<f:for each="{record.pi_flexform.sheets.controls.settings.maptype}" as="type" iteration="i">
+										<f:if condition="{i.isLast}">
+											<f:then>{type}</f:then>
+											<f:else>{type}, </f:else>
+										</f:if>
+									</f:for>
+								</td>
+							</tr>
+						</f:if>
+						<f:if condition="{record.pi_flexform.sheets.controls.settings.controlstyle}">
+							<tr>
+								<th style='text-align:left'>
+									<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:controlstyle" />
+								</th>
+								<td style='padding-left: 10px;'>
+									{record.pi_flexform.sheets.controls.settings.controlstyle}
+								</td>
+							</tr>
+						</f:if>
+						<f:if condition="{record.pi_flexform.sheets.controls.settings.mapcontrolposition}">
+							<tr>
+								<th style='text-align:left'>
+									<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:mapcontrolposition" />
+								</th>
+								<td style='padding-left: 10px;'>
+									<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:{record.pi_flexform.sheets.controls.settings.mapcontrolposition}" />
+								</td>
+							</tr>
+						</f:if>
+					</table>
+				</td>
+			</tr>
+		</f:then>
+	</f:if>
+	<f:if condition="{record.pi_flexform.sheets.controls.settings.zoomcontrol}">
+		<tr>
+			<td>
+				<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+					<thead>
+						<tr>
+							<th colspan='2'>
+								<h3><f:image src="EXT:ns_google_map/Resources/Public/Icons/loupe.svg" height="30" width="30" /> <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:zoomcontrol" /></h3>
+							</th>
+						</tr>
+					</thead>
+					<f:if condition="{record.pi_flexform.sheets.controls.settings.zoomcontrol}">
+						<tr>
+							<th style='text-align:left'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:zoomcontrol" />
+							</th>
+							<td style='padding-left: 10px;'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.controls.settings.zoomcontrol}" />
+							</td>
+						</tr>
+					</f:if>
+					<f:if condition="{record.pi_flexform.sheets.controls.settings.zoomcontrolposition}">
+						<tr>
+							<th style='text-align:left'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:zoomcontrolposition" />
+							</th>
+							<td style='padding-left: 10px;'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:{record.pi_flexform.sheets.controls.settings.zoomcontrolposition}" />
+							</td>
+						</tr>
+					</f:if>
+				</table>
+			</td>
+		</tr>
+	</f:if>
+	<f:if condition="{record.pi_flexform.sheets.controls.settings.fullscreencontrol}">
+		<tr>
+			<td>
+				<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+					<thead>
+						<tr>
+							<th colspan='2'>
+								<h3> <f:image src="EXT:ns_google_map/Resources/Public/Icons/direction.svg" height="30" width="30" /> <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:fullscreencontrol" /></h3>
+							</th>
+						</tr>
+					</thead>
+					<f:if condition="{record.pi_flexform.sheets.controls.settings.fullscreencontrol}">
+						<tr>
+							<th style='text-align:left'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:fullscreencontrol" />
+							</th>
+							<td style='padding-left: 10px;'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.controls.settings.fullscreencontrol}" />
+							</td>
+						</tr>
+					</f:if>
+					<f:if condition="{record.pi_flexform.sheets.controls.settings.screencontrolposition}">
+						<tr>
+							<th style='text-align:left'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:screencontrolposition" />
+							</th>
+							<td style='padding-left: 10px;'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:{record.pi_flexform.sheets.controls.settings.screencontrolposition}" />
+							</td>
+						</tr>
+					</f:if>
+				</table>
+			</td>
+		</tr>
+	</f:if>
+	<f:if condition="{record.pi_flexform.sheets.controls.settings.streetviewcontrol}">
+		<tr>
+			<td>
+				<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+					<thead>
+						<tr>
+							<th colspan='2'>
+								<h3><f:image src="EXT:ns_google_map/Resources/Public/Icons/street-view.svg" height="30" width="30" /> <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:streetviewcontrol" /></h3>
+							</th>
+						</tr>
+					</thead>
+					<f:if condition="{record.pi_flexform.sheets.controls.settings.streetviewcontrol}">
+						<tr>
+							<th style='text-align:left'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:streetviewcontrol" />
+							</th>
+							<td style='padding-left: 10px;'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.controls.settings.streetviewcontrol}" />
+							</td>
+						</tr>
+					</f:if>
+					<f:if condition="{record.pi_flexform.sheets.controls.settings.streetcontrolposition}">
+						<tr>
+							<th style='text-align:left'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:streetcontrolposition" />
+							</th>
+							<td style='padding-left: 10px;'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:{record.pi_flexform.sheets.controls.settings.streetcontrolposition}" />
+							</td>
+						</tr>
+					</f:if>
+				</table>
+			</td>
+		</tr>
+	</f:if>
+	<f:if condition="{record.pi_flexform.sheets.controls.settings.scalecontrol}">
+		<tr>
+			<td>
+				<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+					<thead>
+						<tr>
+							<th colspan='2'>
+								<h3> <f:image src="EXT:ns_google_map/Resources/Public/Icons/linear.svg" height="30" width="30" /> <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:scalecontrol" /></h3>
+							</th>
+						</tr>
+					</thead>
+					<f:if condition="{record.pi_flexform.sheets.controls.settings.scalecontrol}">
+						<tr>
+							<th style='text-align:left'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:scalecontrol" />
+							</th>
+							<td style='padding-left: 10px;'>
+								<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.sDEF.settings.scalecontrol}" />
+							</td>
+						</tr>
+					</f:if>		
+				</table>
+			</td>
+		</tr>
+	</f:if>
+	<tr>
+		<td>
+			<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+				<thead>
+					<tr>
+						<th colspan='2'>
+							<h3><f:image src="EXT:ns_google_map/Resources/Public/Icons/map.svg" height="30" width="30" /> <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:tx_nsgooglemap_map.flexform.markerSetting" /></h3>
+						</th>
+					</tr>
+				</thead>
+				<f:if condition="{record.pi_flexform.sheets.markerSetting.settings.label}">
+					<tr>
+						<th style='text-align:left'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:label" />
+					    </th>
+					    <td style='padding-left: 10px;'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.markerSetting.settings.label}" />
+					    </td>
+					</tr>
+				</f:if>	
+				<f:if condition="{record.pi_flexform.sheets.markerSetting.settings.opacity}">
+					<tr>
+						<th style='text-align:left'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:opacity" />
+					    </th>
+					    <td style='padding-left: 10px;'>
+					    	{record.pi_flexform.sheets.markerSetting.settings.opacity}
+					    </td>
+					</tr>
+				</f:if>	
+				<f:if condition="{record.pi_flexform.sheets.markerSetting.settings.markercluster}">
+					<tr>
+						<th style='text-align:left'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:markercluster" />
+					    </th>
+					    <td style='padding-left: 10px;'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.markerSetting.settings.markercluster}" />
+					    </td>
+					</tr>
+				</f:if>
+				<f:if condition="{record.pi_flexform.sheets.markerSetting.settings.maxzoomlevel}">
+					<tr>
+						<th style='text-align:left'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:maxzoomlevel" />
+					    </th>
+					    <td style='padding-left: 10px;'>
+					    	{record.pi_flexform.sheets.markerSetting.settings.maxzoomlevel}
+					    </td>
+					</tr>
+				</f:if>
+				<f:if condition="{record.pi_flexform.sheets.sDEF.settings.gridsize}">
+					<tr>
+						<th style='text-align:left'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:gridsize" />
+					    </th>
+					    <td style='padding-left: 10px;'>
+					    	{record.pi_flexform.sheets.sDEF.settings.gridsize}
+					    </td>
+					</tr>
+				</f:if>
+				<f:if condition="{record.pi_flexform.sheets.markerSetting.settings.styles}">
+					<tr>
+						<th style='text-align:left'>
+					    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:styles" />
+					    </th>
+					    <td style='padding-left: 10px;'>
+					    	{record.pi_flexform.sheets.markerSetting.settings.styles}
+					    </td>
+					</tr>
+				</f:if>
+			</table>
+		</td>
+	</tr>
+	<f:switch expression="{record.pi_flexform.sheets.searchSetting.settings.radiussearch}">
+		<f:case value="1">
+		<tr>
+			<td>
+				<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+					<thead>
+						<tr>
+							<th colspan='2'>
+								<h3><f:image src="EXT:ns_google_map/Resources/Public/Icons/search.png" height="30" width="30" /> <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:searchcontrol" /></h3>
+							</th>
+						</tr>
+					</thead>
+					<f:if condition="{record.pi_flexform.sheets.searchSetting.settings.radiussearch}">
+						<tr>
+							<th style='text-align:left'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:radiussearch" />
+						    </th>
+						    <td style='padding-left: 10px;'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.radiussearch}" />
+						    </td>
+						</tr>
+						<tr>
+							<th style='text-align:left'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:allowcurrentlocation" />
+						    </th>
+						    <td style='padding-left: 10px;'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.allowcurrentlocation}" />
+						    </td>
+						</tr>
+						<tr>
+							<th style='text-align:left'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:autocomplatelocation" />
+						    </th>
+						    <td style='padding-left: 10px;'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.autocomplatelocation}" />
+						    </td>
+						</tr>
+						<tr>
+							<th style='text-align:left'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:direction" />
+						    </th>
+						    <td style='padding-left: 10px;'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.direction}" />
+						    </td>
+						</tr>
+					</f:if>
+				</table>
+			</td>
+		</tr>
+		</f:case>
+		<f:case value="2">
+		<tr>
+			<td>
+				<table class='table table-bordered table-striped table-hover typo3-extension-list no-footer'>
+					<thead>
+						<tr>
+							<th colspan='2'>
+								<h3><f:image src="EXT:ns_google_map/Resources/Public/Icons/search.png" height="30" width="30" /> <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:searchcontrol" /></h3>
+							</th>
+						</tr>
+					</thead>
+						<tr>
+							<th style='text-align:left'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:recordsearch" />
+						    </th>
+						    <td style='padding-left: 10px;'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-1" />
+						    </td>
+						</tr>
+						<tr>
+							<th style='text-align:left'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:findbytitile" />
+						    </th>
+						    <td style='padding-left: 10px;'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.searchtitle}" />
+						    </td>
+						</tr>
+						<tr>
+							<th style='text-align:left'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:findbyaddress" />
+						    </th>
+						    <td style='padding-left: 10px;'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.searchaddress}" />
+						    </td>
+						</tr>
+						<tr>
+							<th style='text-align:left'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:showinsidebar" />
+						    </th>
+						    <td style='padding-left: 10px;'>
+						    	<f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xl:yesNo-{record.pi_flexform.sheets.searchSetting.settings.showresultsidebar}" />
+						    </td>
+						</tr>
+				</table>
+			</td>
+		</tr>
+		</f:case>
+	</f:switch>
+</table>

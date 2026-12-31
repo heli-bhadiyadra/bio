@@ -1,0 +1,27 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{content}">
+        <f:if condition="{image}">
+            <f:variable name="bgimage">{f:uri.image(image: '{image.0}', width: '1920c')}</f:variable>
+        </f:if>
+      
+       
+        <section id="c{data.uid}" class="parallax-section bg-img lozad frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}" data-background-image="{bgimage}">
+            <div class="container">
+                <div class="parallax-content">
+                    <f:if condition="{content.headline}">
+                        <h4>{content.headline}</h4>
+                    </f:if>
+                    <f:if condition="{content.sociallinks}">
+                        <div class="parallax-link-block">
+                            <f:for each='{content.sociallinks}' as='item' iteration='iterator'>
+                                <f:if condition="{item.socialmedialink} && {item.socialmedianame}">
+                                    <f:link.typolink  parameter="{item.socialmedialink }">{item.socialmedianame}</f:link.typolink>
+                                </f:if>
+                            </f:for>
+                        </div>
+                    </f:if>
+                </div>
+            </div>
+        </section>
+    </f:if>
+</html>

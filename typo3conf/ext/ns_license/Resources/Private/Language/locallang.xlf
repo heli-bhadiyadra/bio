@@ -1,0 +1,1564 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+    <file source-language="en" datatype="plaintext" original="messages" date="2015-07-24T20:37:42Z" product-name="ns_license">
+        <header/>
+        <body>
+            <!-- License LLL Start-->
+            <trans-unit id="license-activation">
+                <source>License Manager</source>
+            </trans-unit>
+            <trans-unit id="license-activation.product">
+                <source>Product</source>
+            </trans-unit>
+            <trans-unit id="license-activation.documentation">
+                <source>Documentation</source>
+            </trans-unit>
+            <trans-unit id="license-activation.allow">
+                <source>Allow</source>
+            </trans-unit>
+            <trans-unit id="license-activation.domains">
+                <source>Domains</source>
+            </trans-unit>
+            <trans-unit id="license-activation.no_domains">
+                <source>Click `Check Updates` button to get latest list</source>
+            </trans-unit>
+            <trans-unit id="license-activation.licenseType">
+                <source>License</source>
+            </trans-unit>
+            <trans-unit id="license-activation.licenseType.life_time">
+                <source>Lifetime</source>
+            </trans-unit>
+            <trans-unit id="license-activation.licenseType.annual">
+                <source>Annual</source>
+            </trans-unit>
+            <trans-unit id="license-activation.expiration_date">
+                <source>Expiry Date</source>
+            </trans-unit>
+            <trans-unit id="license-activation.expiration_date.na">
+                <source>N/A</source>
+            </trans-unit>
+            <trans-unit id="license-activation.expiration_date.expired">
+                <source>Expired</source>
+            </trans-unit>
+            <trans-unit id="license-activation.badge.licensed">
+                <source>Licensed</source>
+            </trans-unit>
+            <trans-unit id="license-activation.badge.trial">
+                <source>Trial</source>
+            </trans-unit>
+            <trans-unit id="license-activation.badge.free">
+                <source>Free</source>
+            </trans-unit>
+            <trans-unit id="license-activation.badge.commercial">
+                <source>Commercial Licensed</source>
+            </trans-unit>
+            <trans-unit id="license-activation.badge.invalid">
+                <source>Invalid License</source>
+            </trans-unit>
+            <trans-unit id="license-activation.extkey">
+                <source>Extension Key</source>
+            </trans-unit>
+            <trans-unit id="license-activation.version">
+                <source>Version</source>
+            </trans-unit>
+            <trans-unit id="license-activation.license">
+                <source>License Key</source>
+            </trans-unit>
+            <trans-unit id="license-activation.action">
+                <source>Action</source>
+            </trans-unit>
+            <trans-unit id="license-deactivation.action">
+                <source>Deactivate</source>
+            </trans-unit>
+            <trans-unit id="license-reactivation.action">
+                <source>Repair</source>
+            </trans-unit>
+            <trans-unit id="license-activation.updateTo">
+                <source>Update to</source>
+            </trans-unit>
+            <trans-unit id="license-activation.latest">
+                <source>Up to Date</source>
+            </trans-unit>
+            <trans-unit id="license-activation.Updates">
+                <source>Check Updates</source>
+            </trans-unit>
+            <trans-unit id="license-activation.licenseKey">
+                <source>Enter Your License Key</source>
+            </trans-unit>
+            <trans-unit id="license-activation.noRecordTitle">
+                <source>No License Found</source>
+            </trans-unit>
+            <trans-unit id="license-activation.noRecordDescription">
+                <source>Purchase premium TYPO3 extensions from the T3Planet Store.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.overwriteExtension">
+                <source>Overwrite Your Existing Extension</source>
+            </trans-unit>
+            <trans-unit id="license-activation.licensepLaceholder">
+                <source>Paste your license key here</source>
+            </trans-unit>
+            <trans-unit id="license-activation.btn-activate">
+                <source>Activate License &amp; Download Extension</source>
+            </trans-unit>
+            <trans-unit id="license-activation.btn-activate-composer">
+                <source>Activate License (install via Composer)</source>
+            </trans-unit>
+            <trans-unit id="license-activation.activated_composer_success">
+                <source>Your license key is successfully activated. The extension is not downloaded in Composer mode — run the Composer commands below to install it.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.activated_composer_steps_title">
+                <source>Next: Install via Composer</source>
+            </trans-unit>
+            <trans-unit id="license-activation.activated_composer_step1">
+                <source><![CDATA[
+                   <strong> Step1. </strong> composer config repositories.t3planet '{<br />
+                    "type": "composer",<br />
+                    "url": "https://composer.t3planet.cloud",<br />
+                    "only": ["%s"]<br />
+                    }' <br /><br />]]>
+                </source>
+            </trans-unit>
+            <trans-unit id="license-activation.activated_composer_stepcs">
+                <source><![CDATA[
+                   <strong> Step1. </strong> composer config repositories.t3planet '{<br />
+                    "type": "composer",<br />
+                    "url": "https://composer.t3planet.cloud",<br />
+                    "only": ["%s" ,"nitsan/ns-t3cs"]<br />
+                    }' <br /><br />]]>
+                </source>
+            </trans-unit>
+            <trans-unit id="license-activation.activated_composer_stepaf">
+                <source><![CDATA[
+                   <strong> Step1. </strong> composer config repositories.t3planet '{<br />
+                    "type": "composer",<br />
+                    "url": "https://composer.t3planet.cloud",<br />
+                    "only": ["%s"]<br />
+                    }' <br /><br />]]>
+                </source>
+            </trans-unit>
+            <trans-unit id="license-activation.activated_composer_step2">
+                <source>&lt;strong&gt; Step2.&lt;/strong&gt; composer config http-basic.composer.t3planet.cloud</source>
+            </trans-unit>
+            <trans-unit id="license-activation.activated_composer_step3">
+                <source><![CDATA[<br /><br />  <strong> Step3. </strong> composer req %s --with-all-dependencies<br /><br /> <b>See:</b> https://docs.t3planet.de/en/latest/License/LicenseActivation/Index.html]]></source>
+            </trans-unit>
+
+            <trans-unit id="license-activation.update_extension">
+                <source>Attention Please!</source>
+            </trans-unit>
+            <trans-unit id="license-activation.update_extension_msg">
+                <source>Are you sure that you want to overwrite the existing TYPO3 extension? Before proceeding, we suggest you backup your existing TYPO3 extension. Otherwise, no worries, your extension's current version will be backup at the `/uploads/ns_license/` directory.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.update_extension_btn_cancel">
+                <source>Cancel</source>
+            </trans-unit>
+            <trans-unit id="license-activation.update_extension_btn_update">
+                <source>Update Now</source>
+            </trans-unit>
+            <trans-unit id="license-activation.deactivation">
+                <source>The extension is successfully deactivated.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.reactivation">
+                <source>The extension has been successfully reactivated and repaired.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.activated">
+                <source>Your license key is successfully activated.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.overwrite_message">
+                <source>The extension is already available. If you still want to install it, check the "overwrite extension" checkbox.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.downloaded_successfully">
+                <source>The extension is successfully downloaded! Please activate the extension. Read more at https://docs.t3planet.com/en/latest/License/LicenseActivation/Index.html</source>
+            </trans-unit>
+            <trans-unit id="license-activation.downloaded_successfully_from_update">
+                <source>Your extension is successfully updated. No worries, we have taken a backup of your last version at this path /uploads/ns_license/</source>
+            </trans-unit>
+            <!-- Errors -->
+            <trans-unit id="errorMessage.license_not_entered">
+                <source>Please enter a valid License key.</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.license_not_found">
+                <source>License key not found for this extension</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.license_expired">
+                <source>Your annual license has expired. To continue receiving updates and support, please renew your license. For help, contact support at https://t3planet.com/support </source>
+            </trans-unit>
+            <trans-unit id="errorMessage.error1">
+                <source>Your provided license key is not valid.</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.error2">
+                <source>This license key is already registered on other domains. It cannot be used on more than %s domains.</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.error3">
+                <source>Your order is currently pending. For any questions, please submit a support ticket at https://t3planet.com/support.</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.error4">
+                <source>Your license key is valid, but your purchased extension %s is not compatible yet with TYPO3 v%s</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.invalid_data">
+                <source>Invalid input data</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.invalid_environment">
+                <source>Invalid environment selected. Please choose Production, Staging, or Local.</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.extension_key_required">
+                <source>Extension key is required</source>
+            </trans-unit>
+            <trans-unit id="errorMessage.default">
+                <source>Sorry! Something is wrong to connect at our License system server, Please try again or submit support ticket at https://t3planet.com/support</source>
+            </trans-unit>
+            <trans-unit id="license-activation.footerTitle">
+                <source>Need Help With Domain Registration?</source>
+            </trans-unit>
+            <trans-unit id="license-activation.footerTowTitle">
+                <source>How Does the License Work?</source>
+            </trans-unit>
+            <trans-unit id="license-activation.footerDescription">
+                <source>To use your license on local, staging, or testing environments, contact our support team to register those domains.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.footerTwoDescription">
+                <source>Learn how to obtain, activate, download, and install your purchased TYPO3 extensions with step-by-step guidance.</source>
+            </trans-unit>
+            <trans-unit id="license-activation.footerButton">
+                <source>Submit Your Ticket</source>
+            </trans-unit>
+            <trans-unit id="license-activation.licenseButton">
+                <source>How License Works</source>
+            </trans-unit>
+            <trans-unit id="license.key.up_to_date">
+                <source>Your extension is up to date</source>
+            </trans-unit>
+            <trans-unit id="license.key.update">
+                <source>Good news! New version of this extension is available, Please click on "Update to x.x.x" button to get latest version.</source>
+            </trans-unit>
+            <trans-unit id="license-deactivation.confirmation">
+                <source>Caution!</source>
+            </trans-unit>
+            <trans-unit id="license-deactivation.confirmation.message">
+                <source>Do you want to deactivate the license key from this domain? The TYPO3 extension will not more work on this domain.</source>
+            </trans-unit>
+            <trans-unit id="license-deactivation.button">
+                <source>Deactivate Now!</source>
+            </trans-unit>
+            <trans-unit id="license-activation.extension_repair">
+                <source>Your license key is successfully activated. The extension is successfully re-activated.</source>
+            </trans-unit>
+            <!-- Tab Labels -->
+            <trans-unit id="license-tabs.my-extensions">
+                <source>My Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.my-extensions.title">
+                <source>My Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.my-extensions.description">
+                <source>Manage your licenses and discover new extensions</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.ai-universe">
+                <source>AI Universe</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.ai-universe.title">
+                <source>AI Universe</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.ai-universe.description">
+                <source>Discover AI-powered TYPO3 extensions</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.extensions">
+                <source>Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.extensions.title">
+                <source>Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.extensions.description">
+                <source>Browse premium and free TYPO3 extensions</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.templates">
+                <source>Templates</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.templates.title">
+                <source>Templates</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.templates.description">
+                <source>Explore TYPO3 templates and sitepackages</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.all-licenses">
+                <source>All Licenses</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.all-licenses.title">
+                <source>All Licenses</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.all-licenses.description">
+                <source>View every license linked to your email after secure OTP verification</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.verify.title">
+                <source>Verify your email</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.verify.description">
+                <source>Enter the purchaser email to receive a one-time code. After verification, all associated licenses are shown for a limited time.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.email.label">
+                <source>Email address</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.email.placeholder">
+                <source>you@example.com</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.otp.label">
+                <source>Verification code</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.otp.placeholder">
+                <source>6-digit code</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.otp.sent_to">
+                <source>Please enter the 6-digit code we just sent to %s</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.otp.instructions">
+                <source>Please enter the 6-digit verification code sent to %s. Check your inbox and spam folder. If you experience any issues, please contact T3Planet Support.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.otp.modal.title">
+                <source>Verify Email</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.otp.resend.prompt">
+                <source>Didn't receive the code?</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.send_otp">
+                <source>Send code</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.sending">
+                <source>Sending…</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.verify">
+                <source>Verify</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.verifying">
+                <source>Verifying…</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.resend">
+                <source>Resend code</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.refresh">
+                <source>Refresh</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.switch_email">
+                <source>Use different email</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.view_domains">
+                <source>View domains</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.cancellation">
+                <source>Cancellation</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.verified_as">
+                <source>Showing all associated licenses under:</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.badge.total">
+                <source>%s total</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.badge.active">
+                <source>%s active</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.badge.expiring">
+                <source>%s expiring soon</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.summary">
+                <source>%1$s total · %2$s active</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.summary.expiring">
+                <source> · %1$s expiring soon</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.product">
+                <source>Product</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.license_key">
+                <source>License key</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.composer_username">
+                <source>Composer username</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.license_type">
+                <source>Allowed domain</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.latest_version">
+                <source>Latest Ext Version</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.installed_version">
+                <source>Installed</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.expiry">
+                <source>Expiry Date</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.status">
+                <source>Status</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.production_domain">
+                <source>Production domain</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.column.actions">
+                <source>Actions</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.search.placeholder">
+                <source>Search by license key, extension, or domain...</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.filter.trial">
+                <source>Trial</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.filter.attention">
+                <source>Attention</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.filter.status.all">
+                <source>All statuses</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.tab.all">
+                <source>All</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.tab.attention">
+                <source>Needs attention</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.button.export_csv">
+                <source>Export CSV</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.empty">
+                <source>No licenses found for this email.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.empty_filtered">
+                <source>No licenses match your filters.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.lifetime">
+                <source>Lifetime</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.status.active">
+                <source>Active</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.status.expired">
+                <source>Expired</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.status.inactive">
+                <source>Inactive</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.status.existing">
+                <source>Existing</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.status.pending">
+                <source>Pending</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.status.otp_verified">
+                <source>OTP verified</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.status.trial_started">
+                <source>Trial</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.domains.modal_title">
+                <source>Associated domains</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.domains.empty">
+                <source>No domains associated with this license.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.error.email">
+                <source>Please enter a valid email address.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.error.otp">
+                <source>Please enter the 6-digit code.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.error.verify_failed">
+                <source>Verification failed. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.error.session_expired">
+                <source>Your verification session has expired. Please verify your email again.</source>
+            </trans-unit>
+            <trans-unit id="license-all-licenses.session_cleared">
+                <source>Session cleared.</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.search-placeholder">
+                <source>Search products...</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.filter-all">
+                <source>All Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.filter-all-templates">
+                <source>All Templates</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.filter-premium">
+                <source>Premium Only</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.filter-free">
+                <source>Free Only</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.sort.label">
+                <source>Sort products</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.sort.ordering">
+                <source>Shop order</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.sort.price-asc">
+                <source>Price: Low → High</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.sort.price-desc">
+                <source>Price: High → Low</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.view.label">
+                <source>Catalog view</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.view.card">
+                <source>Card view</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.view.list">
+                <source>List view</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.hero.most-popular">
+                <source>Most Popular</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.hero.most-popular-template">
+                <source>Most Popular Template</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.list-heading">
+                <source>All products</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.list-heading.templates">
+                <source>Premium Templates</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.list-heading.premium-extensions">
+                <source>Premium Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.list-heading.premium-templates">
+                <source>Premium Templates</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.list-heading.premium-ai">
+                <source>Premium AI Products</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.list-heading.free-extensions">
+                <source>Free Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.list-heading.free-templates">
+                <source>Free Templates</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.list-heading.free-ai">
+                <source>Free AI Products</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail">
+                <source>Detail</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.back">
+                <source>Back</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.buy-now">
+                <source>Buy Now</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.get-started">
+                <source>Get Started</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.composer">
+                <source>Composer Require</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.composer.copy">
+                <source>Copy</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.composer.copied">
+                <source>Copied</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.resources">
+                <source>Resources</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.contribute">
+                <source>Contribute</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.resource.docs">
+                <source>Documentation</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.resource.report-issue">
+                <source>Found an issue</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.resource.product">
+                <source>T3Planet Page</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.resource.schedule">
+                <source>Schedule a Call</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.changelog.latest">
+                <source>Latest</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.author">
+                <source>Author</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.company">
+                <source>Company</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.last-update">
+                <source>Last Update</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.first-upload">
+                <source>First Upload</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.downloads">
+                <source>Downloads</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.category">
+                <source>Category</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.extension-key">
+                <source>Extension Key</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.version">
+                <source>Version</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta.state">
+                <source>State</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.empty">
+                <source>No products available. Click Get Updates to refresh the catalog.</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.overview">
+                <source>Overview</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.video">
+                <source>Installation video</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.video.iframe-title">
+                <source>Installation video</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.video.watch">
+                <source>Watch on YouTube</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.video.load">
+                <source>Load YouTube video</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.video.consent">
+                <source>This video is hosted by YouTube (Google). It is not loaded until you click the button.</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.video.privacy">
+                <source>Google Privacy Policy</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.video.revoke">
+                <source>Don't load YouTube</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.version-support">
+                <source>TYPO3 Version Support</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.version-support.label">
+                <source>This version supports TYPO3</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.tags">
+                <source>Tags</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security">
+                <source>Security &amp; Integrity</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.checksum-label">
+                <source>SHA-1 Checksum</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.checksum-hint">
+                <source>Verify this Composer SHA-1 checksum after downloading to ensure the file is authentic and unmodified.</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.copy">
+                <source>Copy checksum</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.copied">
+                <source>Copied</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.pgp-title">
+                <source>PGP Signed by T3Planet</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.pgp-text">
+                <source>All releases are cryptographically signed with T3Planet's PGP key. Signed by</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.verify-title">
+                <source>How to verify the checksum</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.verify-step1">
+                <source>Download the Composer release zip for this product version from the T3Planet Composer repository (the same archive Composer installs — not a TER zip).</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.verify-step2">
+                <source>Run one of the following commands on the downloaded zip:</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.verify-step2-linux">
+                <source>Linux</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.verify-step2-macos">
+                <source>macOS</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.security.verify-step3">
+                <source>Compare the output with the SHA-1 checksum above for this version — they must match exactly.</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.keywords">
+                <source>Keywords</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.features">
+                <source>Features</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.reviews">
+                <source>Reviews</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.references">
+                <source>References</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.documentation">
+                <source>Documentation</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.changelog">
+                <source>Changelog</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.faq">
+                <source>Frequently Asked Questions</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.related">
+                <source>Frequently Bought Together</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.related.view">
+                <source>View</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.demo.frontend">
+                <source>Frontend Demo</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.demo.live">
+                <source>Live Demo</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.demo.backend">
+                <source>Demo</source>
+            </trans-unit>
+            <trans-unit id="license-demo-modal.iframe-title">
+                <source>Product demo</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.meta">
+                <source>Details</source>
+            </trans-unit>
+            <trans-unit id="license-catalog.detail.dependencies">
+                <source>Dependencies</source>
+            </trans-unit>
+            <trans-unit id="license-loading.catalog">
+                <source>Loading catalog...</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.catalog-url-not-found">
+                <source>Catalog URL not found.</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.catalog-failed">
+                <source>Failed to load catalog data. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.catalog-error">
+                <source>Error loading catalog data. Please refresh the page.</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.shop">
+                <source>T3Planet Shop</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.shop.title">
+                <source>T3Planet Shop</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.shop.description">
+                <source>Browse premium extensions, templates, and AI products</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.services">
+                <source>TYPO3 Services</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.services.title">
+                <source>TYPO3 Services</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.services.description">
+                <source>Find professional TYPO3 services for your projects</source>
+            </trans-unit>
+            <trans-unit id="license-tabs.website-builder">
+                <source>Website Builder</source>
+            </trans-unit>
+            <trans-unit id="license-header.account">
+                <source>Account</source>
+            </trans-unit>
+            <!-- Extensions Filter Labels -->
+            <trans-unit id="license-extensions.search-placeholder">
+                <source>Search my extensions...</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.filter-all">
+                <source>All Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.filter-premium">
+                <source>Premium Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.filter-trial">
+                <source>Trial Only</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.filter-free">
+                <source>Free Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.section-title-free">
+                <source>Free Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.section-title-premium">
+                <source>Premium Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.section-subtitle-free">
+                <source>100% free</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.section-subtitle-premium">
+                <source>licensed extensions</source>
+            </trans-unit>
+            <trans-unit id="license-extensions.get-updates">
+                <source>Get Updates</source>
+            </trans-unit>
+            <trans-unit id="license-shop.all-extensions">
+                <source>All Extensions</source>
+            </trans-unit>
+            <trans-unit id="license-shop.all-templates">
+                <source>All Templates</source>
+            </trans-unit>
+            <trans-unit id="license-shop.all-sections">
+                <source>All Sections</source>
+            </trans-unit>
+            <trans-unit id="license-shop.know-more">
+                <source>Know More</source>
+            </trans-unit>
+            <trans-unit id="license-shop.live-demo">
+                <source>Demo</source>
+            </trans-unit>
+            <trans-unit id="license-shop.free-trial">
+                <source>Free Trial</source>
+            </trans-unit>
+            <!-- Services Filter Labels -->
+            <trans-unit id="license-services.search-placeholder">
+                <source>Search TYPO3 Services...</source>
+            </trans-unit>
+            <trans-unit id="license-services.filter-all-categories">
+                <source>All Categories</source>
+            </trans-unit>
+            <trans-unit id="license-services.filter-support-products">
+                <source>For Support Products</source>
+            </trans-unit>
+            <trans-unit id="license-services.filter-decision-makers">
+                <source>For Decision Makers</source>
+            </trans-unit>
+            <trans-unit id="license-services.filter-marketers">
+                <source>For Marketers</source>
+            </trans-unit>
+            <trans-unit id="license-services.filter-developers">
+                <source>For Developers</source>
+            </trans-unit>
+            <trans-unit id="license-services.filter-administrators">
+                <source>For Administrators</source>
+            </trans-unit>
+            <trans-unit id="license-services.filter-cms-migration">
+                <source>For CMS Migration</source>
+            </trans-unit>
+            <trans-unit id="license-services.get-updates">
+                <source>Get Updates</source>
+            </trans-unit>
+            <trans-unit id="license-documentation">
+                <source>Documentation</source>
+            </trans-unit>
+            <trans-unit id="license-domains-active">
+                <source>Domains Active</source>
+            </trans-unit>
+            <trans-unit id="license-click-to-manage-domains">
+                <source>Manage Domains</source>
+            </trans-unit>
+            <trans-unit id="license-new-update-version-available">
+                <source>New Update version available: v%s</source>
+            </trans-unit>
+            <trans-unit id="license-activation.description">
+                <source>Manage your licenses and discover new extensions</source>
+            </trans-unit>
+            <trans-unit id="license.trial.extend">
+                <source>Extend Trial</source>
+            </trans-unit>
+            <trans-unit id="license.trial.extended_successfully">
+                <source>Trial period extended by 15 days</source>
+            </trans-unit>
+            <trans-unit id="license.trial.extend_failed">
+                <source>Failed to extend trial</source>
+            </trans-unit>
+            <trans-unit id="license.trial.already_extended">
+                <source>Trial has already been extended</source>
+            </trans-unit>
+            <trans-unit id="license.trial.lifetime_not_eligible">
+                <source>Lifetime licenses are not eligible for trial extension.</source>
+            </trans-unit>
+            <trans-unit id="license.trial.extend_once_only">
+                <source>Trial can only be extended once</source>
+            </trans-unit>
+            <trans-unit id="license.trial.confirm_message">
+                <source>Extend your trial period by 15 days?</source>
+            </trans-unit>
+            <trans-unit id="license.trial.extend_error_exception">
+                <source>Failed to extend trial: %s</source>
+            </trans-unit>
+            <!-- Add domain -->
+            <trans-unit id="license.domain.added_successfully">
+                <source>%s domain has been added successfully.</source>
+            </trans-unit>
+            <trans-unit id="license.domain.already_exists">
+                <source>%s domain is already registered for this license.</source>
+            </trans-unit>
+            <trans-unit id="license.domain.deleted_successfully">
+                <source>%s domain has been removed successfully.</source>
+            </trans-unit>
+            <trans-unit id="license.domain.not_found">
+                <source>Domain was not found for this license.</source>
+            </trans-unit>
+            <trans-unit id="license.domain.updated_successfully">
+                <source>%s domain has been updated successfully.</source>
+            </trans-unit>
+            <trans-unit id="license-domains.edit_modal.title">
+                <source>Edit Domain</source>
+            </trans-unit>
+            <trans-unit id="license-domains.edit_modal.subtitle">
+                <source>Update the registered domain name</source>
+            </trans-unit>
+            <trans-unit id="license-domains.edit_modal.field.current_domain">
+                <source>Current domain</source>
+            </trans-unit>
+            <trans-unit id="license-domains.edit_modal.field.new_domain">
+                <source>New domain</source>
+            </trans-unit>
+            <trans-unit id="license-domains.button.save_domain">
+                <source>Save</source>
+            </trans-unit>
+            <trans-unit id="license-services.need-custom-solution">
+                <source>Need a Custom Solution?</source>
+            </trans-unit>
+            <trans-unit id="license-services.custom-solution-description">
+                <source>Get a free consultation from our TYPO3 experts</source>
+            </trans-unit>
+            <trans-unit id="license-services.contact-us">
+                <source>Contact Us</source>
+            </trans-unit>
+            <trans-unit id="license-services.learn-more">
+                <source>Learn More</source>
+            </trans-unit>
+            <!-- Footer Labels -->
+            <trans-unit id="license-footer.developed-by">
+                <source>Developed with 💙 by Team T3Planet.</source>
+            </trans-unit>
+            <trans-unit id="license-footer.developed-by.prefix">
+                <source>Developed with 💙 by Team </source>
+            </trans-unit>
+            <trans-unit id="license-footer.developed-by.brand">
+                <source>T3Planet.</source>
+            </trans-unit>
+            <trans-unit id="license-footer.developed-by.link">
+                <source>https://t3planet.de/en/</source>
+            </trans-unit>
+            <trans-unit id="license-footer.about">
+                <source>About</source>
+            </trans-unit>
+            <trans-unit id="license-footer.about.link">
+                <source>https://t3planet.de/en/</source>
+            </trans-unit>
+            <trans-unit id="license-footer.demo">
+                <source>Demo</source>
+            </trans-unit>
+            <trans-unit id="license-footer.demo-guide">
+                <source>Demo Guide</source>
+            </trans-unit>
+            <trans-unit id="license-footer.documentation">
+                <source>Documentation</source>
+            </trans-unit>
+            <trans-unit id="license-footer.support">
+                <source>Support</source>
+            </trans-unit>
+            <!-- Loading Labels -->
+            <trans-unit id="license-loading.loading">
+                <source>Loading...</source>
+            </trans-unit>
+            <trans-unit id="license-loading.shop">
+                <source>Loading shop data...</source>
+            </trans-unit>
+            <trans-unit id="license-loading.services">
+                <source>Loading services data...</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.shop-url-not-found">
+                <source>Shop URL not found.</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.shop-failed">
+                <source>Failed to load shop data. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.shop-error">
+                <source>Error loading shop data. Please refresh the page.</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.services-url-not-found">
+                <source>Services URL not found.</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.services-failed">
+                <source>Failed to load services data. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="license-loading.error.services-error">
+                <source>Error loading services data. Please refresh the page.</source>
+            </trans-unit>
+            <trans-unit id="license.renew">
+                <source>Renew</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.title">
+                <source>Renew Subscription</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.close">
+                <source>Close</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.cancel">
+                <source>Cancel</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.status_label">
+                <source>Status:</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.expiry_label">
+                <source>Expiry Date:</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.status.active">
+                <source>Active</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.status.expiring">
+                <source>Expiring Soon</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.status.expired">
+                <source>Expired</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.intro">
+                <source>Your annual subscription for this product is nearing renewal. Renew to keep uninterrupted access to product access, updates and support from our team.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step1_prefix">
+                <source>Step 1. Log in to your account:</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step1_num">
+                <source>Step 1.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step1_text">
+                <source>Log in to your account:</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step2">
+                <source>Step 2. Open the Invoice module and pay your renewal invoice.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step2_num">
+                <source>Step 2.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step2_text">
+                <source>Open the Invoice module and pay your renewal invoice.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step3">
+                <source>Step 3. Once we receive your payment, we'll manually activate your renewal within 2 business days and notify you by email.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step3_num">
+                <source>Step 3.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.step3_text">
+                <source>Once we receive your payment, we'll manually activate your renewal within 2 business days and notify you by email.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.note">
+                <source>Note: Renewals are currently processed manually. Auto-renewal is coming soon.</source>
+            </trans-unit>
+            <trans-unit id="license.renew.modal.cta">
+                <source>Renew Now</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.title">
+                <source>Cancellation Request</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.close">
+                <source>Close</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.cancel">
+                <source>Cancel</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.intro">
+                <source>Need to cancel your subscription? Follow the steps below and our support team will assist you.</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.step1_num">
+                <source>Step 1.</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.step1_text">
+                <source>Log in to your account:</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.step2_num">
+                <source>Step 2.</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.step2_text">
+                <source>Submit your cancellation request from your account or contact support.</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.step3_num">
+                <source>Step 3.</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.step3_text">
+                <source>Our team will review and confirm cancellation by email.</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.note">
+                <source>Note: Your request is handled by our support team and confirmation is sent by email.</source>
+            </trans-unit>
+            <trans-unit id="license.cancellation.modal.cta">
+                <source>Contact Support</source>
+            </trans-unit>
+            <trans-unit id="license.buy">
+                <source>Buy</source>
+            </trans-unit>
+            <!-- Domains & Auth Logs Modal -->
+            <trans-unit id="license-domains.modal.title">
+                <source>Manage domains and view authentication logs</source>
+            </trans-unit>
+            <trans-unit id="license-domains.tab.domains">
+                <source>Domains</source>
+            </trans-unit>
+            <trans-unit id="license-domains.tab.auth_logs">
+                <source>Authentication Logs</source>
+            </trans-unit>
+            <trans-unit id="license-domains.search_placeholder">
+                <source>Search domains...</source>
+            </trans-unit>
+            <trans-unit id="license-domains.filter.environment.all">
+                <source>All Environments</source>
+            </trans-unit>
+            <trans-unit id="license-domains.filter.environment.production">
+                <source>Production</source>
+            </trans-unit>
+            <trans-unit id="license-domains.filter.environment.staging">
+                <source>Staging</source>
+            </trans-unit>
+            <trans-unit id="license-domains.filter.environment.local">
+                <source>Local</source>
+            </trans-unit>
+            <trans-unit id="license-domains.button.add_domain">
+                <source>Add Domain</source>
+            </trans-unit>
+            <!-- Authentication search Logs -->
+            <trans-unit id="license-auth-logs.search_placeholder">
+                <source>Search logs...</source>
+            </trans-unit>
+            <!-- Filter in Authentication Logs -->
+            <trans-unit id="license-auth.filter.type.all">
+                <source>All Logs</source>
+            </trans-unit>
+            <trans-unit id="license-auth.filter.type.domain_removed">
+                <source>Domain Removed</source>
+            </trans-unit>
+            <trans-unit id="license-auth.filter.type.domain_added">
+                <source>Domain Added</source>
+            </trans-unit>
+            <trans-unit id="license-auth.filter.type.domain_limit_reached">
+                <source>Domain Limit Reached</source>
+            </trans-unit>
+            <trans-unit id="license-auth.filter.type.domain_updated">
+                <source>Domain Updated</source>
+            </trans-unit>
+            <trans-unit id="license-auth.filter.type.error2">
+                <source>Error</source>
+            </trans-unit>
+            <trans-unit id="license-auth-logs.no_matching">
+                <source>No matching auth logs found.</source>
+            </trans-unit>
+            <trans-unit id="license-domains.add_modal.title">
+                <source>New Domain</source>
+            </trans-unit>
+            <trans-unit id="license-domains.add_modal.subtitle">
+                <source>Add a new domain to your license</source>
+            </trans-unit>
+            <trans-unit id="license-domains.add_modal.field.domain.label">
+                <source>Domain</source>
+            </trans-unit>
+            <trans-unit id="license-domains.add_modal.field.domain.placeholder">
+                <source>example.com</source>
+            </trans-unit>
+            <trans-unit id="license-domains.add_modal.field.domain.help">
+                <source>Enter the domain name without http:// or https://</source>
+            </trans-unit>
+            <trans-unit id="license-domains.add_modal.field.environment.label">
+                <source>Environment</source>
+            </trans-unit>
+            <trans-unit id="license-domains.add_modal.field.environment.placeholder">
+                <source>Select environment</source>
+            </trans-unit>
+            <trans-unit id="license-expire-days">
+                <source>License Expires in %s Days</source>
+            </trans-unit>
+            <!-- Fetch data (shop / services / extensions) -->
+            <trans-unit id="fetchData.success.data_updated">
+                <source>Data updated successfully</source>
+            </trans-unit>
+            <trans-unit id="fetchData.success.extension_logs_updated">
+                <source>Extension logs updated successfully</source>
+            </trans-unit>
+            <trans-unit id="fetchData.success.shop_updated">
+                <source>Shop data updated successfully</source>
+            </trans-unit>
+            <trans-unit id="fetchData.success.services_updated">
+                <source>Services data updated successfully</source>
+            </trans-unit>
+            <trans-unit id="fetchData.error.failed">
+                <source>Failed to retrieve data. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="fetchData.error.no_license_keys">
+                <source>No license keys found. Add a license first to fetch details</source>
+            </trans-unit>
+            <trans-unit id="license-expired">
+                <source>License Expired</source>
+            </trans-unit>
+            <!-- Help Widget Labels -->
+            <trans-unit id="license-help-widget.aria-label">
+                <source>Need help?</source>
+            </trans-unit>
+            <trans-unit id="license-help-widget.title">
+                <source>Need Help?</source>
+            </trans-unit>
+            <trans-unit id="license-help-widget.description">
+                <source>Our support team is here to assist you</source>
+            </trans-unit>
+            <trans-unit id="license-help-widget.live-chat">
+                <source>Live Chat</source>
+            </trans-unit>
+            <trans-unit id="license-help-widget.knowledge-base">
+                <source>Knowledge Base</source>
+            </trans-unit>
+            <trans-unit id="license-help-widget.email-support">
+                <source>Email Support</source>
+            </trans-unit>
+            <trans-unit id="license-help-widget.rate-us">
+                <source>Rate Us</source>
+            </trans-unit>
+            <trans-unit id="extension.search.no_result">
+                <source>No extensions found matching your criteria</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.button.get_new">
+                <source>Get New License</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.modal.title">
+                <source>Get New License</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.modal.subtitle">
+                <source>Select a product to start a free 30-day trial or buy a license.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.meta">
+                <source>Get New License · Step %d of %d</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.kicker.before">
+                <source>Get New License · Step </source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.kicker.of">
+                <source> of </source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.stepper_label">
+                <source>License setup steps</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.step.welcome">
+                <source>Welcome</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.step.products">
+                <source>Mode</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.step.details">
+                <source>Details</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.step.otp">
+                <source>Verify</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.step.success">
+                <source>Done</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.title.welcome">
+                <source>Welcome to Get New License</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.title.products">
+                <source>Free Trial or Purchase</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.title.form">
+                <source>Trial details</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.form.lead">
+                <source>Enter your contact details and domain to receive a verification code for your free trial.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.purchase.lead">
+                <source>Review the price and terms, then continue to secure checkout for your full license.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.title.purchase">
+                <source>Confirm purchase</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.title.otp">
+                <source>Verify your email</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.title.success">
+                <source>You're all set</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.intro.title">
+                <source>T3Planet License Setup</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.intro.text">
+                <source>This short wizard helps you start a free trial or buy a license. It usually takes under 2 minutes.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.checklist.title">
+                <source>What you'll set up</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.checklist.product.title">
+                <source>Product</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.checklist.product.text">
+                <source>Pick the extension or template you want to license.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.checklist.mode.title">
+                <source>Trial or purchase</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.checklist.mode.text">
+                <source>Start a free 30-day trial or buy a full license.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.checklist.activate.title">
+                <source>Activate on this site</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.checklist.activate.text">
+                <source>Verify your email (trial) or complete checkout, then activate the key here.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.callout">
+                <source>You can close this wizard anytime and continue later from Get New License.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.button.skip">
+                <source>Skip step</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.button.start">
+                <source>Get Started</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.select_product">
+                <source>Select a product</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.search_product">
+                <source>Search products</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.search_product_placeholder">
+                <source>Search by name or extension key…</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.search_no_match">
+                <source>No products match your search.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.loading">
+                <source>Loading products…</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.no_products">
+                <source>No products are available right now.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.choose_product">
+                <source>Choose a product…</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.other_products">
+                <source>Other products</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.select_product_first">
+                <source>Please select a product first.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.error.load_failed">
+                <source>Could not load products. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.error.generic">
+                <source>Something went wrong. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.notification.warning">
+                <source>Warning</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.notification.error">
+                <source>Error</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.notification.success">
+                <source>Success</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.notification.info">
+                <source>Notice</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.mode.trial">
+                <source>Start Free Trial</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.mode.buy">
+                <source>Buy / Purchase</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.heading">
+                <source>License mode</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.sub">
+                <source>Choose how you want to get your license. You can switch between trial and purchase anytime before you continue.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.trial.title">
+                <source>Free Trial</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.trial.badge">
+                <source>Recommended</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.trial.desc">
+                <source>Start a free 30-day trial for the selected product. No payment required to evaluate features on your domain.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.trial.meta1">
+                <source>No credit card required</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.trial.meta2">
+                <source>Full feature access for 30 days</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.trial.meta3">
+                <source>Activate instantly after email verification</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.trial.pricing">
+                <source>Free for 30 days · Upgrade to a full license anytime</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.buy.title">
+                <source>Buy / Purchase</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.buy.button">
+                <source>Buy Now</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.buy.badge">
+                <source>Full license</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.buy.desc">
+                <source>Purchase a full license and complete checkout securely. Your license is activated automatically after payment.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.buy.meta1">
+                <source>Secure checkout on t3planet.shop</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.buy.meta2">
+                <source>Production-ready license key</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.wizard.mode.buy.meta3">
+                <source>Activate on this site after payment</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.selected_product">
+                <source>Selected product</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.name">
+                <source>Name</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.name_placeholder">
+                <source>Your name</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.email">
+                <source>Email</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.email_placeholder">
+                <source>you@example.com</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.domain">
+                <source>Domain</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.domain_placeholder">
+                <source>example.com</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.domain_help">
+                <source>Enter a single domain where you will use this extension (no comma-separated list).</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.terms_prefix">
+                <source>I agree to the</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.terms_link">
+                <source>Terms &amp; Conditions</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.terms_and">
+                <source>and</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.privacy_link">
+                <source>Privacy Policy</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.error.email">
+                <source>Please enter a valid email address.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.error.disposable_email">
+                <source>Temporary or disposable email addresses are not allowed.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.error.domain">
+                <source>Please enter your domain.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.error.domain_multiple">
+                <source>Please enter only one domain (comma-separated domains are not allowed).</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.error.domain_format">
+                <source>Enter a valid domain (e.g. t3planet.de, typo3-src-12.4.38.ddev.site).</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.error.terms">
+                <source>Please accept the Terms &amp; Conditions and Privacy Policy.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.sending">
+                <source>Sending…</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.form.submit">
+                <source>Send Code</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.otp.title">
+                <source>Verify Email</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.otp.sent_to">
+                <source>Please enter the 6-digit code we just sent to %s</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.otp.no_code">
+                <source>Didn't receive the code?</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.otp.resend">
+                <source>Resend code</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.otp.verify">
+                <source>Verify &amp; Activate</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.otp.verifying">
+                <source>Verifying…</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.otp.error.invalid">
+                <source>The code is incorrect or has expired. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.otp.attempts_left">
+                <source>%d attempt(s) left.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.title">
+                <source>Your trial is ready!</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.subtitle">
+                <source>Your 30-day free trial license has been created.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.license_key">
+                <source>License key</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.email_note">
+                <source>We've also emailed the license details to you.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.done">
+                <source>Done</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.close">
+                <source>Close</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.activate">
+                <source>Activate license</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.activating">
+                <source>Activating…</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.activate_failed">
+                <source>Could not activate the license. You can Activate it manually on this page.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.success.activate_missing_key">
+                <source>No license key to activate. Check your email, then Activate it on this page.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.button.back">
+                <source>Back</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.button.continue">
+                <source>Continue</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.unavailable">
+                <source>Purchase is not available for this product yet.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.price_label">
+                <source>Price</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.price_empty">
+                <source>See checkout</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.billing_annual">
+                <source>/ year</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.help">
+                <source>You will complete payment securely on t3planet.shop. After payment, your license is activated automatically.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.pay">
+                <source>Proceed to payment</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.preparing">
+                <source>Preparing…</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.checkout_invalid">
+                <source>This checkout link is not allowed.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.open_new_tab">
+                <source>Open in new tab</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.checkout_title">
+                <source>T3Planet Checkout</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.success.title">
+                <source>Your license is ready!</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.success.subtitle">
+                <source>Your license has been created.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.success.email_note">
+                <source>We've also emailed the license details to you.</source>
+            </trans-unit>
+            <trans-unit id="license-get-new.buy.success.flash">
+                <source>Payment received. Check your email for the license key, then Activate it on this page.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

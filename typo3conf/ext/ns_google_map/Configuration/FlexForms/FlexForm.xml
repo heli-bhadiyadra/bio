@@ -1,0 +1,1162 @@
+<T3DataStructure>
+	<meta>
+		<langDisable>1</langDisable>
+	</meta>
+	<sheets>
+		<!--
+			################################
+			  SHEET General Settings
+			################################
+		-->
+		<sDEF>
+			<ROOT>
+				<sheetTitle>
+					LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.sheetTitle</sheetTitle>
+				<type>array</type>
+				<el>
+					<settings.address>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.address</label>
+						<config>
+							<type>select</type>
+							<renderType>selectMultipleSideBySide</renderType>
+							<foreign_table>tx_nsgooglemap_domain_model_address</foreign_table>
+							<foreign_table_where>AND
+								tx_nsgooglemap_domain_model_address.sys_language_uid =
+								###REC_FIELD_sys_language_uid###</foreign_table_where>
+							<size>8</size>
+							<maxitems>999</maxitems>
+						</config>
+					</settings.address>
+					<settings.sorting>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.sorting</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+						</config>
+					</settings.sorting>
+					<settings.sortby>
+						<displayCond>FIELD:settings.sorting:=:1</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.sortby</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.sortby.title</numIndex>
+									<numIndex index="1">title</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.sortby.crdate</numIndex>
+									<numIndex index="1">crdate</numIndex>
+								</numIndex>
+							</items>
+						</config>
+					</settings.sortby>
+					<settings.sorttype>
+						<displayCond>FIELD:settings.sorting:=:1</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.sorttype</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.sorttype.asc</numIndex>
+									<numIndex index="1">ORDER_ASCENDING</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.sorttype.desc</numIndex>
+									<numIndex index="1">ORDER_DESCENDING</numIndex>
+								</numIndex>
+							</items>
+						</config>
+					</settings.sorttype>
+					<settings.width>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.width</label>
+						<config>
+							<type>input</type>
+							<size>30</size>
+							<max>4</max>
+							<placeholder>900</placeholder>
+						</config>
+					</settings.width>
+					<settings.height>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.height</label>
+						<config>
+						<placeholder>500</placeholder>
+							<type>input</type>
+							<size>30</size>
+							<max>4</max>
+						</config>
+					</settings.height>
+				</el>
+			</ROOT>
+		</sDEF>
+
+		<!--
+		################################
+		  SHEET Initial Settings
+		################################
+		-->
+		<mapSetting>
+			<ROOT>
+				<sheetTitle>
+					LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.mapSetting</sheetTitle>
+				<type>array</type>
+				<el>
+					<settings.defaulttype>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.defaulttype</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>radio</type>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.defaulttype.0</numIndex>
+									<numIndex index="1">0</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.defaulttype.1</numIndex>
+									<numIndex index="1">1</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.defaulttype.2</numIndex>
+									<numIndex index="1">2</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.defaulttype.3</numIndex>
+									<numIndex index="1">3</numIndex>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.defaulttype.4</numIndex>
+									<numIndex index="1">4</numIndex>
+								</numIndex>
+							</items>
+							<default>0</default>
+						</config>
+					</settings.defaulttype>
+					<settings.theme>
+						<displayCond>FIELD:settings.defaulttype:=:4</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:change_theme</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.ChangeTheme</numIndex>
+									<numIndex index="1">default</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.ExpressRoute</numIndex>
+									<numIndex index="1">ExpressRoute</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.DarkBluePower</numIndex>
+									<numIndex index="1">DarkBluePower</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.Energy</numIndex>
+									<numIndex index="1">Energy</numIndex>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.UltraLight</numIndex>
+									<numIndex index="1">UltraLight</numIndex>
+								</numIndex>
+								<numIndex index="5" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.GreenSerenity</numIndex>
+									<numIndex index="1">GreenSerenity</numIndex>
+								</numIndex>
+								<numIndex index="6" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.BlackAndWhite</numIndex>
+									<numIndex index="1">BlackAndWhite</numIndex>
+								</numIndex>
+							</items>
+						</config>
+					</settings.theme>
+					<settings.zoom>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.zoom</label>
+						<config>
+							<type>input</type>
+							<default>20</default>
+							<size>30</size>
+							<eval>int</eval>
+							<range>
+								<lower>1</lower>
+								<upper>22</upper>
+							</range>
+						</config>
+					</settings.zoom>
+					<settings.scrollzoom>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.scrollzoom</label>
+							<displayCond>FIELD:settings.draggable:=:1</displayCond>
+						<config>
+							<type>check</type>
+						</config>
+					</settings.scrollzoom>
+					<settings.draggable>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.draggable</label>
+						<config>
+							<type>check</type>
+						</config>
+					</settings.draggable>
+					<settings.doubleclickzoom>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.doubleclickzoom</label>
+							<displayCond>FIELD:settings.draggable:=:1</displayCond>
+						<config>
+							<type>check</type>
+						</config>
+					</settings.doubleclickzoom>
+				</el>
+			</ROOT>
+		</mapSetting>
+
+		<!--
+		################################
+		  SHEET Controls Settings
+		################################
+		-->
+		<controls>
+			<ROOT>
+				<sheetTitle>
+					LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controls</sheetTitle>
+				<type>array</type>
+				<el>
+					<settings.hideListing>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.hideListing</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+							<default>0</default>
+						</config>
+					</settings.hideListing>
+					<settings.listHideFrom>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.listHideFrom</label>
+						<displayCond>FIELD:settings.hideListing:=:1</displayCond>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.listHideFrom.everywhere</numIndex>
+									<numIndex index="1">1</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.listHideFrom.listViewOnly</numIndex>
+									<numIndex index="1">2</numIndex>
+								</numIndex>
+							</items>
+							<default>1</default>
+						</config>
+
+					</settings.listHideFrom>
+					<settings.mapcontrol>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.mapcontrol</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+							<default>1</default>
+						</config>
+
+					</settings.mapcontrol>
+					<settings.maptype>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.maptype</label>
+						<displayCond>FIELD:settings.mapcontrol:=:1</displayCond>
+						<config>
+							<type>select</type>
+							<renderType>selectMultipleSideBySide</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.maptype.0</numIndex>
+									<numIndex index="1">0</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.maptype.1</numIndex>
+									<numIndex index="1">1</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.maptype.2</numIndex>
+									<numIndex index="1">2</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.maptype.3</numIndex>
+									<numIndex index="1">3</numIndex>
+								</numIndex>
+							</items>
+							<maxitems>10</maxitems>
+						</config>
+
+					</settings.maptype>
+					<settings.controlstyle>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlstyle</label>
+						<onChange>reload</onChange>
+						<displayCond>FIELD:settings.mapcontrol:=:1</displayCond>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlstyle.0</numIndex>
+									<numIndex index="1">DEFAULT</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlstyle.1</numIndex>
+									<numIndex index="1">DROPDOWN_MENU</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlstyle.2</numIndex>
+									<numIndex index="1">HORIZONTAL_BAR</numIndex>
+								</numIndex>
+							</items>
+							<default>DEFAULT</default>
+						</config>
+
+					</settings.controlstyle>
+					<settings.mapcontrolposition>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.mapcontrolposition</label>
+						<displayCond>FIELD:settings.mapcontrol:=:1</displayCond>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.0</numIndex>
+									<numIndex index="1">TOP_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.1</numIndex>
+									<numIndex index="1">TOP_LEFT</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.2</numIndex>
+									<numIndex index="1">TOP_RIGHT</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.3</numIndex>
+									<numIndex index="1">LEFT_TOP</numIndex>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.4</numIndex>
+									<numIndex index="1">RIGHT_TOP</numIndex>
+								</numIndex>
+								<numIndex index="5" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.5</numIndex>
+									<numIndex index="1">LEFT_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="6" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.6</numIndex>
+									<numIndex index="1">RIGHT_CENTER</numIndex>
+								</numIndex>
+							</items>
+							<itemsProcFunc>Nitsan\NsGoogleMap\UserFunc\Field->listOptions</itemsProcFunc>
+							<default>TOP_CENTER</default>
+						</config>
+
+					</settings.mapcontrolposition>
+					<settings.zoomcontrol>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.zoomcontrol</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+							<default>1</default>
+						</config>
+
+					</settings.zoomcontrol>
+					<settings.zoomcontrolposition>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.zoomcontrolposition</label>
+						<displayCond>FIELD:settings.zoomcontrol:=:1</displayCond>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.0</numIndex>
+									<numIndex index="1">TOP_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.1</numIndex>
+									<numIndex index="1">TOP_LEFT</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.2</numIndex>
+									<numIndex index="1">TOP_RIGHT</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.3</numIndex>
+									<numIndex index="1">LEFT_TOP</numIndex>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.4</numIndex>
+									<numIndex index="1">RIGHT_TOP</numIndex>
+								</numIndex>
+								<numIndex index="5" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.5</numIndex>
+									<numIndex index="1">LEFT_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="6" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.6</numIndex>
+									<numIndex index="1">RIGHT_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="7" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.7</numIndex>
+									<numIndex index="1">LEFT_BOTTOM</numIndex>
+								</numIndex>
+								<numIndex index="8" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.8</numIndex>
+									<numIndex index="1">RIGHT_BOTTOM</numIndex>
+								</numIndex>
+								<numIndex index="9" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.9</numIndex>
+									<numIndex index="1">BOTTOM_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="10" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.10</numIndex>
+									<numIndex index="1">BOTTOM_LEFT</numIndex>
+								</numIndex>
+								<numIndex index="11" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.11</numIndex>
+									<numIndex index="1">BOTTOM_RIGHT</numIndex>
+								</numIndex>
+							</items>
+							<default>TOP_CENTER</default>
+						</config>
+
+					</settings.zoomcontrolposition>
+					<settings.fullscreencontrol>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.fullscreencontrol</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+							<default>1</default>
+						</config>
+
+					</settings.fullscreencontrol>
+					<settings.screencontrolposition>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.screencontrolposition</label>
+						<displayCond>FIELD:settings.fullscreencontrol:=:1</displayCond>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.0</numIndex>
+									<numIndex index="1">TOP_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.1</numIndex>
+									<numIndex index="1">TOP_LEFT</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.2</numIndex>
+									<numIndex index="1">TOP_RIGHT</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.3</numIndex>
+									<numIndex index="1">LEFT_TOP</numIndex>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.4</numIndex>
+									<numIndex index="1">RIGHT_TOP</numIndex>
+								</numIndex>
+								<numIndex index="5" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.5</numIndex>
+									<numIndex index="1">LEFT_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="6" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.6</numIndex>
+									<numIndex index="1">RIGHT_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="7" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.7</numIndex>
+									<numIndex index="1">LEFT_BOTTOM</numIndex>
+								</numIndex>
+								<numIndex index="8" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.8</numIndex>
+									<numIndex index="1">RIGHT_BOTTOM</numIndex>
+								</numIndex>
+								<numIndex index="9" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.9</numIndex>
+									<numIndex index="1">BOTTOM_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="10" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.10</numIndex>
+									<numIndex index="1">BOTTOM_LEFT</numIndex>
+								</numIndex>
+								<numIndex index="11" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.11</numIndex>
+									<numIndex index="1">BOTTOM_RIGHT</numIndex>
+								</numIndex>
+							</items>
+							<default>TOP_CENTER</default>
+						</config>
+
+					</settings.screencontrolposition>
+					<settings.streetviewcontrol>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.streetviewcontrol</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+							<default>1</default>
+						</config>
+
+					</settings.streetviewcontrol>
+					<settings.streetcontrolposition>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.streetcontrolposition</label>
+						<displayCond>FIELD:settings.streetviewcontrol:=:1</displayCond>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.0</numIndex>
+									<numIndex index="1">TOP_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.1</numIndex>
+									<numIndex index="1">TOP_LEFT</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.2</numIndex>
+									<numIndex index="1">TOP_RIGHT</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.3</numIndex>
+									<numIndex index="1">LEFT_TOP</numIndex>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.4</numIndex>
+									<numIndex index="1">RIGHT_TOP</numIndex>
+								</numIndex>
+								<numIndex index="5" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.5</numIndex>
+									<numIndex index="1">LEFT_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="6" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.6</numIndex>
+									<numIndex index="1">RIGHT_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="7" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.7</numIndex>
+									<numIndex index="1">LEFT_BOTTOM</numIndex>
+								</numIndex>
+								<numIndex index="8" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.8</numIndex>
+									<numIndex index="1">RIGHT_BOTTOM</numIndex>
+								</numIndex>
+								<numIndex index="9" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.9</numIndex>
+									<numIndex index="1">BOTTOM_CENTER</numIndex>
+								</numIndex>
+								<numIndex index="10" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.10</numIndex>
+									<numIndex index="1">BOTTOM_LEFT</numIndex>
+								</numIndex>
+								<numIndex index="11" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.controlposition.11</numIndex>
+									<numIndex index="1">BOTTOM_RIGHT</numIndex>
+								</numIndex>
+							</items>
+							<default>TOP_CENTER</default>
+						</config>
+
+					</settings.streetcontrolposition>
+					<settings.scalecontrol>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.scalecontrol</label>
+						<config>
+							<type>check</type>
+							<default>1</default>
+						</config>
+
+					</settings.scalecontrol>
+				</el>
+			</ROOT>
+		</controls>
+
+		<!--
+		################################
+		  SHEET Marker Settings
+		################################
+		-->
+		<markerSetting>
+			<ROOT>
+
+				<sheetTitle>
+					LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.markerSetting</sheetTitle>
+
+				<type>array</type>
+				<el>
+					<settings.label>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.label</label>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.label>
+					<settings.opacity>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.opacity</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">0.1</numIndex>
+									<numIndex index="1">0.1</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">0.2</numIndex>
+									<numIndex index="1">0.2</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">0.3</numIndex>
+									<numIndex index="1">0.3</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">0.4</numIndex>
+									<numIndex index="1">0.4</numIndex>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<numIndex index="0">0.5</numIndex>
+									<numIndex index="1">0.5</numIndex>
+								</numIndex>
+								<numIndex index="5" type="array">
+									<numIndex index="0">0.6</numIndex>
+									<numIndex index="1">0.6</numIndex>
+								</numIndex>
+								<numIndex index="6" type="array">
+									<numIndex index="0">0.7</numIndex>
+									<numIndex index="1">0.7</numIndex>
+								</numIndex>
+								<numIndex index="7" type="array">
+									<numIndex index="0">0.8</numIndex>
+									<numIndex index="1">0.8</numIndex>
+								</numIndex>
+								<numIndex index="8" type="array">
+									<numIndex index="0">0.9</numIndex>
+									<numIndex index="1">0.9</numIndex>
+								</numIndex>
+								<numIndex index="9" type="array">
+									<numIndex index="0">1.0</numIndex>
+									<numIndex index="1">1.0</numIndex>
+								</numIndex>
+							</items>
+							<default>1.0</default>
+						</config>
+
+					</settings.opacity>
+					<settings.markercluster>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.markercluster</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.markercluster>
+					<settings.maxzoomlevel>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.maxzoomlevel</label>
+						<displayCond>FIELD:settings.markercluster:=:1</displayCond>
+						<config>
+							<type>input</type>
+							<default>20</default>
+							<eval>int</eval>
+							<range>
+								<lower>1</lower>
+								<upper>22</upper>
+							</range>
+						</config>
+
+					</settings.maxzoomlevel>
+					<settings.styles>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.styles</label>
+						<displayCond>FIELD:settings.markercluster:=:1</displayCond>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.styles.0</numIndex>
+									<numIndex index="1">0</numIndex>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.styles.1</numIndex>
+									<numIndex index="1">1</numIndex>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.styles.2</numIndex>
+									<numIndex index="1">2</numIndex>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.styles.3</numIndex>
+									<numIndex index="1">3</numIndex>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.styles.4</numIndex>
+									<numIndex index="1">4</numIndex>
+								</numIndex>
+							</items>
+							<default></default>
+						</config>
+
+					</settings.styles>
+				</el>
+			</ROOT>
+		</markerSetting>
+
+		<!--
+		################################
+		  SHEET Search Settings
+		################################
+		-->
+		<searchSetting>
+			<ROOT>
+
+				<sheetTitle>
+					LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.searchSetting</sheetTitle>
+
+				<type>array</type>
+				<el>
+					<settings.radiussearch>
+
+						<label>Search Type</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items>
+								<numIndex index="0">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.none</numIndex>
+									<numIndex index="1">0</numIndex>
+								</numIndex>
+								<numIndex index="1">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.radiussearch</numIndex>
+									<numIndex index="1">1</numIndex>
+								</numIndex>
+								<numIndex index="2">
+									<numIndex index="0">
+										LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.recordsearch</numIndex>
+									<numIndex index="1">2</numIndex>
+								</numIndex>
+							</items>
+						</config>
+
+					</settings.radiussearch>
+					<settings.direction>
+
+						<displayCond>FIELD:settings.radiussearch:=:1</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.direction</label>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.direction>
+					<settings.autocomplatelocation>
+
+						<displayCond>FIELD:settings.radiussearch:=:1</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.autocomplateLocation</label>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.autocomplatelocation>
+					<settings.allowcurrentlocation>
+
+						<displayCond>FIELD:settings.radiussearch:=:1</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.allowCurrentLocation</label>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.allowcurrentlocation>
+					<settings.searchtitle>
+
+						<displayCond>FIELD:settings.radiussearch:=:2</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.searchtitle</label>
+							<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.searchtitle>
+
+					<settings.searchoptions>
+					<displayCond>FIELD:settings.radiussearch:=:2</displayCond>
+					<displayCond>FIELD:settings.searchtitle:=:1</displayCond>
+					<label>LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.SearchInFields</label>
+
+					<config>
+						<type>select</type>
+						<renderType>selectMultipleSideBySide</renderType>
+						<items>
+							<numIndex index="0">
+								<numIndex index="0">LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.Title</numIndex>
+								<numIndex index="1">title</numIndex>
+							</numIndex>
+							<numIndex index="1">
+								<numIndex index="0">LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.moreinfo</numIndex>
+								<numIndex index="1">more_info</numIndex>
+							</numIndex>
+							<numIndex index="2">
+								<numIndex index="0">LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.infocontent</numIndex>
+								<numIndex index="1">infocontent</numIndex>
+							</numIndex>
+						</items>
+
+						<size>5</size>
+						<maxitems>10</maxitems>
+						<minitems>1</minitems>
+					</config>
+				</settings.searchoptions>
+
+					<settings.searchaddress>
+
+						<displayCond>FIELD:settings.radiussearch:=:2</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.searchaddress</label>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.searchaddress>
+					<settings.showresultsidebar>
+
+						<displayCond>FIELD:settings.radiussearch:=:2</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.showresultsidebar</label>
+						<description>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.showresultsidebar.description</description>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.showresultsidebar>
+					<settings.showresult>
+
+						<displayCond>FIELD:settings.radiussearch:=:2</displayCond>
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:tx_nsgooglemap_map.flexform.showresult</label>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.showresult>
+				</el>
+			</ROOT>
+		</searchSetting>
+		<userSettings>
+			<ROOT>
+
+				<sheetTitle>
+					LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:flexform.setting_feuser</sheetTitle>
+
+				<type>array</type>
+				<el>
+					<settings.enableGdpr>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.enableGdpr</label>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.enableGdpr>
+
+					<settings.noticeDescription>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.noticeDescription</label>
+						<displayCond>FIELD:settings.enableGdpr:=:1</displayCond>
+						<config>
+							<type>text</type>
+							<rows>5</rows>
+							<cols>30</cols>
+							<eval>trim</eval>
+						</config>
+
+					</settings.noticeDescription>
+
+					<settings.noticeColor>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.noticeColor</label>
+						<displayCond>FIELD:settings.enableGdpr:=:1</displayCond>
+						<config>
+							<type>input</type>
+							<renderType>colorpicker</renderType>
+						</config>
+
+					</settings.noticeColor>
+
+					<settings.wantBgImage>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.wantBgImage</label>
+						<displayCond>FIELD:settings.enableGdpr:=:1</displayCond>
+						<onChange>reload</onChange>
+						<config>
+							<type>check</type>
+						</config>
+
+					</settings.wantBgImage>
+
+					<backImage>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.bgImage</label>
+						<displayCond>
+							<and>
+								<value1>FIELD:settings.enableGdpr:=:1</value1>
+								<value2>FIELD:settings.wantBgImage:=:1</value2>
+							</and>
+						</displayCond>
+						<config>
+							<type>inline</type>
+							<maxitems>1</maxitems>
+							<foreign_table>sys_file_reference</foreign_table>
+							<foreign_table_field>tablenames</foreign_table_field>
+							<foreign_label>uid_local</foreign_label>
+							<foreign_sortby>sorting_foreign</foreign_sortby>
+							<foreign_selector>uid_local</foreign_selector>
+							<foreign_selector_fieldTcaOverride type="array">
+								<config>
+									<appearance>
+										<elementBrowserType>file</elementBrowserType>
+										<elementBrowserAllowed>jpg,png,svg,jpeg,gif</elementBrowserAllowed>
+									</appearance>
+								</config>
+							</foreign_selector_fieldTcaOverride>
+							<foreign_types type="array">
+								<numIndex index="2">
+									<showitem>
+										--palette--;LLL:EXT:lang/locallang_tca.xlf:sys_file_reference.imageoverlayPalette;imageoverlayPalette,--palette--;;filePalette</showitem>
+								</numIndex>
+							</foreign_types>
+							<foreign_match_fields type="array">
+								<fieldname>image</fieldname>
+							</foreign_match_fields>
+							<appearance type="array">
+								<newRecordLinkAddTitle>1</newRecordLinkAddTitle>
+								<headerThumbnail>
+									<field>uid_local</field>
+									<height>64</height>
+									<width>64</width>
+								</headerThumbnail>
+								<enabledControls>
+									<info>1</info>
+									<new>0</new>
+									<dragdrop>0</dragdrop>
+									<sort>1</sort>
+									<hide>0</hide>
+									<delete>1</delete>
+									<localize>1</localize>
+								</enabledControls>
+							</appearance>
+							<overrideChildTca>
+								<columns type="array">
+									<uid_local type="array">
+										<config type="array">
+											<appearance type="array">
+												<elementBrowserType>file</elementBrowserType>
+												<elementBrowserAllowed>
+													gif,jpg,jpeg,tif,tiff,bmp,pcx,tga,png,pdf,ai</elementBrowserAllowed>
+											</appearance>
+										</config>
+									</uid_local>
+								</columns>
+							</overrideChildTca>
+						</config>
+
+					</backImage>
+
+					<settings.bgColor>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.bgColor</label>
+						<displayCond>
+							<and>
+								<value1>FIELD:settings.enableGdpr:=:1</value1>
+								<value2>FIELD:settings.wantBgImage:!=:1</value2>
+							</and>
+						</displayCond>
+						<config>
+							<type>input</type>
+							<renderType>colorpicker</renderType>
+						</config>
+
+					</settings.bgColor>
+
+					<settings.buttonText>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonText</label>
+						<displayCond>FIELD:settings.enableGdpr:=:1</displayCond>
+						<config>
+							<type>input</type>
+							<eval>trim</eval>
+						</config>
+
+					</settings.buttonText>
+
+					<settings.activeAllButtonText>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.activeAllButtonText</label>
+						<displayCond>FIELD:settings.enableGdpr:=:1</displayCond>
+						<config>
+							<type>input</type>
+							<eval>trim</eval>
+						</config>
+
+					</settings.activeAllButtonText>
+
+					<settings.buttonTextColor>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonTextColor</label>
+						<displayCond>FIELD:settings.enableGdpr:=:1</displayCond>
+						<config>
+							<type>input</type>
+							<renderType>colorpicker</renderType>
+						</config>
+
+					</settings.buttonTextColor>
+
+					<settings.buttonColor>
+
+						<label>
+							LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonColor</label>
+						<displayCond>FIELD:settings.enableGdpr:=:1</displayCond>
+						<config>
+							<type>input</type>
+							<renderType>colorpicker</renderType>
+						</config>
+
+					</settings.buttonColor>
+
+				</el>
+			</ROOT>
+		</userSettings>
+	</sheets>
+</T3DataStructure>

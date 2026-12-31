@@ -1,0 +1,97 @@
+/* TYPO3 v12 specific stylesheet entry.
+ * Starts by importing the shared stylesheet; add v12 overrides below as needed.
+ */
+@import url('./custom.css');
+
+.ns-license-module-wrapper .module-docheader-bar-column-left  {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.ns-license-module-shell .module-docheader-navigation,
+.ns-license-module-wrapper .module-docheader-navigation {
+    position: sticky;
+    top: 0;
+}
+
+.ns-license-module .search-section .refresh-data-button {
+  min-width: 150px;
+}
+
+.ns-license-module .ns-license-activation-form .ns-ext-form .btn {
+  min-width: auto;
+}
+
+/* Domains / shared modals only — do not fight Get New License / Renew / Demo sizing */
+.ns-license-modal.modal:not(.ns-get-license-modal):not(.ns-renew-license-modal):not(.ns-demo-modal) {
+  pointer-events: none;
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ns-license-modal.modal.show:not(.ns-get-license-modal):not(.ns-renew-license-modal):not(.ns-demo-modal) {
+  pointer-events: auto;
+}
+
+/* Demo modal — v12 uses vh fallback (dvh in shared custom.css) */
+.ns-demo-modal.modal.show .t3js-modal-content.modal-content {
+  max-height: calc(100vh - 2rem);
+}
+
+.ns-demo-modal.modal.show .modal-dialog {
+  max-height: calc(100vh - 2rem);
+}
+
+.ns-demo-modal .ns-demo-modal__iframe,
+.ns-demo-modal [data-demo-modal-iframe] {
+  height: min(78vh, 860px);
+  min-height: 420px;
+}
+
+/* v12: only force what core may override (rest lives in custom.css) */
+.ns-license-module-shell.module {
+  overflow-y: auto !important;
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+.ns-license-module-shell.module > .module-body {
+  flex: 1 0 auto !important;
+}
+
+.ns-license-module-wrapper .ns-license-help-widget {
+  bottom: 4.5rem !important;
+  z-index: 1040 !important;
+}
+
+.ns-license-module-wrapper .spinner-border {
+  width: 48px;
+  height: 48px;
+  border: 2px solid light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9));
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+.ns-license-module-wrapper .spinner-border.spinner-border-domains {
+  width: 14px;
+  height: 14px;
+}
+
+.ns-license-module-wrapper .search-section .spinner-border {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+} 

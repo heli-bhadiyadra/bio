@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" 
+	data-namespace-typo3-fluid="true"
+	xmlns:ns="http://typo3.org/ns/Nitsan/NsGoogleMap/ViewHelpers"  
+>
+
+<div class="tx-ns-google-map">
+	<f:render section="main" />
+	<f:if condition="!{ns:permissionChecker()}">
+		<div class="alert alert-danger" role="alert">
+			<div class="media">
+				<div class="media-body">
+					<h5 class="alert-title"><f:translate key="license.invalid" extensionName="ns_google_map"/></h5>
+					<p class="alert-message"><f:translate key="license.invalid.message" extensionName="ns_google_map" /></p>
+				</div>
+			</div>
+		</div>
+	</f:if>
+
+</div>

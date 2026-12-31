@@ -1,0 +1,9 @@
+# News Template
+tx_news.templateLayouts {
+    0 = LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang.xlf:mesonarygrid 
+    1 = LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang.xlf:journal
+    2 = LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang.xlf:journaldetail
+    3 = LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang.xlf:griddetail
+    4 = LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang.xlf:simpleList
+}
+

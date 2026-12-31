@@ -1,0 +1,75 @@
+
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	  xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+	  data-namespace-typo3-fluid="true">
+  <!--
+    =====================
+      Partials/List/Item.html
+  -->
+  <div class="article articletype-{newsItem.type}{f:if(condition: newsItem.istopnews, then: ' topnews')}" itemscope="itemscope" itemtype="http://schema.org/Article">
+    <n:excludeDisplayedNews newsItem="{newsItem}"/>
+
+    <div class="grid-item col-md-6 col-lg-4 col-xl-3 {f:if(condition:'{category.title}', then: '{category.title} ')  -> f:for(each: newsItem.categories, as: 'category')} ">
+      <div class="overlay-block">
+        <f:for each="{newsItem.mediaPreviews}" as="media" iteration="i">
+          <f:variable name="newsimage"><f:if condition="{newsItem.mediaPreviews}"><f:then><f:alias map="{mediaElement:newsItem.mediaPreviews.0}"><f:if condition="{mediaElement.originalResource.type} == 2"><f:uri.image width="446c" image="{mediaElement}" /></f:if><f:if condition="{mediaElement.originalResource.type} == 4"><f:render partial="Detail/MediaVideo" arguments="{mediaElement: mediaElement}" /></f:if><f:if condition="{mediaElement.originalResource.type} == 5"><f:uri.image image="{mediaElement}" width="446c"/></f:if></f:alias></f:then></f:if></f:variable>
+              <img class="lozad" src="data:," data-src="{newsimage}" alt="{newsItem.title}">
+        </f:for>
+        <div class="overlay">
+          <div class="overlay-icon-link">
+            <div class="action-icon">
+              <f:for each="{newsItem.mediaPreviews}" as="media" iteration="i">
+                <f:variable name="newsimage"><f:if condition="{newsItem.mediaPreviews}"><f:then><f:alias map="{mediaElement:newsItem.mediaPreviews.0}"><f:if condition="{mediaElement.originalResource.type} == 2"><f:uri.image image="{mediaElement}" /></f:if><f:if condition="{mediaElement.originalResource.type} == 4"><f:render partial="Detail/MediaVideo" arguments="{mediaElement: mediaElement}" /></f:if><f:if condition="{mediaElement.originalResource.type} == 5"><f:uri.image image="{mediaElement}" /></f:if></f:alias></f:then></f:if></f:variable>
+                <a href="{newsimage}" data-fancybox="gallery">
+                  <i class="fa fa-camera"></i>
+                  <div class="text-center">
+                    <f:if condition="{media.title}">
+                      <h5>{media.title}</h5>
+                    </f:if>
+                    Image #{iterator.cycle}
+                  </div>
+                </a>
+            </f:for>
+            <n:link newsItem="{newsItem}" settings="{settings}" title="{newsItem.title}"
+              additionalAttributes="{ target:'_self'}"><i class="fal fa-file-alt"></i></n:link>
+            </div>
+            <f:variable name="sharelink"><n:link newsItem="{newsItem}" settings="{settings}" uriOnly="1" /></f:variable>
+            <div class="social-icon">
+              <f:link.external uri="https://twitter.com/intent/tweet?url={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&text=T3-Bio+News.&hashtags=T3-Terminal,Typo3" target="_blank" >
+                <i class="fab fa-twitter"></i>
+              </f:link.external>
+              <f:link.external
+                  uri="https://www.facebook.com/sharer.php?u={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&text=T3-Bio+News.&hashtags=T3-Terminal,Typo3"
+                  target="_blank" >
+                  <i class="fab fa-facebook-f"></i>
+              </f:link.external>
+              <f:link.external
+                  uri="https://www.linkedin.com/shareArticle?mini=true&url={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&title=T3-Wonder+Gallery&summary=T3-Bio+News.&source=T3-Terminal"
+                  target="_blank">
+                  <i class="fab fa-linkedin-in"></i>
+              </f:link.external>
+            </div>
+          </div>
+          <div class="overlay-text">
+            <f:if condition="{newsItem.title}">
+              <h4>{newsItem.title}</h4>
+            </f:if>
+            <ul>
+              <f:if condition="{newsItem.datetime}">
+                <li><f:format.date format="%d %B, %Y">{newsItem.datetime}</f:format.date></li>
+              </f:if>
+              <f:if condition="{newsItem.categories}">
+                <li>
+                  <f:for each="{newsItem.categories}" as="category" iteration="i">
+                    {category.title}<f:if condition="{i.isLast}"><f:then></f:then><f:else>,</f:else></f:if>
+                  </f:for>
+                </li>
+              </f:if>
+              
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</html>

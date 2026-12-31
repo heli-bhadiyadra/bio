@@ -1,0 +1,75 @@
+plugin.tx_nsgooglemap_map {
+    view {
+        templateRootPaths {
+            0 = EXT:ns_google_map/Resources/Private/Templates/
+            1 = {$plugin.tx_nsgooglemap_map.view.templateRootPath}
+        }
+        partialRootPaths {
+            0 = EXT:ns_google_map/Resources/Private/Partials/
+            1 = {$plugin.tx_nsgooglemap_map.view.partialRootPath}
+        }
+        layoutRootPaths {
+            0 = EXT:ns_google_map/Resources/Private/Layouts/
+            1 = {$plugin.tx_nsgooglemap_map.view.layoutRootPath}
+        }
+    }
+
+    settings {
+        apiKey = {$plugin.tx_nsgooglemap_map.settings.apiKey}
+        language = {$plugin.tx_nsgooglemap_map.settings.language}
+        jquery = {$plugin.tx_nsgooglemap_map.settings.jquery}
+        enableGdpr = {$plugin.tx_nsgooglemap_map.settings.enableGdpr}
+        description = {$plugin.tx_nsgooglemap_map.settings.description}
+        noticeColor = {$plugin.tx_nsgooglemap_map.settings.noticeColor}
+        bgImage = {$plugin.tx_nsgooglemap_map.settings.bgImage}
+        bgColor = {$plugin.tx_nsgooglemap_map.settings.bgColor}
+        buttonText = {$plugin.tx_nsgooglemap_map.settings.buttonText}
+        activeAllButtonText = {$plugin.tx_nsgooglemap_map.settings.activeAllButtonText}
+        buttonTextColor = {$plugin.tx_nsgooglemap_map.settings.buttonTextColor}
+        buttonColor = {$plugin.tx_nsgooglemap_map.settings.buttonColor}
+    }
+}
+
+page {
+    includeCSS {
+        mapstyle = EXT:ns_google_map/Resources/Public/Css/style.css
+        mapgdpr = EXT:ns_google_map/Resources/Public/Css/map-gdpr.css
+    }
+    includeJSLibs {
+        nsgmapjquery = EXT:ns_google_map/Resources/Public/Js/jquery.min.js
+        nsgmapjquery.if.isTrue = {$plugin.tx_nsgooglemap_map.settings.jquery}
+    }
+    includeJSFooter {
+        apiKey = https://maps.google.com/maps/api/js?key={$plugin.tx_nsgooglemap_map.settings.apiKey}&language={$plugin.tx_nsgooglemap_map.settings.language}&libraries=places
+        apiKey.async = async
+        mapjs = EXT:ns_google_map/Resources/Public/Js/map.js
+        clusterCustom = EXT:ns_google_map/Resources/Public/Js/markerclusterer.js
+        mpaGdprJs = EXT:ns_google_map/Resources/Public/Js/map-gdpr.js
+    }
+}
+
+listAction = PAGE
+listAction {
+    typeNum = 741852
+    config {
+        disableAllHeaderCode = 1
+        additionalHeaders = Content-type:application/json
+        xhtml_cleaning = 0
+        admPanel = 0
+        no_cache = 1
+    }
+
+    10 = EXTBASEPLUGIN
+    10 {
+        extensionName = NsGoogleMap
+        pluginName = Map
+        vendorName = Nitsan
+        controller = Address
+        switchableControllerActions {
+            Address {
+                1 = find
+            }
+        }
+        renderObj < tt_content.CType.nsgooglemap_map
+    }
+}

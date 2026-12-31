@@ -1,0 +1,54 @@
+/****************************************************************************
+ * Counter
+ ***************************************************************************/
+
+.progress-wrap {
+  padding-bottom: 30px;
+}
+
+.progress-block {
+  @include inline-block;
+  margin-bottom: 15px;
+  width: 100%;
+
+  .progress-count-block {
+    font-size: 14px;
+    font-weight: $regular-weight;
+    text-align: left;
+  }
+
+  span {
+    @include inline-block;
+    font-family: $font-secondary;
+    font-size: 14px;
+    font-weight: $regular-weight;
+    padding-top: 3px;
+  }
+
+  h4 {
+    @include inline-block;
+    float: right;
+    font-size: 20px;
+    font-weight: $bold-weight;
+    line-height: 24px;
+    margin-bottom: 5px;
+
+    &::after {
+      @include inline-block;
+      content: '%';
+      padding-left: 3px;
+    }
+  }
+
+  .progress-bar {
+    @include transition(width, 4s, ease, 0s);
+    background-color: $secondary-color;
+    width: 0%;
+  }
+
+  .progress {
+    border-radius: 0;
+    height: 10px;
+    width: 100%;
+  }
+}

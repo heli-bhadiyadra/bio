@@ -1,0 +1,201 @@
+/*******************************************************************************
+* form
+*******************************************************************************/
+@mixin select-svg($color: $gray-color) {
+  background-image: inline-svg('<svg id="arrow-down" xmlns="http://www.w3.org/2000/svg" width="63.255" height="32.001" viewBox="0 0 63.255 32.001"><path id="arrow-down-2" data-name="arrow-down" d="M60.757,25.21,34.377,51.538a2.479,2.479,0,0,1-3.5,0L4.5,25.21,1,28.721,27.374,55.037a7.436,7.436,0,0,0,10.508,0L64.255,28.721Z" transform="translate(-1 -25.21)" fill="'+ $color + '"/></svg>');
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  .btn {
+    @include inline-block;
+    margin-right: 15px;
+    width: auto;
+
+    &:last-child {
+      margin-right: 0;
+    }
+  }
+}
+
+*[type='text'] {
+  margin-left: 0;
+  width: 100%;
+}
+
+input,
+select,
+textarea,
+.form-control {
+  @extend %fontsize14;
+  @include transition(all, 0.3s, ease, 0s);
+  @include border-radius(0);
+  background-color: $input-bg;
+  border: 1px solid $light-gray-color;
+  color: $input-color;
+  height: auto;
+  line-height: normal;
+  padding: 11px 15px;
+  width: 100%;
+
+  &:focus {
+    background-color: transparent;
+    border-color: $primary-color;
+    box-shadow: none;
+    outline: none;
+  }
+}
+
+select {
+  @include select-svg();
+  @include appearance(none);
+  background-position: right 15px center;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  cursor: pointer;
+  padding-right: 40px;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+form {
+  .input textarea,
+  textarea {
+    height: 130px;
+    resize: none;
+  }
+}
+
+.form-control {
+  @include placeholder($secondary-color);
+
+  &::-ms-clear {
+    display: none;
+  }
+}
+
+.contact-form-wrapper {
+  padding: 30px 0;
+}
+
+.contact-form-wrapper {
+  .headline-with-icon {
+    margin-bottom: 40px;
+  }
+}
+
+.gray-bg {
+  .contact-form-wrapper {
+    .form-control {
+      background-color: $white;
+      border: solid 1px $light-gray-color;
+    }
+  }
+}
+
+.parsley-custom-error-message,
+.parsley-error,
+.parsley-required,
+.parsley-type,
+.required,
+.input .error {
+  @extend %fontsize14;
+  color: $red-color;
+  font-weight: $bold-weight;
+}
+
+.parsley-custom-error-message,
+.parsley-error,
+.input .error {
+  @include inline-block();
+  margin-top: 10px;
+  width: 100%;
+}
+
+label {
+  font-weight: $bold-weight;
+}
+
+.custom-radio-multiple {
+  .inputs-list .form-group {
+    @include flexbox();
+  }
+
+  .radio + .radio {
+    margin-left: 15px;
+  }
+}
+
+.custom-checkbox,
+.custom-checkbox .form-check {
+  padding-left: 0;
+}
+
+.radio,
+.form-check {
+  label {
+    font-weight: $regular-weight;
+    margin-bottom: 0;
+  }
+}
+
+.radio,
+.form-check .form-check-label {
+  .custom-control-input {
+    height: auto;
+    margin: 0 3px 0 0;
+    opacity: 1;
+    position: relative;
+    top: 1px;
+    z-index: initial;
+  }
+}
+
+.radio label,
+.form-check .form-check-label {
+  position: relative;
+}
+
+.form-check {
+  .form-check-label {
+    height: auto;
+    opacity: 1;
+    width: auto;
+    z-index: initial;
+  }
+}
+
+.header-main__search-form form .form-control:focus, 
+.header-main__search-form form .form-control:hover {
+  background-color: #fff;
+  color: #000 !important;
+}
+
+@include media-breakpoint-up(lg) {
+  .form-group {
+    margin-bottom: 25px;
+  }
+
+  input,
+  select,
+  textarea,
+  .form-control {
+    padding: 13px 20px;
+  }
+
+  select {
+    background-position: right 20px center;
+    background-size: 20px;
+    padding-right: 40px;
+  }
+
+  form {
+    .input textarea,
+    textarea {
+      height: 170px;
+    }
+  }
+}

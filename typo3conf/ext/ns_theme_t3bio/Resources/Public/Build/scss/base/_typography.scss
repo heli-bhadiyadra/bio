@@ -1,0 +1,160 @@
+/****************************************************************************
+ * Fonts
+ ***************************************************************************/
+// Montserrat-Bold
+// @font-face {
+//   font-display: swap;
+//   font-family: 'Montserrat';
+//   font-style: normal;
+//   font-weight: 700;
+//   src: url('../font/montserrat-bold-webfont.woff2') format('woff2'),
+//     url('../font/montserrat-bold-webfont.woff') format('woff');
+// }
+// // Montserrat-light
+// @font-face {
+//   font-display: swap;
+//   font-family: 'Montserrat';
+//   font-style: normal;
+//   font-weight: 300;
+//   src: url('../font/montserrat-light-webfont.woff2') format('woff2'),
+//     url('../font/montserrat-light-webfont.woff') format('woff');
+// }
+// // SourceSansPro Regular
+// @font-face {
+//   font-display: swap;
+//   font-family: 'SourceSansPro';
+//   font-weight: 300;
+//   src: url('../font/sourcesanspro-light-webfont.woff2') format('woff2'),
+//     url('../font/sourcesanspro-light-webfont.woff') format('woff');
+// }
+// // SourceSansPro Regular
+// @font-face {
+//   font-display: swap;
+//   font-family: 'SourceSansPro';
+//   font-style: normal;
+//   font-weight: 400;
+//   src: url('../font/sourcesanspro-regular-webfont.woff2') format('woff2'),
+//     url('../font/sourcesanspro-regular-webfont.woff') format('woff');
+// }
+
+/****************************************************************************
+  Body
+ ***************************************************************************/
+body {
+  color: $body-color;
+  font-family: $font-family-sans-serif;
+  font-size: 16px; 
+  font-weight: $regular-weight;
+  line-height: 25px; 
+  webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+
+  @include media-breakpoint-up(lg) {
+    font-size: $body-font-size;
+    line-height: $body-line-height;
+  }
+}
+
+.container {
+  max-width: 1200px;
+}
+
+p {
+  line-height: 25px;
+  margin-bottom: 16px;
+}
+
+img {
+  height: auto;
+  max-width: 100%;
+}
+
+figure {
+  margin: 0 0 15px;
+}
+
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+/****************************************************************************
+  Links
+ ***************************************************************************/
+a {
+  @include transition(all, 0.2s, ease, 0.2s);
+  color: inherit;
+  outline: none;
+
+  &:hover,
+  &:focus {
+    color: $gray-color;
+    text-decoration: none;
+  }
+}
+
+strong,
+b {
+  font-weight: $semi-bold-weight;
+}
+
+::-moz-selection {
+  /* Code for Firefox */
+  background: $primary-color;
+  color: $white;
+}
+
+::selection {
+  background: $primary-color;
+  color: $white;
+}
+
+/****************************************************************************
+  Headings
+ ***************************************************************************/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  color: $secondary-color;
+  font-family: $font-secondary;
+  font-weight: $light-weight;
+  text-transform: uppercase;
+
+  span {
+    font-weight: $bold-weight;
+  }
+}
+
+h1 {
+  @extend %fontsize60;
+}
+
+h2 {
+  @extend %fontsize50;
+}
+
+h3 {
+  @extend %fontsize38;
+}
+
+h4 {
+  @extend %fontsize24;
+}
+
+h5 {
+  @extend %fontsize19;
+}
+
+h6 {
+  @extend %fontsize14;
+}

@@ -1,0 +1,59 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	  xmlns:kesearch="http://typo3.org/ns/Tpwd\KeSearch\ViewHelpers"
+	  data-namespace-typo3-fluid="true">
+
+	<f:layout name="General" />
+	<!--
+	=====================
+	Templates/SearchForm.html
+	-->
+	<f:section name="content">
+		<f:if condition="{conf.templateLayout}">
+			<f:if condition="{conf.templateLayout} == 10">
+				<f:render section="defaultLayout" arguments="{_all}" />
+			</f:if>
+			<f:if condition="{conf.templateLayout} == 20">
+				<f:render section="customLayout" arguments="{_all}" />
+			</f:if>
+		</f:if>
+		<f:section name="defaultLayout">
+			<div class="ke-search-form-wrap">
+				<form method="get" id="form_kesearch_pi1" name="form_kesearch_pi1"  action="{f:uri.page(pageUid: targetpage)}">
+					<f:comment> // Replace the URL with the speaking URL </f:comment>
+					<f:format.raw><script type="text/javascript">history.replaceState(null,'','</f:format.raw><kesearch:link keepPiVars="1" uriOnly="1" /><f:format.raw>');</script></f:format.raw>
+
+						<f:if condition="{lparam}">
+							<input type="hidden" name="L" value="{lparam}" />
+						</f:if>
+						<f:if condition="{mpparam}">
+							<input type="hidden" name="MP" value="{mpparam}" />
+						</f:if>
+						<f:if condition="{typeparam}">
+							<input type="hidden" name="type" value="{typeparam}" />
+						</f:if>
+
+						<div class="kesearchbox">
+							<input type="text" id="ke_search_sword" class="form-control" name="tx_kesearch_pi1[sword]" value="{searchword -> f:format.raw()}" placeholder="{searchwordDefault}" />
+						
+
+						<f:if condition="{filters}">
+							<div id="kesearch_filters"><f:render partial="Filters" arguments="{conf: conf, numberofresults: numberofresults, resultrows: resultrows, filters: filters}" /></div>
+						</f:if>
+					</div>
+					<span class="submitbutt">
+						<button type="submit"  class="btn" value="{f:translate(key: 'LLL:EXT:ke_search/Resources/Private/Language/locallang_searchbox.xml:submit')}" >
+							<em class="fas fa-search"></em>
+						</button>
+					</span>
+				</form>
+			</div>
+		</f:section>
+		<f:section name="customLayout">
+			<form method="get" id="form_kesearch_pi1" name="form_kesearch_pi1" action="{f:uri.page(pageUid: targetpage)}">
+				<input class="form-control" placeholder="Search" id="ke_search_searchfield_sword" name="tx_kesearch_pi1[sword]"/>
+				<button type="submit" class="btn" id="ke_search_searchfield_submit"><em class="fa fa-search"></em></button>
+			</form>
+		</f:section>
+
+	</f:section>
+</html>

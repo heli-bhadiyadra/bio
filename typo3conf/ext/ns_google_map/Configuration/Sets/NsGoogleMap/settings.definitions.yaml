@@ -1,0 +1,111 @@
+categories:
+  nsGoogleMap:
+    label: 'NS Google Map'
+
+  nsGoogleMap.view:
+    label: 'View Settings'
+    parent: nsGoogleMap
+
+  nsGoogleMap.settings:
+    label: 'Configuration Settings'
+    parent: nsGoogleMap
+
+settings:
+
+  ##################################################
+  # View Settings
+  ##################################################
+
+  nsGoogleMap.view.templateRootPath:
+    label: 'Path to template root (FE)'
+    category: nsGoogleMap.view
+    type: string
+    default: 'EXT:ns_google_map/Resources/Private/Templates/'
+
+  nsGoogleMap.view.partialRootPath:
+    label: 'Path to template partials (FE)'
+    category: nsGoogleMap.view
+    type: string
+    default: 'EXT:ns_google_map/Resources/Private/Partials/'
+
+  nsGoogleMap.view.layoutRootPath:
+    label: 'Path to template layouts (FE)'
+    category: nsGoogleMap.view
+    type: string
+    default: 'EXT:ns_google_map/Resources/Private/Layouts/'
+
+  ##################################################
+  # Main Configuration
+  ##################################################
+
+  nsGoogleMap.settings.apiKey:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:apiKey'
+    category: nsGoogleMap.settings
+    type: string
+    default: ''
+
+  nsGoogleMap.settings.language:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:language'
+    category: nsGoogleMap.settings
+    type: string
+    default: 'en'
+
+  nsGoogleMap.settings.jquery:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:jquery'
+    category: nsGoogleMap.settings
+    type: bool
+    default: false
+
+  nsGoogleMap.settings.enableGdpr:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.enableGdpr'
+    category: nsGoogleMap.settings
+    type: bool
+    default: false
+
+  nsGoogleMap.settings.description:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.noticeDescription'
+    category: nsGoogleMap.settings
+    type: string
+    default: 'We''ve embedded content from Google Map here. As Google Map may collect personal data and track your viewing behaviour, we''ll only load the map after you consent to their use of cookies and similar technologies as described in their privacy policy.'
+
+  nsGoogleMap.settings.noticeColor:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.noticeColor'
+    category: nsGoogleMap.settings
+    type: color
+    default: '#000000'
+
+  nsGoogleMap.settings.bgImage:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.bgImage'
+    category: nsGoogleMap.settings
+    type: string
+    default: ''
+
+  nsGoogleMap.settings.bgColor:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.bgColor'
+    category: nsGoogleMap.settings
+    type: color
+    default: '#cfcfcf'
+
+  nsGoogleMap.settings.buttonText:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonText'
+    category: nsGoogleMap.settings
+    type: string
+    default: 'Active'
+
+  nsGoogleMap.settings.activeAllButtonText:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.activeAllButtonText'
+    category: nsGoogleMap.settings
+    type: string
+    default: 'Active All'
+
+  nsGoogleMap.settings.buttonTextColor:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonTextColor'
+    category: nsGoogleMap.settings
+    type: color
+    default: '#ffffff'
+
+  nsGoogleMap.settings.buttonColor:
+    label: 'LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonColor'
+    category: nsGoogleMap.settings
+    type: color
+    default: '#333030'

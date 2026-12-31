@@ -1,0 +1,208 @@
+//****************************************************************************
+//  General extensions
+//***************************************************************************/
+
+%inherit_textstyles {
+  color: inherit;
+  font-size: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  text-transform: inherit;
+}
+
+//****************************************************************************
+//  Font sizes extensions
+//***************************************************************************/
+%fontsize60 {
+  font-size: 60px;
+  line-height: 70px;
+}
+
+%fontsize50 {
+  font-size: 50px;
+  line-height: 56px;
+}
+
+%fontsize38 {
+  font-size: 38px;
+  line-height: 45px;
+}
+
+%fontsize36 {
+  font-size: 36px;
+  line-height: 42px;
+}
+
+%fontsize32 {
+  font-size: 32px;
+  line-height: 36px;
+}
+
+%fontsize30 {
+  font-size: 30px;
+  line-height: 35px;
+}
+
+%fontsize24 {
+  font-size: 24px;
+  line-height: 30px;
+}
+
+%fontsize28 {
+  font-size: 28px;
+  line-height: 36px;
+}
+
+%fontsize19 {
+  font-size: 19px;
+  line-height: 24px;
+}
+
+%fontsize16 {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+%fontsize14 {
+  font-size: 14px;
+  line-height: 19px;
+}
+
+@include media-breakpoint-between(md, lg) {
+  %fontsize60 {
+    font-size: 45px;
+    line-height: 55px;
+  }
+
+  %fontsize50 {
+    font-size: 38px;
+    line-height: 45px;
+  }
+
+  %fontsize38 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  %fontsize36 {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  %fontsize32 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  %fontsize30 {
+    font-size: 25px;
+    line-height: 31px;
+  }
+
+  %fontsize28 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  %fontsize24 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  %fontsize19 {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  %fontsize16 {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  %fontsize14 {
+    font-size: 13px;
+    line-height: 19px;
+  }
+}
+
+@include media-breakpoint-down(md) {
+  %fontsize60 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  %fontsize50 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  %fontsize38 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+
+  %fontsize36 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  %fontsize32 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  %fontsize30 {
+    font-size: 21px;
+    line-height: 26px;
+  }
+  
+  %fontsize24 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  %fontsize19 {
+    font-size: 15px;
+    line-height: 20px;
+  }
+}
+
+@include media-breakpoint-down(sm) {
+  %fontsize60 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  %fontsize50 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  %fontsize38 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  %fontsize32 {
+    font-size: 19px;
+    line-height: 22px;
+  }
+
+  %fontsize30 {
+    font-size: 17px;
+    line-height: 23px;
+  }
+
+  %fontsize24 {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  %fontsize19 {
+    font-size: 14px;
+    line-height: 22px;
+  }
+}

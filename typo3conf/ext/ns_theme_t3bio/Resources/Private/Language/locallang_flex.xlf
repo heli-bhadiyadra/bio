@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" date="2015-07-24T20:37:42Z">
+		<header/>
+		<body>
+            <trans-unit id="palette.access">
+                <source>Access</source>
+            </trans-unit>
+            <trans-unit id="general.headline">
+                <source>Headline</source>
+            </trans-unit>
+            <trans-unit id="general.subheadline">
+                <source>Sub Headline</source>
+            </trans-unit>
+            <trans-unit id="general.image">
+                <source>Upload image</source>
+            </trans-unit>
+            <trans-unit id="general.link">
+                <source>Link</source>
+            </trans-unit>
+            <trans-unit id="general.text">
+                <source>Text</source>
+            </trans-unit>
+            <trans-unit id="general.number">
+                <source>Number</source>
+            </trans-unit>
+            <trans-unit id="general.fields">
+                <source>New Fields</source>
+            </trans-unit>
+            <trans-unit id="general.icon">
+                <source>Select Icon</source>
+            </trans-unit>
+            <trans-unit id="general.icontype">
+                <source>Select Icon Type</source>
+            </trans-unit>
+            <trans-unit id="general.smallBanner">
+                <source>Display As Small Banner</source>
+            </trans-unit>
+            <trans-unit id="general.bgColor">
+                <source>Select Background Color</source>
+            </trans-unit>
+            <trans-unit id="image">
+                <source>Image</source>
+            </trans-unit>
+            <trans-unit id="bgimage">
+                <source>Background Image</source>
+            </trans-unit>
+            <trans-unit id="content">
+                <source>Content</source>
+            </trans-unit>
+            <trans-unit id="heading">
+                <source>Heading</source>
+            </trans-unit>
+            <trans-unit id="subheading">
+                <source>Sub Heading</source>
+            </trans-unit>
+            <trans-unit id="buttonlink">
+                <source>Button Link</source>
+            </trans-unit>
+            <trans-unit id="buttontext">
+                <source>Button Text</source>
+            </trans-unit>
+            <trans-unit id="general.settings">
+                <source>General Settings</source>
+            </trans-unit>
+            <trans-unit id="colorselect">
+                <source>Select Background Color</source>
+            </trans-unit>
+            <trans-unit id="primary">
+                <source>Primary (Blue)</source>
+            </trans-unit>
+            <trans-unit id="black">
+                <source>Black</source>
+            </trans-unit>
+            <trans-unit id="gray">
+                <source>Dark-Gray</source>
+            </trans-unit>
+            <trans-unit id="ns_contact.title">
+                <source>Contact detail Teaser</source>
+            </trans-unit>
+            <trans-unit id="ns_banner.title">
+                <source>Add Slider</source>
+            </trans-unit>
+            <trans-unit id="socialmedianame">
+                <source>Social Media Name</source>
+            </trans-unit>
+            <trans-unit id="ns_instagalleryslider.title">
+                <source>Add Instagram Slide</source>
+            </trans-unit>
+            <trans-unit id="icon">
+                <source>Select Icon</source>
+            </trans-unit>
+            <trans-unit id="icontype">
+                <source>Select Icon Type</source>
+            </trans-unit>
+            <trans-unit id="twocolumnteasr">
+                <source>Two Column Teaser Block</source>
+            </trans-unit>
+            <trans-unit id="twocolumnteasr.type">
+                <source>Select Type</source>
+            </trans-unit>
+            <trans-unit id="twocolumnteasr.progressbar">
+                <source>Progressbar</source>
+            </trans-unit>
+            <trans-unit id="twocolumnteasr.counter">
+                <source>Counter</source>
+            </trans-unit>
+            <trans-unit id="twocolumnteasr.testimonial">
+                <source>Testimonial</source>
+            </trans-unit>
+            <trans-unit id="twocolumnteasr.imageposition">
+                <source>Show Image Right</source>
+            </trans-unit>
+            <trans-unit id="general.progrssbar">
+                <source>Progressbar</source>
+            </trans-unit>
+            <trans-unit id="general.testmonial">
+                <source>Testimonial</source>
+            </trans-unit>
+            <trans-unit id="general.counter">
+                <source>Counter</source>
+            </trans-unit>
+            <trans-unit id="portfoliogallery.variation">
+                <source>Select Variation</source>
+            </trans-unit>
+            <trans-unit id="portfoliogallery.addItem">
+                <source>Gallery Item</source>
+            </trans-unit>
+            <trans-unit id="general.sizeMd">
+                <source>Size For Medium Screen</source>
+            </trans-unit>
+            <trans-unit id="general.sizeLg">
+                <source>Size For Large Screen</source>
+            </trans-unit>
+            <trans-unit id="general.notDefined">
+                <source>Not defined</source>
+            </trans-unit>
+            <trans-unit id="portfoliogallery.default">
+                <source>Default</source>
+            </trans-unit>
+            <trans-unit id="portfoliogallery.withBg">
+                <source>Gallery with Backgound Image</source>
+            </trans-unit>
+            <trans-unit id="ns_aboutspecial.quoteText">
+                <source>Quote Text</source>
+            </trans-unit>
+            <trans-unit id="ns_aboutspecial.numberOfPhotos">
+                <source>Number of Photos</source>
+            </trans-unit>
+            <trans-unit id="ns_aboutspecial.year">
+                <source>Step Year</source>
+            </trans-unit>
+            <trans-unit id="ns_aboutspecial.stepTitle">
+                <source>Step Title</source>
+            </trans-unit>
+            <trans-unit id="ns_aboutspecial.yearContent">
+                <source>Step Year Content</source>
+            </trans-unit>
+            <trans-unit id="general.showMore">
+                <source>Show More</source>
+            </trans-unit>
+            <trans-unit id="container.fuidsection">
+                <source>Fluid Container</source>
+            </trans-unit>
+            <trans-unit id="genaral.animation">
+                <source>Select Animation</source>
+            </trans-unit>
+            <trans-unit id="genaral.animation2">
+                <source>Select Animation for second column</source>
+            </trans-unit>
+            <trans-unit id="genaral.animationThirdColumn">
+                <source>Select Animation Third Column</source>
+            </trans-unit>
+            <trans-unit id="genaral.animationFourthColumn">
+                <source>Select Animation Fourth Column</source>
+            </trans-unit>
+            <trans-unit id="genaral.animationForText">
+                <source>Select Animation for Text</source>
+            </trans-unit>
+            <trans-unit id="genaral.backgroundcolor">
+                <source>Select Background (Please Select background Color or Background Image)</source>
+            </trans-unit>
+            <trans-unit id="ns_aboutspecial.bgColorProgressbar">
+                <source>Background Color For Progressbar Block</source>
+            </trans-unit>
+            <trans-unit id="general.bgimage">
+                <source>Background Image</source>
+            </trans-unit>
+            <trans-unit id="news.animation">
+                <source>Extend</source>
+            </trans-unit>
+            <trans-unit id="general.packery">
+                <source>Packery layout</source>
+            </trans-unit>
+            <trans-unit id="general.animationForImage">
+                <source>Select Animation For Image</source>
+            </trans-unit>
+            <trans-unit id="general.animationForContent">
+                <source>Select Animation For Content</source>
+            </trans-unit>
+		</body>
+	</file>
+</xliff>

@@ -1,0 +1,58 @@
+//* This is the main application stylesheet. It should include or import all
+//* custom and vendor stylesheets.
+
+//****************************************************************************
+//  Include our own variables and the ones that override the Bootstrap variables
+//  Always include this file first
+//***************************************************************************/
+@import 'base/variables';
+
+//****************************************************************************
+//  Include a custom build of the Twitter Bootstrap SCSS files.
+//***************************************************************************/
+@import 'bootstrap/scss/bootstrap';
+
+//****************************************************************************
+//  Include base styles
+//***************************************************************************/
+@import 'mixins/mixins';
+@import 'base/extensions';
+@import 'base/typography';
+
+//****************************************************************************
+//  Include plugins styles
+//***************************************************************************/
+@import 'plugin/animate';
+// // @import 'plugin/font-awesome';
+@import 'plugin/jquery.animateSlider';
+@import 'plugin/jquery.fancybox';
+// @import 'plugin/jquery.mCustomScrollbar'; 
+@import 'plugin/owl.carousel';
+@import 'plugin/odometer';
+
+//****************************************************************************
+//  Include our custom styles
+//***************************************************************************/
+@import 'include/header';
+@import 'include/footer';
+@import 'include/content-section';
+@import 'include/general';
+@import 'include/button';
+@import 'include/sliders';
+@import 'include/isotope';
+@import 'include/contact-section';
+@import 'include/cms';
+@import 'include/form';
+@import 'include/custon-scrollbar';
+@import 'include/text-teaser';
+@import 'include/detail-navigation';
+@import 'include/two-col-teaser';
+@import 'include/news';
+@import 'include/counter';
+@import 'include/testimonial';
+@import 'include/social-action-counter';
+@import 'include/about-special';
+@import 'include/page-layout';
+@import 'include/pagination';
+@import 'include/search-result';
+@import 'include/news-comment-form';

@@ -1,0 +1,56 @@
+# Let's define some constants for global configuration
+ns_theme_t3bio {
+    website {
+        settings {
+            #cat = ns_basetheme/100/03; type=string; label=Footer Logo:Go to Filelist > Upload your logo image and set file path here eg., /fileadmin/images/logo.png
+            footer_logo =
+
+            #cat = ns_seo/220/04; type=string; label=Instagram Profile Link:Configure your Instagram page's link
+            instagram =
+
+            #cat = ns_style/400/01; type=color; label=Primary Bootstrap Color
+            primary-color = #00bcd4
+
+            #cat = ns_style/400/02; type=color; label=Secondary Bootstrap Color
+            secondary-color = #212331
+
+            #cat = ns_style/400/03; type=color; label=Body Bootstrap Color
+            body-color = #5f727f
+
+            #cat = ns_style/400/11; type=color; label=Text Bootstrap Color
+            text-color = #5f727f
+
+            #cat = ns_style/400/13; type=boolean; label=Enabled Boxed Layout: Add Website Boxed Layout 
+            boxedLayout = 0
+
+            #cat = ns_style/400/14; type=string; label=Font Size
+            body-font-size = 16px
+
+            #cat = ns_style/400/15; type=string; label=Line Height
+            body-line-height = 25px
+
+            #cat = ns_style/400/16; type=textarea; label=Font Family
+            site-fonts = ?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&display=swap
+
+            #cat = ns_style/400/17; type=boolean; label=Enabled Reverse Header layout: Change Header's Logo and Menu Positions
+            reverseHeader = 0
+
+            #cat = ns_style/400/18; type=boolean; label=Disabled Languages: Disabled Language List From Header
+            disabledLanguage = 0
+
+            #cat = ns_style/400/19; type=boolean; label=Hide Style Switcher: Hide Style Switcher Pallats
+            hidePallats = 1
+
+        }
+        paths {
+            #cat = ns_theme_t3bio/website/settings/01; type=string; label=Template Path
+            templateRootPath = EXT:ns_theme_t3bio/Resources/Private/Templates/
+
+            #cat = ns_theme_t3bio/website/settings/02; type=string; label=Layouts Path
+            layoutRootPath = EXT:ns_theme_t3bio/Resources/Private/Layouts/
+
+            #cat = ns_theme_t3bio/website/settings/03; type=string; label=Partials Path
+            partialRootPath = EXT:ns_theme_t3bio/Resources/Private/Partials/
+        }
+    }
+}

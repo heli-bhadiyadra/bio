@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" date="2015-01-06T20:41:06Z" product-name="T3-Photofashion">
+		<header/>
+		<body>
+            <trans-unit id="palette.access">
+                <source>Access</source>
+            </trans-unit>
+            <trans-unit id="headline">
+                <source>Headline</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_textimagteaser">
+                <source>Image and Text</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_textimagteaser.desc">
+                <source>Display image and text teaser</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_contactteaser">
+                <source>Contact Teaser</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_contactteaser.desc">
+                <source>Display contact Detail</source>
+            </trans-unit>
+             <trans-unit id="wizard.ns_contact">
+                <source>Contact</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_contact.desc">
+                <source>Display contact Information.</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_slider">
+                <source>Slider</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_slider.desc">
+                <source>Display Slider</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_parallaxsection">
+                <source>Parallax Section</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_parallaxsection.desc">
+                <source>Display Background image with Parallax Effect</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_instagalleryslider">
+                <source>Instagram Gallery</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_instagalleryslider.desc">
+                <source>Display Instagram Gallery as slider</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_twocolumnteaser">
+                <source>Two Column Teaser</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_twocolumnteaser.desc">
+                <source>Display Information as two column</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_portfoliogallery">
+                <source>Gallery</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_portfoliogallery.desc">
+                <source>Display Images as Gallery</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_banner">
+                <source>Banner</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_banner.desc">
+                <source>Display banner section with short information text</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_aboutspecial">
+                <source>About Special</source>
+            </trans-unit>
+            <trans-unit id="wizard.ns_aboutspecial.desc">
+                <source>Display about information as special section</source>
+            </trans-unit>
+		</body>
+	</file>
+</xliff>

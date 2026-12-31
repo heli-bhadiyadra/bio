@@ -1,0 +1,56 @@
+{
+  "name": "nitsan/ns-license",
+  "type": "typo3-cms-extension",
+  "description": "License Manager — activate and manage licenses for T3Planet TYPO3 templates and extensions.",
+  "keywords": [
+    "TYPO3 CMS",
+    "license",
+    "bootstrap",
+    "responsive",
+    "frontend",
+    "theme",
+    "template",
+    "ns"
+  ],
+  "homepage": "https://t3planet.de",
+  "authors": [
+    {
+        "name": "Team T3Planet",
+        "email": "support@t3planet.com",
+        "role": "Developer",
+        "homepage": "https://t3planet.de"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/nitsan-technologies/ns_license/issues"
+  },
+  "license": "MIT",
+  "require": {
+    "typo3/cms-core": "^12.4.18 || ^13 || ^14",
+    "typo3/cms-extensionmanager": "^12.4.18 || ^13 || ^14"
+  },
+  "autoload": {
+    "psr-4": {
+      "NITSAN\\NsLicense\\": "Classes/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "NITSAN\\NsLicense\\Tests\\": "Tests/"
+    }
+  },
+  "replace": {
+      "typo3-ter/ns-license": "self.version"
+  },
+  "config": {
+    "vendor-dir": ".Build/vendor/",
+    "bin-dir": ".Build/bin/"
+  },
+  "extra": {
+      "typo3/cms": {
+          "cms-package-dir": "{$vendor-dir}/typo3/cms",
+          "web-dir": ".Build/public",
+          "extension-key": "ns_license"
+      }
+  }
+}

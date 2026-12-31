@@ -1,0 +1,24 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{content.testimonial}">
+        <div class="two-col-slider-wrap" style="background-color: {content.backgroundcolor};">
+            <div class="testimonial-slider owl-carousel">
+                <f:for each="{content.testimonial}" as="item" iteration="iterator">
+                    <div class="testimonial-slide">
+                        <div class="testimonial-block">
+                            <f:if condition="{item.image}">
+                                <div class="testimonial-image">
+                                    <img data-src="{f:uri.image(src: '{item.image}')}" src="data:," alt="" class="lozad">
+                                </div>
+                            </f:if>
+                            <f:if condition="{item.content}">
+                                <div class="testimonial-content">
+                                    <f:format.html>{item.content}</f:format.html>
+                                </div>
+                            </f:if>
+                        </div>
+                    </div>
+                </f:for>
+            </div>
+        </div>
+    </f:if>
+</html>

@@ -1,0 +1,34 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div class="ns-backend-preview">
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_contactteaser"/></h2>
+        <div class="contact-us-teaser">
+            <div class="row">
+                <div class="col-sm-12 col-md-6">
+                    <f:if condition="{image}">
+                        <f:for each="{image}" as="img">
+                            <f:image image="{img}" alt="{img.alternative}" title="{img.title}" height="400"/>
+                        </f:for>
+                    </f:if>
+                </div>
+                <div class="col-sm-12 col-md-6">
+                    <f:if condition="{flexformData.content}">
+                        <f:if condition="{flexformData.heading}">
+                            <h3>
+                                {flexformData.heading}
+                                <f:if condition="{flexformData.subheading}">
+                                    <span>{flexformData.subheading}</span>
+                                </f:if>
+                            </h3>
+                        </f:if>
+                        <f:format.raw>{flexformData.content}</f:format.raw>
+                        <f:if condition="{flexformData.buttontext} && {flexformData.buttonlink}">
+                            <f:link.typolink class="btn" parameter="{flexformData.buttonlink}">
+                                {flexformData.buttontext}
+                            </f:link.typolink>
+                        </f:if>
+                    </f:if>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

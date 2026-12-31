@@ -1,0 +1,196 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	  xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+	  data-namespace-typo3-fluid="true">
+	<f:layout name="General" />
+	<!--
+		=====================
+			Templates/News/List.html
+	-->
+
+	<f:section name="content">
+		<!--TYPO3SEARCH_end-->
+		<f:if condition="{news}">
+			<f:then>
+				<div class="" id="news-container-{contentObjectData.uid}">
+					<f:if condition="{settings.hidePagination}">
+						<f:then>
+							<f:switch expression="{settings.templateLayout}">
+								<f:case value="0">
+									<f:if condition="{categories}">
+										<div class="row">
+											<div class="col-12">
+												<ul class="js-filter">
+													<li><button data-filter="*" class="is-active gray-btn btn">all</button></li>
+													<f:for each="{categories}" as="category" iteration="i">
+														<li>
+															<button data-filter=".{category.title}" class="gray-btn btn">{category.title}</button>
+														</li>
+													</f:for>
+												</ul>
+											</div>
+										</div>
+									</f:if>
+
+									<div class="row no-gutters {f:if(condition: '{settings.packery}', then: 'grid-packery')}">
+										<div class="grid">
+											<f:for each="{news}" as="newsItem" iteration="iterator">
+												<f:render partial="List/Gridmesonary" arguments="{newsItem: newsItem,settings:settings,iterator:iterator, animation:settings.animation}" />
+											</f:for>
+										</div>
+									</div>
+								</f:case>
+								<f:case value="1">
+									<section class="portfolio-section grid-packery journal-wrap">        
+										<div class="container-fluid">  
+											<div class="row">
+												<div class="grid">
+													<f:for each="{news}" as="newsItem" iteration="iterator">
+														<f:render partial="List/Journal" arguments="{newsItem: newsItem,settings:settings,iterator:iterator, animation:settings.animation}" />
+													</f:for>
+												</div>
+											</div>
+										</div>
+									</section>
+								</f:case>
+								<f:case value="4">
+									<section class="portfolio-section portfolio-section--category">        
+										<div class="container-fluid">  
+											<f:if condition="{categories}">
+												<div class="row">
+													<div class="col-md-12 text-center">
+														<f:for each="{categories}" as="category" iteration="i">
+															<div class="portfolio-section__title">
+																<h3>{category.title}</h3>
+															</div>
+														</f:for>
+													</div>
+												</div>
+											</f:if>
+											<div class="row">
+												<div class="grid">
+													<f:for each="{news}" as="newsItem" iteration="iterator">
+														<f:render partial="List/Gridmesonary" arguments="{newsItem: newsItem,settings:settings,iterator:iterator, animation:settings.animation}" />
+													</f:for>
+												</div>
+											</div>
+										</div>
+									</section>
+								</f:case>
+								<f:defaultCase>
+									<f:for each="{news}" as="newsItem" iteration="iterator">
+										<f:render partial="List/Item" arguments="{newsItem: newsItem,settings:settings,iterator:iterator}" />
+									</f:for>
+								</f:defaultCase>
+							</f:switch>
+						</f:then>
+						<f:else>
+							<f:switch expression="{settings.templateLayout}">
+								<f:case value="0">
+									<f:if condition="{categories}">
+										<div class="row">
+											<div class="col-12">
+												<ul class="js-filter">
+													<li><button data-filter="*" class="is-active gray-btn btn">all</button></li>
+													<f:for each="{categories}" as="category" iteration="i">
+														<li>
+															<button data-filter=".{category.title}" class="gray-btn btn">{category.title}</button>
+														</li>
+													</f:for>
+												</ul>
+											</div>
+										</div>
+									</f:if>
+									<div class="row no-gutters">
+										<div class="grid">
+
+											<f:if condition="{settings.list.paginate.insertAbove}">
+												<f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator:paginator.paginator}" />
+											</f:if>
+
+											<f:for each="{pagination.paginator.paginatedItems}" as="newsItem" iteration="iterator">
+												<f:render partial="List/Gridmesonary" arguments="{newsItem: newsItem,settings:settings,iterator:iterator, animation:settings.animation}" />
+											</f:for>
+
+											<f:if condition="{settings.list.paginate.insertBelow}">
+												<f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator:paginator.paginator}" />
+											</f:if>
+
+										</div>
+									</div>
+								</f:case>
+								<f:case value="1">
+									<section class="portfolio-section grid-packery journal-wrap">        
+										<div class="container-fluid">  
+											<div class="row">
+												<div class="grid">
+
+													<f:if condition="{settings.list.paginate.insertAbove}">
+														<f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator:paginator.paginator}" />
+													</f:if>
+
+													<f:for each="{pagination.paginator.paginatedItems}" as="newsItem" iteration="iterator">
+														<f:render partial="List/Journal" arguments="{newsItem: newsItem,settings:settings,iterator:iterator, animation:settings.animation}" />
+													</f:for>
+
+													<f:if condition="{settings.list.paginate.insertBelow}">
+														<f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator:paginator.paginator}" />
+													</f:if>
+
+												</div>
+											</div>
+										</div>
+									</section>
+								</f:case>
+								<f:case value="4">
+									<section class="portfolio-section portfolio-section--category">        
+										<div class="container-fluid">  
+											<f:if condition="{categories}">
+												<div class="row">
+													<div class="col-md-12 text-center">
+														<f:for each="{categories}" as="category" iteration="i">
+															<div class="portfolio-section__title">
+																<h3>{category.title}</h3>
+															</div>
+														</f:for>
+													</div>
+												</div>
+											</f:if>
+											<div class="row">
+												<div class="grid">
+													<f:for each="{news}" as="newsItem" iteration="iterator">
+														<f:render partial="List/Gridmesonary" arguments="{newsItem: newsItem,settings:settings,iterator:iterator, animation:settings.animation}" />
+													</f:for>
+												</div>
+											</div>
+										</div>
+									</section>
+								</f:case>
+								<f:defaultCase>
+
+									<f:if condition="{settings.list.paginate.insertAbove}">
+										<f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator:paginator.paginator}" />
+									</f:if>
+
+									<f:for each="{pagination.paginator.paginatedItems}" as="newsItem" iteration="iterator">
+										<f:render partial="List/Item" arguments="{newsItem: newsItem,settings:settings,iterator:iterator}" />
+									</f:for>
+
+									<f:if condition="{settings.list.paginate.insertBelow}">
+										<f:render partial="List/Pagination" arguments="{pagination: pagination.pagination, paginator:paginator.paginator}" />
+									</f:if>
+
+								</f:defaultCase>
+							</f:switch>
+						</f:else>
+					</f:if>
+				</div>
+			</f:then>
+			<f:else>
+				<div class="no-news-found">
+					<f:translate key="list_nonewsfound" />
+				</div>
+			</f:else>
+		</f:if>
+		<!--TYPO3SEARCH_begin-->
+	</f:section>
+</html>

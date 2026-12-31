@@ -1,0 +1,34 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+
+    <div class="ns-backend-preview">
+
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_banner"/></h2>
+
+        <f:if condition="{image}">
+
+            <f:for each="{image}" as="img">
+
+                <f:variable name="bannerImg">{f:uri.image(image: '{img}', maxWidth: '1920')}</f:variable>
+
+            </f:for>
+
+            <div class="ns-banner bg-img bg-img--overlay" style="background-image: url({bannerImg});">
+
+                <f:if condition="{flexformData.content}">
+
+                    <div class="ns-banner__content">
+
+                        <f:format.raw>{flexformData.content}</f:format.raw>
+
+                    </div>
+
+                </f:if>
+
+            </div>
+
+        </f:if>
+
+    </div>
+
+</html>
+

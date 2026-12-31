@@ -1,0 +1,126 @@
+/*******************************************************************************
+* Button
+*******************************************************************************/
+.btn {
+  @extend %fontsize19;
+  @include transition(all, 0.2s, ease, 0.2s);
+  background: transparent;
+  border: 2px solid $primary-color;
+  border-radius: 0;
+  box-shadow: none;
+  color: $primary-color;
+  font-family: $font-secondary;
+  font-weight: $bold-weight;
+  margin: 0;
+  outline: 0;
+  padding: 9px 20px 6px;
+  text-transform: uppercase;
+  white-space: normal;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background-color: $primary-color;
+    box-shadow: none;
+    color: $white;
+    outline: none;
+  }
+
+  &.btn-secondary {
+    background-color: $secondary-color;
+    border-color: $secondary-color;
+    color: $white;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: $primary-color;
+      border-color: $primary-color;
+    }
+  }
+
+  &.btn-with-left-arrow,
+  &.btn-with-right-arrow {
+    background-color: $white;
+    border: solid 2px $body-color;
+    border-radius: 4px;
+    color: $body-color;
+    font-size: 14px;
+    font-weight: $bold-weight;
+    line-height: 14px;
+    position: relative;
+
+    &::before,
+    &::after {
+      font-family: 'FontAwesome';
+      font-size: 18px;
+      position: relative;
+      top: 1px;
+    }
+
+    &:hover,
+    &:focus {
+      background-color: $gray-color;
+      border-color: $gray-color;
+      color: $white;
+    }
+  }
+
+  &.btn-with-left-arrow {
+    &::before {
+      content: '\f104';
+      padding-right: 6px;
+    }
+  }
+
+  &.btn-with-right-arrow {
+    &::after {
+      content: '\f105';
+      padding-left: 6px;
+    }
+  }
+}
+
+.link-with-arrow {
+  @include inline-block;
+  color: $primary-color;
+
+  &::before {
+    @include inline-block;
+    content: '\f105';
+    font-family: 'FontAwesome';
+    padding-right: 7px;
+    position: relative;
+    top: -2px;
+  }
+
+  &:hover {
+    color: $gray-color;
+  }
+}
+
+.back-btn-wrap {
+  @include inline-block;
+  padding: 10px 0;
+  width: 100%;
+
+  .next-btn,
+  .prev-btn {
+    padding: 5px 15px;
+  }
+
+  .next-btn {
+    float: right;
+  }
+
+  .prev-btn {
+    float: left;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .btn {
+    border-width: 3px;
+    padding: 12px 40px 8px;
+  }
+}

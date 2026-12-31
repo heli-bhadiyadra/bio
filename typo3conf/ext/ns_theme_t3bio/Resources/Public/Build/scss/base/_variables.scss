@@ -1,0 +1,71 @@
+//****************************************************************************
+//  Bootsrap variables overrides
+//***************************************************************************/
+:root {
+  --primary-color: #00bcd4;
+  --secondary-color: #212331;
+  --body-color: #5f727f;
+  --text-color: #5f727f;
+  --body-font-size: 16px;
+  --body-line-height: 25px;
+}
+
+// grid breakpoints
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1601px,
+);
+
+// $siteFonts: "https://fonts.googleapis.com/css2" + $site-fonts;
+
+// @import url($siteFonts);
+$font-family-sans-serif: 'SourceSansPro', Arial, Helvetica, sans-serif;
+$font-primary: $font-family-sans-serif;
+$font-secondary: 'Montserrat';
+// $body-color: #5f727f;
+$btn-box-shadow: none;  
+
+//****************************************************************************
+//  Custom variables 
+//***************************************************************************/
+$primary-color: var(--primary-color);
+$secondary-color: var(--secondary-color);
+$body-color: var(--body-color);
+$text-color: var(--text-color);
+$body-font-size: var(--body-font-size);
+$body-line-height: var(--body-line-height);
+$input-color: $body-color;
+$light-white-color: #f0f3f2;
+$milky-white-color: #fcfcfc;
+$gray-color: #99a9b5;
+$light-gray-color: #dbe3e6;
+$extra-light-gray-color: #eaeeee;
+$dark-gray-color: #464646;
+$text-color: $body-color;
+$red-color: #f44336;
+$facebook-color: #4e64b5;
+$tumblr-color: #456988;
+$reddit-color: #ff4500; 
+$pinterest-color: #ff5757;
+$linkedin-color: #0288d1;
+$twitter-color: #00aced;
+$input-bg: #f4f6f7;
+$stumbleupon-color: #46485c;
+$wordpress-color: #0087be;
+$instagram-color: #9a8f62;
+$dribbble-color: #ec4a89;
+$vimeo-color: #1db3e3;
+$deviantart-color: #00d13b;
+$sharit-color: #ff694c;
+
+//****************************************************************************
+//  Font Weight
+//***************************************************************************/
+$light-weight: 300;
+$regular-weight: 400;
+$semi-bold-weight: 600;
+$bold-weight: 700;

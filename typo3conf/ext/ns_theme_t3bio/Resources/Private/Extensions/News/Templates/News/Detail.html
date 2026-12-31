@@ -1,0 +1,256 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	  xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+	  xmlns:nscomment="http://typo3.org/ns/Nitsan/NsNewsComments/ViewHelpers"
+	  xmlns:rx="http://typo3.org/ns/Reelworx/RxShariff/ViewHelper"
+	  data-namespace-typo3-fluid="true">
+	  {namespace ns=NITSAN\NsNewsAuthor\ViewHelpers}
+	<f:layout name="Detail" />
+
+	<!--
+		=====================
+			News/Detail.html
+	-->
+
+	<f:section name="content">
+		<f:if condition="{newsItem}">
+			<f:then>
+				<f:if condition="{settings.templateLayout} == 3">
+					<f:if condition="newsItem.falMedia">
+						<section class="banner-section banner-section--small lozad"
+							data-background-image="{f:uri.image(src: '{newsItem.falMedia.0.uid}', treatIdAsReference: 1, width:'1920c', height:'500c')}">
+							<div class="banner-inner-content left-text">
+								<h1>{newsItem.title}</h1>
+							</div>
+							<!--Scroll to bottom-->
+							<a href="javascript:;" class="scroll-bottom"></a>
+						</section>
+					</f:if>
+					<section class="content-section">
+						<div class="container">
+							<ul class="post-meta-blox">
+								<li class="post-meta-date"> <i class="far fa-calendar"></i>
+									<f:format.date format="%B %d, %Y">{newsItem.datetime}</f:format.date>
+								</li>
+								<f:if condition="{newsItem.categories}">
+									<li class="post-meta-category">
+										<f:for each="{newsItem.categories}" as="category" iteration="i">
+											{category.title}<f:if condition="{i.isLast}">
+												<f:then></f:then>
+												<f:else>,</f:else>
+											</f:if>
+										</f:for>
+									</li>
+								</f:if>
+							</ul>
+							<f:if condition="{newsItem.contentElements}">
+								<!-- content elements -->
+								<f:cObject typoscriptObjectPath="lib.tx_news.contentElementRendering">{newsItem.contentElementIdList}
+								</f:cObject>
+							</f:if>
+						</div>
+					</section>
+				</f:if>
+				<f:if condition="{settings.templateLayout} == 2">
+					<f:if condition="newsItem.falMedia">
+						<section class="banner-section banner-section--small lozad"
+							data-background-image="{f:uri.image(src: '{newsItem.falMedia.0.uid}', treatIdAsReference: 1, width:'1920c', height:'500c')}">
+							<div class="banner-inner-content left-text">
+								<h1>{newsItem.title}</h1>
+							</div>
+							<!--Scroll to bottom-->
+							<a href="javascript:;" class="scroll-bottom"></a>
+						</section>
+					</f:if>
+					<!-- Slider End -->
+					<section class="content-section">
+						<div class="container">
+							<div class="portfolio-top-navigation">
+								<ul class="portfolio-top-info">
+									<f:if condition="{newsItem.newsAuthor}">
+										<li class="blog-date">
+											<f:for each="{newsItem.newsAuthor}" as="author" iteration="i">
+												<f:if condition="{i.isFirst}">
+													<f:then>By</f:then>
+												</f:if>
+												{ns:ShowAuthorName(author: author)}
+												<f:if condition="!{i.isLast}">
+													<f:then>,</f:then>
+												</f:if>
+											</f:for>
+										</li>
+									</f:if>
+									<f:for each="{newsItem.categories}" as="category" iteration="i">
+										<li class="blog-detail">
+											<f:link.page title="{category.title}" pageUid="38" additionalParams="{tx_news_pi1:{overwriteDemand:{categories:category}}}">{category.title}</f:link.page>
+										</li>
+									</f:for>
+									<li class="blog-date"><f:format.date format="%B %d, %Y">{newsItem.datetime}</f:format.date></li>
+								</ul>
+								<ul class="portfolio-nav">
+									<li class="blog-comment"><a href="javascript:;"><span class="fa fa-comment"></span>{nscomment:count(newsuid: newsItem.uid)}</a></li>
+									<n:simplePrevNext pidList="{newsItem.pid}" news="{newsItem}" as="paginated" sortField="datetime">
+										<f:if condition="{paginated}">
+											<f:if condition="{paginated.prev}">
+												<li>
+													<n:link newsItem="{paginated.prev}" settings="{settings}"  additionalAttributes="{ target:'_self'}">
+														<span class="fa fa-angle-left"></span>
+													</n:link>
+												</li>
+											</f:if>
+											<li>
+												<f:link.typolink parameter="31" class="post_nav_home">
+													<span class="fa fa-bars"></span>
+												</f:link.typolink>
+											</li>
+											<f:if condition="{paginated.next}">
+												<li>
+													<n:link newsItem="{paginated.next}" settings="{settings}" class="next" additionalAttributes="{ target:'_self'}">
+														<span class="fa fa-angle-right"></span>
+													</n:link>
+												</li>
+											</f:if>
+										</f:if>
+									</n:simplePrevNext>
+								</ul>
+							</div>
+					
+							<div class="row">
+								
+								<f:if condition="{newsItem.teaser}">
+									<div class="col-md-12 col-lg-12">
+										<div class="frame-type-text">
+											<!-- content elements -->
+											<blockquote>
+												{newsItem.teaser}
+											</blockquote>
+										</div>
+									</div>
+								</f:if>
+								<f:if condition="{newsItem.mediaNonPreviews}">
+									<div class="col-md-12">
+										<f:render partial="Detail/MediaContainer" arguments="{media: newsItem.mediaNonPreviews, settings:settings}" />
+									</div>
+								</f:if>
+								<f:if condition="{newsItem.bodytext}">
+									<div class="col-md-12">
+										<!-- main text -->
+										<div class="news-single__content">
+											<f:format.html>{newsItem.bodytext}</f:format.html>
+										</div>
+									</div>
+								</f:if>
+							</div>
+						</div>
+					</section>
+					<f:if condition="{newsItem.contentElements}">
+						<!-- content elements -->
+						<f:cObject typoscriptObjectPath="lib.tx_news.contentElementRendering">{newsItem.contentElementIdList}
+						</f:cObject>
+					</f:if>
+
+					
+
+
+					<section class="journal-detail-section">
+						<div class="container">
+							<div class="tag-block">
+								<f:if condition="{newsItem.tags}">
+									<ul class="tag-list">
+										<f:for each="{newsItem.tags}" as="tag" iteration="i">
+											<li>
+												<f:link.page title="{tag.title}" pageUid="45" additionalParams="{tx_news_pi1:{overwriteDemand:{tags: tag}}}">
+													{tag.title}
+												</f:link.page>
+											</li>
+										</f:for>
+									</ul>
+								</f:if>
+								<ul class="news-social">
+									<li>
+										<f:link.external uri="https://twitter.com/intent/tweet?url={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&text=T3-Photofashion+News.&hashtags=T3-Planet,Typo3" target="_blank" >
+											<i class="fab fa-twitter"></i>
+										</f:link.external>
+									</li>
+									<li>
+										<f:link.external uri="https://www.facebook.com/sharer.php?u={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&text=T3-Photofashion+News.&hashtags=T3-Planet,Typo3" target="_blank">
+											<i class="fab fa-facebook-f"></i>
+										</f:link.external>
+									</li>
+									<li>
+										<f:link.external uri="https://www.linkedin.com/shareArticle?mini=true&url={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&title=T3-Wonder+Gallery&summary=T3-Photofashion+News.&source=T3-Planet" target="_blank">
+											<i class="fab fa-linkedin-in"></i>
+										</f:link.external>
+									</li>
+								</ul>
+							</div>
+						
+							<f:if condition="{newsItem.newsAuthor}">
+								<f:for each="{newsItem.newsAuthor}" as="author">
+									<div class="author-block">
+										<div class="author-image">
+											<f:if condition="{author.image}">
+												<f:then>
+													<picture class="lozad" style="display: block; min-height: 1rem" data-iesrc="{f:uri.image(image: '{author.image}')}"
+														data-alt="">
+														<source srcset="{f:uri.image(image: '{author.image}')}" media="(min-width: 1200px)">
+														<source srcset="{f:uri.image(image: '{author.image}')}" media="(min-width: 768px)">
+														<source srcset="{f:uri.image(image: '{author.image}')}" media="(min-width: 320px)">
+														<img src="data:," alt="team">
+													</picture>
+												</f:then>
+												<f:else>
+													<img src="/t3t-photofashion/fileadmin/ns_theme_t3bio/team.jpeg">
+												</f:else>
+											</f:if>
+										</div>
+										<div class="author-content">
+											<h5><strong>{ns:ShowAuthorName(author: author)}</strong> / <f:translate key="about_author" extensionName="ns_theme_t3bio" /></h5>
+											<f:format.html>{author.bio}</f:format.html>
+											<f:link.action action="show" controller="NewsAuthor" extensionName="mdnewsauthor" pluginName="newsauthor"
+												arguments="{newsAuthor: author}" pageUid="46"
+												title="More about {ns:ShowAuthorName(author:'{author}')}"  class="link-with-arrow">
+												<f:translate key="morepost" extensionName="ns_theme_t3bio" />	More posts by Admin
+											</f:link.action>
+										</div>
+									</div>
+								</f:for>
+							</f:if>
+							<f:if condition="{newsItem.related}">
+								<div class="related-post-wrap">
+									<h3 class="headline-with-icon"><i class="fal fa-file"></i><strong>related</strong> post</h3>
+									<div class="related-post-slider owl-carousel">
+										<f:for each="{newsItem.related}" as="related" iteration="i">
+
+											<div class="project-pp-posts">
+												<n:link newsItem="{related}" settings="{settings}" title="{related.title}" class="project-pp-posts-image"  additionalAttributes="{ target:'_self'}">
+													<picture class="lozad" style="display: block; min-height: 1rem"
+														data-iesrc="{f:uri.image(src: '{media.uid}', treatIdAsReference: 1, width:'70c', height:'70c') -> f:for(each: related.falMedia, as: 'media')}" data-alt="">
+														<source srcset="{f:uri.image(src: '{media.uid}', treatIdAsReference: 1, width:'70c', height:'70c') -> f:for(each: related.falMedia, as: 'media')}" media="(min-width: 1200px)">
+														<source srcset="{f:uri.image(src: '{media.uid}', treatIdAsReference: 1, width:'70c', height:'70c') -> f:for(each: related.falMedia, as: 'media')}" media="(min-width: 768px)">
+														<source srcset="{f:uri.image(src: '{media.uid}', treatIdAsReference: 1, width:'70c', height:'70c') -> f:for(each: related.falMedia, as: 'media')}" media="(min-width: 320px)">
+														<img src="data:," alt="team">
+													</picture>
+												</n:link>
+												<div class="project-pp-posts-text">
+													<n:link newsItem="{related}" settings="{settings}" title="{newsItem.title}"  additionalAttributes="{ target:'_self'}">{related.title}</n:link>
+													<p>{related.teaser -> f:format.crop(maxCharacters: '25', respectWordBoundaries:'1')}</p>
+													<div class="pp-detail">
+														<span><f:format.date format="%d %b %Y">{related.datetime}</f:format.date></span>
+														<span><i class="fa fa-comment"></i>{nscomment:count(newsuid: related.uid)}</span>
+													</div>
+												</div>
+											</div>
+										</f:for>
+									</div>
+								</div>
+							</f:if>
+						</div>
+					</section>
+				</f:if>
+			</f:then>
+			<f:else>
+
+			</f:else>
+		</f:if>
+	</f:section>
+</html>

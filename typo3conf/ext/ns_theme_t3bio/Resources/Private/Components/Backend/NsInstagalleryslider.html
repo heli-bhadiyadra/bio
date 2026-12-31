@@ -1,0 +1,64 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+
+    <div class="ns-backend-preview">
+
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_instagalleryslider"/></h2>
+
+        <f:if condition="{flexformData.slide}">
+
+            <div id="nsInstagramGallerySlider-{data.uid}" class="ns-instagram-slider carousel slide" data-ride="carousel">
+
+                <div class="carousel-inner" role="listbox">
+
+                    <f:for each="{flexformData.slide}" as="item" iteration="iterator">
+
+                        <div class="ns-instagram-slide item {f:if(condition: iterator.isFirst, then: 'active')}">
+
+                            <f:if condition="{item.container.image}">
+
+                                <div class="ns-instagram-slide__img">
+
+                                    <f:image src="{item.container.image}" alt="{item.container.content}" height="200" width="300"/>
+
+                                </div>
+
+                            </f:if>
+
+                            <div class="ns-instagram-slide__content">
+
+                                <f:if condition="{item.container.content}">
+
+                                    {item.container.content}
+
+                                </f:if>
+
+                            </div>
+
+                        </div>
+
+                    </f:for>
+
+                </div>
+
+                <!-- Controls -->
+
+                <a class="left carousel-control" href="#nsInstagramGallerySlider-{data.uid}" role="button" data-slide="prev">
+
+                    <span class="fa fa-angle-left" aria-hidden="true"></span>
+
+                </a>
+
+                <a class="right carousel-control" href="#nsInstagramGallerySlider-{data.uid}" role="button" data-slide="next">
+
+                    <span class="fa fa-angle-right" aria-hidden="true"></span>
+
+                </a>
+
+            </div>
+
+        </f:if>
+
+    </div>
+
+</html>
+

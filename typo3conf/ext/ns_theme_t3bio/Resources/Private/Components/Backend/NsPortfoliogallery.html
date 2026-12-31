@@ -1,0 +1,31 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div class="ns-backend-preview">
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_portfoliogallery"/></h2>
+        <div class="container">
+            <div class="ns-gallery">
+                <div class="row ns-gallery-row">
+                    <f:if condition="{flexformData.gallery}">
+                        <f:for each="{flexformData.gallery}" as="item" iteration="iterator">
+                            <f:if condition="{iterator.cycle} < 5">
+                                <div class="col-sm-6 col-md-4 col-lg-3 ns-gallery-item">
+                                    <f:if condition="{item.container.image}">
+                                        <div class="ns-gallery-item__img">
+                                            <f:image src="{item.container.image}" width="270c" height="270c"/>
+                                        </div>
+                                    </f:if>
+                                </div>
+                            </f:if>
+                            <f:if condition="{iterator.isLast}">
+                                <div class="col-sm-12 text-center">
+                                    <div class="btn">
+                                        <f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:general.showMore" />
+                                    </div>
+                                </div>
+                            </f:if>
+                        </f:for>
+                    </f:if>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

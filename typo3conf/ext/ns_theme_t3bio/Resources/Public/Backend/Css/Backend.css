@@ -1,0 +1,286 @@
+/* Start Genaral CSS for Backend */
+.ns-backend-preview a {
+  text-decoration: none;
+}
+.ns-backend-preview h1,
+.ns-backend-preview h2,
+.ns-backend-preview h3,
+.ns-backend-preview h4,
+.ns-backend-preview h5,
+.ns-backend-preview h6 {
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+.ns-backend-preview h1,
+.ns-backend-preview h2,
+.ns-backend-preview h3 {
+  margin-bottom: 20px;
+}
+.ns-backend-preview h1 {
+  font-size: 24px;
+  line-height: 32px;
+}
+.ns-backend-preview h2 {
+  font-size: 20px;
+  line-height: 27px;
+  font-weight: 700;
+}
+.ns-backend-preview h3 {
+  font-size: 18px;
+  line-height: 25px;
+}
+.ns-backend-preview h4 {
+  font-size: 17px;
+  line-height: 24px;
+}
+.ns-backend-preview h5 {
+  font-size: 16px;
+  line-height: 23px;
+}
+.ns-backend-preview h6 {
+  font-size: 15px;
+  line-height: 22px;
+}
+.ns-backend-preview picture {
+display: inline-block;
+}
+.ns-backend-preview p {
+font-size: 14px;
+line-height: 24px;
+font-weight: 400;
+margin-bottom: 15px;
+}
+.ns-backend-preview img {
+height: auto;
+max-width: 100%;
+width: auto;
+}
+.ns-backend-preview video {
+max-width: 100%;
+width: auto;
+}
+.ns-backend-preview figure {
+margin: 0 0 15px;
+}
+.ns-backend-preview ul {
+list-style-type: none;
+padding: 0;
+}
+.ns-backend-preview .btn {
+  border: 1px solid #000;
+  box-shadow: none;
+  color: #000;
+  padding: 10px 30px;
+  text-transform: uppercase;
+  -webkit-transition: all 0.2s ease 0.2s;
+  transition: all 0.2s ease 0.2s;
+}
+.ns-backend-preview .btn:hover,
+.ns-backend-preview .btn:focus,
+.ns-backend-preview .btn:active {
+  background-color: #000;
+  color: #fff;
+}
+.bg-img {
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+.bg-img--overlay * {
+  color: #fff !important;
+  border-color: #fff !important;
+}
+.bg-img--overlay::after {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-color: rgba(5, 5, 5, 0.8);
+  content: '';
+  pointer-events: none;
+}
+
+/* Start Slider Common style  */
+.ns-backend-preview .carousel {
+  position: relative;
+}
+.ns-backend-preview .carousel .carousel-control {
+  background-image: none;
+}
+.ns-backend-preview .carousel .carousel-control {
+  height: 40px;
+  width: 40px;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  transform: translateY(-50%);
+  background-color: #eaeaea;
+  color: #000;
+  opacity: 1;
+}
+.ns-backend-preview .carousel .carousel-control:focus,
+.ns-backend-preview .carousel .carousel-control:hover {
+  opacity: 1;
+  background-color: #000;
+}
+.ns-backend-preview .carousel-control:focus span,
+.ns-backend-preview .carousel-control:hover span {
+  color: #fff;
+}
+.ns-backend-preview .carousel-control span {
+  font-size: 36px;
+}
+.ns-slider .ns-slide {
+  height: 350px;
+}
+.ns-slide .ns-slide__img {
+  width: 100%;
+  object-fit: cover;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 100%;
+}
+.ns-slider .ns-slide img.ns-slide__img {
+  height: 100%;
+}
+.ns-slide .carousel-caption {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+}
+/* End Slider Common style  */
+
+.ns-backend-preview .text-teaser img {
+  height: 128px;
+  width: 128px;
+}
+.contact-teaser {
+  padding: 30px;
+  background-color: #000;
+  color: #fff;
+}
+.black-bg {
+  background-color: #212331;
+}
+.dark-gray-bg {
+  background-color: #464646;
+}
+
+/*start parallax section style*/
+.bg-fixed {
+  background-attachment: fixed;
+}
+.ns-parallax-section {
+  min-height: 300px;
+  padding: 50px 0;
+}
+.ns-backend-preview .ns-parallax-content {
+  color: #fff;
+}
+.ns-backend-preview .ns-parallax-content * {
+  color: inherit;
+}
+.ns-parallax-content ul {
+  margin-bottom: 20px;
+}
+.ns-parallax-content ul li {
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+/*start parallax section style */
+
+/*Start Counter Slider style */
+.ns-counter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.ns-counter-row .ns-counter-column {
+  margin-top: 30px;
+}
+.ns-counter-row .ns-counter-column h2 {
+  margin-bottom: 10px;
+}
+/*End Counter Slider style */
+
+/*Start Testimonial Slider style */
+.ns-testimonial-slider .ns-testimonial-slide {
+  text-align: center;
+}
+.ns-testimonial-slider .carousel-indicators {
+  display: none;
+}
+.ns-testimonial-slide .ns-testimonial-slide__img {
+  margin-bottom: 20px;
+}
+.ns-testimonial-slide__content blockquote {
+  border-left: 0;
+}
+/*End Testimonial Slider style */
+
+/*Start  Gallery style */
+.ns-gallery-row .ns-gallery-item {
+  margin-bottom: 30px;
+}
+/*End Gallery style */
+
+/*Start Banner style */
+.ns-banner {
+  min-height: 350px;
+  position: relative;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.ns-banner .ns-banner__content {
+  z-index: 1;
+  position: relative;
+}
+/*End Banner style */
+
+
+/*Start Instagram Gallery slider style */
+.ns-instagram-slider {
+margin: 20px 0;
+}
+.ns-instagram-slide {
+  text-align: center;
+}
+.ns-instagram-slide .ns-instagram-slide__img {
+margin-bottom: 20px;
+}
+/*End Instagram Gallery slider style */
+
+/*Start About Special Component Style */
+.ns-about-special h2 {
+  text-transform: uppercase;
+}
+.ns-about-special__progressbar {
+padding: 30px 0;
+}
+/*End About Special Component Style */
+
+/*Start Contact Teaser Component Style */
+.contact-teaser .contact-teaser__content {
+  color: #fff;
+}
+.contact-teaser__content a,
+.contact-teaser__content a:hover {
+  color: inherit;
+}
+
+.contact-teaser__content a h4 {
+  text-transform: uppercase;
+}
+
+/*End Contact Teaser Component Style */
+
+.ns-backend-preview ol.carousel-indicators {
+  display: none;
+}

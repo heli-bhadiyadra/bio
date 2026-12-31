@@ -1,0 +1,40 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <section id="c{data.uid}" class="two-col-teaser-section frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}">
+        <div class="row no-gutters {f:if(condition: content.imageposition, then: 'flex-md-row-reverse')}">
+            <div class="col-md-6 wow {content.animation}" data-wow-delay="0s">
+                <f:if condition="{image}">
+                    <div class="two-col-img">
+                        <f:for each="{image}" as="Img" iteration="i">
+                            <picture class="lozad" style="display: block; min-height: 1rem" data-iesrc="{f:uri.image(image:'{Img}', width='950c')}" data-alt="{Img.alternative}">
+                                <source srcset="{f:uri.image(image: '{Img}', maxWidth: '1920', cropVariant: 'default')}" media="(min-width: 1200px)">
+                                <source srcset="{f:uri.image(image: '{Img}', maxWidth: '1200', cropVariant: 'specialTablet')}" media="(min-width: 768px)">
+                                <source srcset="{f:uri.image(image: '{Img}', maxWidth: '767', cropVariant: 'specialMobile')}">
+                                <img class="image-embed-item" src="data:," alt="{Img.alternative}" >
+                            </picture>
+                        </f:for>
+                    </div>
+                </f:if>
+            </div>
+            <div class="col-md-6 wow {content.animation2}" data-wow-delay="0.2s">
+                <f:switch expression="{content.type}">
+                    <f:case value="progressbar">
+                        <div class="two-col-content" style="{f:if(condition: content.backgroundcolor, then: ' background-color:{content.backgroundcolor}')}">
+                            <div class="two-col-content-data">
+                                <f:if condition="{content.content}">
+                                    <f:format.html>{content.content}</f:format.html>
+                                    <f:render partial="Progressbar" arguments="{progressbar: content.progressbar}" />
+                                </f:if>
+                            </div>
+                        </div>
+                    </f:case>
+                    <f:case value="counter">
+                        <f:render partial="Counter" arguments="{_all}" />
+                    </f:case>
+                    <f:case value="testimonial">
+                        <f:render partial="Testimonial" arguments="{_all}" />
+                    </f:case>
+                </f:switch>
+            </div>
+        </div>
+    </section>
+</html>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.0">
+	<file source-language="en" datatype="plaintext" original="messages" date="2015-07-24T20:37:42Z">
+		<header/>
+		<body>
+			<trans-unit id="palette.access">
+                <source>Access</source>
+            </trans-unit>
+            <trans-unit id="title">
+                <source>Title</source>
+            </trans-unit>
+			<trans-unit id="bootstrapPanel.title">
+                <source>T3- Photofashion </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.themeColor">
+                <source>Theme Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.primaryColor">
+                <source>Primary Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.secondaryColor">
+                <source>Secondary Color </source>
+            </trans-unit>
+             <trans-unit id="bootstrapPanel.textColor">
+                <source>Text Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.inputColor">
+                <source>Input Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.light-whiteColor">
+                <source>Light-white Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.milky-whiteColor">
+                <source>Milky-white Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.grayColor">
+                <source>Gray Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.light-grayColor">
+                <source>Light-gray Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.extra-lightColor">
+                <source>Extra-light Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.dark-grayColor">
+                <source>Dark-gray Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.redColor">
+                <source>Red Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.bodyColor">
+                <source>Body Color </source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.submit">
+                <source>Submit</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.reset">
+                <source>Reset</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.layoutSwitcher">
+                <source>Layout Switcher</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.layoutStyle">
+                <source>Layout Style</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.layoutStyle.wide">
+                <source>Wide</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.layoutStyle.boxed">
+                <source>Boxed</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.fontsize">
+                <source>Font Size</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.lineheight">
+                <source>Line Height</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.themeFonts">
+                <source>Theme Fonts</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.googleFont">
+                <source>Google Font (Without https://fonts.googleapis.com/css2)</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.bodyTypography">
+                <source>Body Typography</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.headerSwitcher">
+                <source>Header Switcher</source>
+            </trans-unit>
+            <trans-unit id="bootstrapPanel.headerStyle">
+                <source>Enabled Reverse Header</source>
+            </trans-unit>
+            <trans-unit id="mesonarygrid">
+                <source>List: Mesonary with Grid Layout</source>
+            </trans-unit>
+            <trans-unit id="journal">
+                <source>List: Journal Layout</source>
+            </trans-unit>
+            <trans-unit id="journaldetail">
+                <source>Detail: Journal Layout</source>
+            </trans-unit>
+            <trans-unit id="griddetail">
+                <source>Detail: Grid Layout</source>
+            </trans-unit>
+            <trans-unit id="headersearch">
+                <source>Header Search</source>
+            </trans-unit>
+            <trans-unit id="about_author">
+                <source>ABOUT AUTHOR</source>
+            </trans-unit>
+            <trans-unit id="simpleList">
+                <source>Simple List</source>
+            </trans-unit>
+		</body>
+	</file>
+</xliff>

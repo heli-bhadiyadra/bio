@@ -1,0 +1,21 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <f:if condition="{progressbar}">
+        <div class="progressbar-wrapper">
+            <f:for each="{progressbar}" as="item" iteration="iterator">
+                <div class="progress-block">
+                    <div class="progress-count-block">
+                        <f:if condition="{item.headline}">
+                            <span>{item.headline}</span>
+                        </f:if>
+                        <f:if condition="{item.number}">
+                            <h4 class="progress-count" data-count="{item.number}">0</h4>
+                        </f:if>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" aria-valuenow="73" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </f:for>
+        </div>
+    </f:if>
+</html>

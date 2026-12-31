@@ -1,0 +1,120 @@
+/*******************************************************************************
+* Search Style
+*******************************************************************************/
+.ke-search-form-wrap {
+  margin-bottom: 30px;
+}
+
+.ke-search-form-wrap {
+  form {
+    @include align-items(center);
+    @include flexbox();
+    @include justify-content(space-between);
+  }
+
+  .kesearchbox {
+    padding-right: 10px;
+    width: calc(100% - 50px);
+  }
+
+  .btn {
+    @include border-radius(2px);
+    @include inline-flexbox();
+    @include justify-content(center);
+    @include align-items(center);
+    font-weight: $bold-weight;
+    height: 40px;
+    min-width: 1px;
+    padding: 0 15px;
+  }
+}
+
+.kesearchbox {
+  .form-control {
+    border-width: 2px;
+    padding-bottom: 9px;
+    padding-top: 9px;
+    width: 100% !important;
+  }
+}
+
+.kesearch-results {
+  .result-list-item {
+    border-bottom: 1px solid $text-color;
+    padding: 20px 0;
+  }
+
+  .result-title {
+    @include inline-block();
+    margin-bottom: 5px;
+
+    a {
+      @extend %fontsize19;
+      color: $primary-color;
+      font-weight: $bold-weight;
+
+      &:hover {
+        color: $secondary-color;
+      }
+    }
+  }
+  
+  span.hit {
+    font-weight: $bold-weight;
+  }
+}
+
+.ke-search-form-wrap .kesearchbox .clearer,
+.pages_total .result_txt {
+  display: none;
+}
+
+.pages_total {
+  .pagination {
+    margin: 30px 0;
+  }
+}
+
+.no-search-result-found {
+  margin: 30px 0;
+}
+
+.result-list-item {
+  .result-number,
+  .teaser_icon,
+  .clearer {
+    display: none;
+  }
+}
+
+@include media-breakpoint-up(md) {
+  .ke-search-form-wrap {
+    max-width: 560px;
+    width: 100%;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .kesearch-results {
+    .result-list-item {
+      padding: 25px 0;
+    }
+  }
+
+  .no-search-result-found {
+    margin: 50px 0;
+  }
+
+  .kesearchbox {
+    .form-control {
+      padding-bottom: 13px;
+      padding-top: 13px;
+    }
+  } 
+
+  .ke-search-form-wrap { 
+    .btn {
+      height: 48px;
+    }
+  }
+}

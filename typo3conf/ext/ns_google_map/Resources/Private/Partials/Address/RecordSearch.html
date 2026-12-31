@@ -1,0 +1,58 @@
+<div class="radius-search-wrapper">
+    <f:if condition="{settings.searchtitle} || {settings.searchaddress}">
+        <div class="form-inline-heading">
+            <h3>
+                <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:find_place_map" />
+            </h3>
+            <i>
+                <f:translate
+                    key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_search" />
+            </i><br>
+        </div>
+    </f:if>
+    <f:form action="find" pageType="741852" method="post" id="rcd_form_map_{data.uid}" additionalAttributes="{'data-uid': '{data.uid}'}">
+        <div class="form-inline">
+            <f:form.hidden name="storageData" value="{storageData}" />
+            <f:form.hidden name="searchoptions" value="{settings.searchoptions}" />
+            <f:if condition="{settings.searchtitle}">
+                <div class="input-group">
+                    <span class="input-group-addon">
+                        <i class="glyphicon glyphicon-map-marker"></i>
+                    </span>
+                    <f:form.textfield class="form-control" id="rcd_src_map_{data.uid}" name="title"
+                        placeholder="<f:translate key='LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.title' />" />
+
+                </div>
+            </f:if>
+            <f:if condition="{settings.searchaddress}">
+                <div class="input-group">
+                    <span class="input-group-addon">
+                        <f:image src="EXT:ns_google_map/Resources/Public/Icons/places.png" height="18" width="20" />
+                    </span>
+                    <f:form.textfield class="form-control" id="rcd_src_type_map_{data.uid}" name="address"
+                        placeholder="<f:translate key='LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.address' />" />
+
+                </div>
+            </f:if>
+            <f:if condition="{settings.searchtitle} || {settings.searchaddress}">
+                <div class="input-group">
+                    <button type="submit" class="btn btn-primary" id="rcd_btn_map_{data.uid}" disabled>
+                        <span class="glyphicon glyphicon-search"></span>
+                        <f:translate
+                            key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_find" />
+                    </button>
+
+                    <button type="reset" class="btn btn-default reset-button" id="rcd_btn_reset_{data.uid}">
+                        <span class="glyphicon glyphicon-refresh"></span>
+                        <f:translate
+                            key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_reset" />
+                    </button>
+
+                </div>
+            </f:if>
+        </div>
+    </f:form>
+    <span id="nodata" class="nodata">
+        <f:translate key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:nodata" />
+    </span>
+</div>

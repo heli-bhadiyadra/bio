@@ -1,0 +1,54 @@
+{
+  "name": "nitsan/ns-theme-t3bio",
+  "type": "typo3-cms-extension",
+  "description": "T3 Bio TYPO3 Template is an ultimate tool to kickstart your project",
+  "keywords": [
+    "TYPO3 CMS",
+    "bootstrap",
+    "responsive",
+    "frontend",
+    "theme"
+  ],
+  "homepage": "https://www.nitsan.in/",
+  "authors": [
+    {
+        "name": "NITSAN Technologies Pvt Ltd",
+        "email": "info@nitsan.in",
+        "role": "Developer",
+        "homepage": "http://www.nitsan.in/"
+    }
+  ],
+  "support": {
+    "issues": "https://www.nitsan.in/"
+  },
+  "license": "MIT",
+  "require": {
+    "typo3/cms-core": "^12",
+    "nitsan/ns-basetheme": "^12",
+    "b13/container": "^2.0",
+    "georgringer/news": "^11.0",
+    "tpwd/ke_search": "^5.0.0",
+    "nitsan/ns-news-comments": "^12.0.0",
+    "nitsan/ns-sharethis": "^12.0.0",
+    "nitsan/ns-license": "^13"
+  },
+  "replace": {
+      "nitsan/ns-theme-t3bio": "self.version"
+  },
+  "config": {
+    "vendor-dir": ".Build/vendor/",
+    "bin-dir": ".Build/bin/"
+  },
+  "extra": {
+      "typo3/cms": {
+          "cms-package-dir": "{$vendor-dir}/typo3/cms",
+          "web-dir": ".Build/public",
+          "extension-key": "ns_theme_t3bio"
+      }
+  },
+  "autoload": {
+    "psr-4": {
+      "NITSAN\\NsThemeT3Bio\\": "Classes/"
+    }
+  }
+}

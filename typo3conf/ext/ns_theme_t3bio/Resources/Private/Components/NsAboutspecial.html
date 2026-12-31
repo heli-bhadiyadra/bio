@@ -1,0 +1,196 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+
+    <f:if condition="{content}">
+
+        <!-- About Special Section -->
+
+        <section id="c{data.uid}" class="about-special-section {f:if(condition: content.smallbanner, then: 'banner-section--small')} frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}" style="{f:if(condition: content.backgroundcolor, then: ' background-color:{content.backgroundcolor}')}">
+
+            <div class="row no-gutters">
+
+                <f:if condition="{content.headline}">
+
+                    <div class="col-12">
+
+                        <div class="special-title-block">
+
+                            <div class="special-title">
+
+                                <h2><f:format.raw>{content.headline}</f:format.raw></h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </f:if>
+
+                <f:if condition="{image}">
+
+                    <div class="col-xl-5 wow {content.animation}" data-wow-delay="0s">
+
+                        <div class="about-special-img">
+
+                            <f:for each="{image}" as="Img" iteration="i">
+
+                                <picture class="lozad" style="display: block; min-height: 1rem" data-iesrc="{f:uri.image(image:'{Img}', width='950c')}" data-alt="{Img.alternative}">
+
+                                    <source srcset="{f:uri.image(image: '{Img}', maxWidth: '1920', cropVariant: 'default')}" media="(min-width: 1200px)">
+
+                                    <source srcset="{f:uri.image(image: '{Img}', maxWidth: '1200', cropVariant: 'specialTablet')}" media="(min-width: 768px)">
+
+                                    <source srcset="{f:uri.image(image: '{Img}', maxWidth: '767', cropVariant: 'specialMobile')}">
+
+                                    <img class="image-embed-item" src="data:," alt="{Img.alternative}" >
+
+                                </picture>
+
+                            </f:for>
+
+                        </div>
+
+                    </div>
+
+                </f:if>
+
+                <f:if condition="{content.content} || {content.nubmerofphoto} || {content.quotetext}">
+
+                    <div class="col-xl-7 wow {content.animation2}" data-wow-delay="0.2s">
+
+                        <div class="row no-gutters about-special-content-wrap">
+
+                            <div class="col-lg-6">
+
+                                <f:if condition="{content.content} || {content.nubmerofphoto}">
+
+                                    <div class="about-special-content">
+
+                                        <f:if condition="{content.content}">
+
+                                            <f:format.html>{content.content}</f:format.html>
+
+                                        </f:if>
+
+                                        <f:if condition="{content.nubmerofphoto}">
+
+                                            <h4><i class="fa fa-camera-retro"></i> {content.nubmerofphoto}</h4>
+
+                                        </f:if>
+
+                                    </div>
+
+                                </f:if>
+
+                            </div>
+
+                            <div class="col-lg-6">
+
+                                <f:if condition="{content.quotetext}">
+
+                                    <div class="about-quote" data-mh="about-special-content">
+
+                                        <blockquote>{content.quotetext}</blockquote>
+
+                                    </div>
+
+                                </f:if>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </f:if>
+
+                <f:if condition="{content.progressbar}">
+
+                    <div class="col-xl-5 wow {content.animation}" data-wow-delay="0s">
+
+                        <div class="two-col-content" {f:if(condition: content.bgcolorprgressbar, then:"style='background-color: {content.bgcolorprgressbar }'")}>
+
+                            <div class="two-col-content-data">
+
+                                <f:render partial="Progressbar" arguments="{progressbar: content.progressbar}" />
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </f:if>
+
+                <div class="col-xl-7 wow {content.animation2}" data-wow-delay="0.2s">
+
+                    <div class="row">
+
+                        <f:if condition="{content.steptitle}">
+
+                            <div class="col-12">
+
+                                <div class="special-title-block">
+
+                                    <div class="special-title">
+
+                                        <h3><f:format.raw>{content.steptitle}</f:format.raw></h3>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </f:if>
+
+                        <f:if condition="{content.stepyear}">
+
+                            <div class="col-md-5">
+
+                                <div class="step-blocks d-none d-md-block">
+
+                                    <ul>
+
+                                        <f:for each="{content.stepyear}" as="item" iteration="iterator">
+
+                                            <li><h4>{item.year}</h4></li>
+
+                                        </f:for>
+
+                                    </ul>
+
+                                </div>
+
+                            </div>
+
+                        </f:if>
+
+                        <f:if condition="{content.stepcontent}">
+
+                            <div class="col-md-7">
+
+                                <div class="steps-content">
+
+                                    <f:format.html>{content.stepcontent}</f:format.html>
+
+                                </div>
+
+                            </div>
+
+                        </f:if>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- End About Special Section -->
+
+    </f:if>
+
+</html>
+

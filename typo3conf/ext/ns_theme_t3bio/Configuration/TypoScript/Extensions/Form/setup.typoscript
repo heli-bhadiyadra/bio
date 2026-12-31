@@ -1,0 +1,9 @@
+// Configure default frontend form
+plugin.tx_form.settings.yamlConfigurations {
+    101 = EXT:ns_theme_t3bio/Configuration/Form/setup.yaml
+}
+
+// Configure default backend form
+module.tx_form.settings.yamlConfigurations {
+    103 = EXT:ns_theme_t3bio/Configuration/Form/setup.yaml
+}

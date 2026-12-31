@@ -1,0 +1,44 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+
+    <f:if condition="{content}">
+
+        <!-- Start Banner -->
+
+        <f:if condition="{content.smallbanner}">
+
+            <f:then>
+
+                <f:variable name="bannerHeight">500c</f:variable>
+
+            </f:then>
+
+            <f:else>
+
+                <f:variable name="bannerHeight">970c</f:variable>
+
+            </f:else>
+
+        </f:if>
+
+        <section id="c{data.uid}" class="banner-section {f:if(condition: content.smallbanner, then: 'banner-section--small')} frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}" style='background-image: url({f:uri.image(image: "{image.0}", width: "1920c", height:"{bannerHeight}")})'>
+
+            <div class="banner-inner-content wow {content.animation}">
+
+                <f:if condition="{content.content}">
+
+                    <f:format.html>{content.content}</f:format.html>
+
+                </f:if>
+
+            </div>
+
+            <a href="javascript:;" class="scroll-bottom"></a>
+
+        </section>
+
+        <!-- End Banner -->
+
+    </f:if>
+
+</html>
+

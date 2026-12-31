@@ -1,0 +1,33 @@
+<extra>
+    <ROOT>
+        <TCEforms>
+            <sheetTitle>LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:news.animation</sheetTitle>
+        </TCEforms>
+        <type>array</type>
+        <el>
+
+            <settings.animation>
+                <TCEforms>
+                    <label>LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:genaral.animation</label>
+                    <config>
+                        <type>select</type>
+                        <itemsProcFunc>NITSAN\NsThemeT3Bio\Backend\ItemsProcFunc->getAnimationsList</itemsProcFunc>
+                        <renderType>selectSingle</renderType>
+                        <minitems>1</minitems>
+                        <maxitems>1</maxitems>
+                    </config>
+                </TCEforms>
+            </settings.animation>
+
+            <settings.packery>
+                <TCEforms>
+                    <label>LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_flex.xlf:general.packery</label>
+                    <config>
+                        <type>check</type>
+                    </config>
+                </TCEforms>
+            </settings.packery>
+            
+        </el>
+    </ROOT>
+</extra>

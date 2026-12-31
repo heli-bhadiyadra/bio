@@ -1,0 +1,19 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div class="ns-backend-preview">
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_textimagteaser"/></h2>
+        <div class="row">
+            <div class="col-sm-12 col-lg-10 col-lg-offset-1 text-center">
+                <div class="text-teaser">
+                    <f:if condition="{image}">
+                        <f:for each="{image}" as="img">
+                            <f:image image="{img}" alt="{img.alternative}" title="{img.title}" class="img-circle" width="128c" height="128c"/>
+                        </f:for>
+                    </f:if>
+                    <f:if condition="{flexformData.content}">
+                        <f:format.raw>{flexformData.content}</f:format.raw>
+                    </f:if>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

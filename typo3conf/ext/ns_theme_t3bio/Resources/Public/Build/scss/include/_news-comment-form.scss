@@ -1,0 +1,136 @@
+/*******************************************************************************
+* News Comment Form
+*******************************************************************************/
+.tx_nscomments {
+
+  .comments-list {
+    color: $secondary-color;
+  }
+
+  .ns-headline h2 {
+    color: $secondary-color;
+  }
+
+  input,
+  textarea,
+  select {
+    @include box-shadow(none);
+    @include border-radius(0);
+    border: 1px solid $light-gray-color;
+    font-size: 16px;
+    height: auto;
+    max-width: 100%;
+    padding: 11px 15px;
+
+    &:focus {
+      border: 1px solid $primary-color;
+    }
+
+    &::-webkit-input-placeholder { /* Edge */
+      color: $secondary-color;
+    }
+
+    &:-ms-input-placeholder { /* Internet Explorer 10-11 */
+      color: $secondary-color;
+    }
+
+    &::placeholder {
+      color: $secondary-color;
+    }
+  }
+
+  textarea {
+    min-height: 280px;
+  }
+
+  .ns-btn {
+    @include border-radius(0);
+    background-color: $primary-color;
+    border-color: $primary-color;
+
+    &:hover,
+    &:active,
+    &:focus {
+      background-color: $white;
+      border-color: $primary-color;
+      color: $primary-color !important;
+    }
+  }
+
+  .comments-list {
+    .comment-box {
+      border-color: $border-color;
+    }
+  }
+
+  .comment-box {
+    .comment-head {
+      background-color: $white;
+      border-bottom: 1px solid $border-color;
+      color: $secondary-color;
+
+      &::before {
+        border-right-color: $border-color;
+      }
+
+      &::after {
+        border-right-color: $white;
+      }
+    }
+
+    .text-muted {
+      @extend %fontsize14;
+      color: $white;
+    }
+
+    .comment-content {
+      font-size: 16px;
+    }
+  }
+
+  .comment-author {
+    strong {
+      color: $primary-color;
+      display: block;
+    }
+  }
+
+  .comment-link {
+    // background-image: url(../images/icons/link.svg);
+    border: 0;
+  }
+
+  .ns-icon-reply {
+    // background-image: url(../images/icons/reply.svg);
+    border: 0;
+  }
+
+  .comment-main-level .comment-avatar {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .blog-comments-title {
+    border-bottom: 1px solid $secondary-color;
+    border-top: 1px solid $secondary-color;
+    color: $secondary-color;
+    font-weight: $semi-bold-weight;
+    margin-bottom: 40px;
+    padding: 20px 0;
+  }
+
+  .ns-form-group {
+    margin-top: 25px;
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .tx_nscomments {
+    input,
+    textarea,
+    select {
+      padding: 13px 20px;
+    }
+  }
+}
+

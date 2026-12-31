@@ -1,0 +1,64 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div class="ns-backend-preview">
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_aboutspecial"/></h2>
+        <div class="ns-about-special">
+            <div class="row">
+                <f:if condition="{flexformData.headline}">
+                    <div class="col-sm-12 text-center">
+                        <h2><f:format.raw>{flexformData.headline}</f:format.raw></h2>
+                    </div>
+                </f:if>
+                <div class="col-lg-4">
+                    <f:if condition="{image}">
+                        <f:for each="{image}" as="img">
+                            <f:image image="{img}" alt="{img.alternative}" title="{img.title}" height="300"/>
+                        </f:for>
+                    </f:if>
+                </div>
+                <div class="col-lg-4">
+                    <f:if condition="{flexformData.content}">
+                        <f:format.crop maxCharacters="200"><f:format.raw>{flexformData.content}</f:format.raw></f:format.crop>
+                    </f:if>
+                    <f:if condition="{flexformData.nubmerofphoto}">
+                        <h2><i class="fa fa-camera-retro"></i> {flexformData.nubmerofphoto}</h2>
+                    </f:if>
+                </div>
+                <div class="col-lg-4">
+                    <f:if condition="{flexformData.quotetext}">
+                        <blockquote>
+                            <f:format.crop maxCharacters="200">{flexformData.quotetext}</f:format.crop>
+                        </blockquote>
+                    </f:if>
+                </div>
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-lg-6 text-center">
+                            <f:if condition="{flexformData.progressbar}">
+                                <div class="ns-about-special__progressbar">
+                                    <f:for each="{flexformData.progressbar}" as="item" iteration="iterator">
+                                        <f:if condition="{item.container.number}">
+                                            <div class="progress">
+                                                <div class="progress-bar progress-bar-success progress-bar-striped" role="progressbar"
+                                                aria-valuenow="{item.container.number}" aria-valuemin="0" aria-valuemax="100" style="width:{item.container.number}%">
+                                                    {item.container.number}% <f:if condition="{item.container.number}">{item.container.headline}</f:if>
+                                                </div>
+                                            </div>
+                                        </f:if>
+                                    </f:for>
+                                </div>
+                            </f:if>
+                        </div>
+                        <div class="col-lg-6">
+                            <f:if condition="{flexformData.steptitle}">
+                                <h2 class="text-center"><f:format.raw>{flexformData.steptitle}</f:format.raw></h2>
+                            </f:if>
+                            <f:if condition="{flexformData.stepcontent}">
+                                <f:format.crop maxCharacters="350"><f:format.raw>{flexformData.stepcontent}</f:format.raw></f:format.crop>
+                            </f:if>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>

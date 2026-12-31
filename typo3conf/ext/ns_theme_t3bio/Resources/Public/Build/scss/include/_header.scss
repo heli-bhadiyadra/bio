@@ -1,0 +1,511 @@
+/*******************************************************************************
+* PAGE HEADER
+*******************************************************************************/
+.menu--open {
+  overflow: hidden;
+}
+
+header.page {
+  @include transition(all, 0.3s, ease, 0s);
+  @include inline-block;
+  background: transparent;
+  padding: 20px 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 99;
+}
+
+.fixed-header {
+  header.page {
+    @include transition(all, 0.3s, ease, 0s);
+    background-color: rgba($secondary-color, 0.95);
+    padding: 10px 0 15px;
+  }
+
+  .header-main {
+    .brand-logo {
+      img {
+        max-width: 130px;
+      }
+    }
+  }
+}
+
+//Headroom Style
+.headroom--pinned {
+  @include transform(translateY(0%));
+  display: block;
+}
+
+.headroom--unpinned {
+  @include transform(translateY(-100%));
+  display: none;
+  overflow: hidden;
+}
+
+.headroom {
+  @include transition(transform, 200ms, linear, 0s);
+  will-change: transform;
+}
+
+.menu--open {
+  .headroom {
+    will-change: auto;
+  }
+
+  .headroom--pinned {
+    transform: unset;
+  }
+
+  .headroom--unpinned {
+    transform: unset;
+  }
+}
+
+.header-main {
+  .header-main__action,
+  .brand-logo,
+  .brand-logo img {
+    position: relative;
+  }
+
+  .header-main__action {
+    @include inline-flexbox();
+    @include align-items(center);
+    z-index: 1;
+  }
+
+  .brand-logo {
+    @include inline-block;
+    width: auto;
+
+    img {
+      @include transition(all, 0.3s, ease-in-out, 0.3s);
+      max-width: 170px;
+      position: relative;
+      z-index: 1;
+      
+      @include media-breakpoint-up(md) {
+        max-width: 200px;
+      }
+    }
+  }
+}
+
+.header-main__action {
+  .search-trigger {
+    @include inline-flexbox();
+    @include align-items(center);
+    margin: 0 20px;
+
+    em {
+      color: $white;
+      font-size: 22px;
+      font-weight: $light-weight;
+    }
+  }
+
+  .flex-row-reverse & {
+    @include flex-direction(row-reverse);
+  }
+}
+
+.flex-row-reverse {
+  .navbar-brand {
+    margin-right: 0;
+  }
+}
+
+.header-main__search-wrap {
+  background-color: $secondary-color;
+  height: 100vh;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9;
+
+  .header-main__search-form {
+    padding: 0 20px;
+  }
+}
+
+.header-main__search-form {
+  padding: 0 30px;
+
+  form {
+    @include flexbox();
+    width: 100%;
+
+    .form-control {
+      width: calc(100% - 50px);
+    }
+  }
+}
+
+.search--open {
+  overflow: hidden;
+
+  body {
+    overflow: hidden;
+  }
+
+  .header-main__search-wrap {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .search-trigger em {
+    font-size: 26px;
+
+    &::before {
+      content: '\f00d';
+    }
+  }
+}
+
+.header-main__search-form,
+.header-main__search-form .tx-kesearch-pi1 {
+  @include flexbox();
+  @include align-items(center);
+  @include justify-content(center);
+}
+
+.header-main__search-form {
+  .tx-kesearch-pi1 {
+    width: 100%;
+  }
+}
+
+.header-main__search-form {
+  height: 100%;
+
+  form {
+    .form-control {
+      @extend %fontsize24;
+      border-width: 2px;
+      border-right-width: 0;
+
+      &:focus,
+      &:hover {
+        background-color: $white;
+      }
+    }
+  }
+}
+
+
+.overlay-menu {
+  .navigation {
+    @include fixed-position(0, 0, 0, 0);
+    @include transition(all, 0.5s, ease, 0s);
+    background-color: $secondary-color;
+    color: $white;
+    display: none;
+    height: 100%;
+    opacity: 0;
+    min-height: 100vh;
+  }
+
+  nav {
+    margin-top: 55px;
+    overflow: hidden;
+    position: relative;
+
+    .menu-item {
+      @include horizontal-vertical-align($position: absolute);
+      display: block;
+      max-height: 100%;
+      width: 100%;
+
+      li {
+        @include inline-block();
+        padding: 10px;
+        position: relative;
+        width: 100%;
+
+        a {
+          @extend %fontsize38;
+          @include transition(all, 0.3s, ease-in-out, 0s);
+          color: $white;
+          font-weight: $semi-bold-weight;
+          padding-right: 25px;
+          position: relative;
+          text-transform: uppercase;
+          width: 100%;
+        }
+
+        &:hover > i,
+        &:hover >  .nav-arrow > i,
+        &:hover > a {
+          color: $primary-color;
+          cursor: pointer;
+        }
+
+        &.active > a,
+        &.active > .nav-arrow > i {
+          color: $primary-color;
+          i {
+            border-color: $primary-color;
+          }
+        }
+      }
+    }
+  }
+}
+
+.navigation {
+  .menu-item {
+    .nav-arrow {
+      @include inline-block();
+      cursor: pointer;
+      position: absolute;
+
+      .fa {
+        @extend %fontsize38;
+        @include transition(all, 0.2s, ease, 0s);
+        font-weight: $regular-weight;
+        height: 44px;
+        width: 44px;
+      }
+    }
+
+    .language {
+      padding-top: 20px;
+      text-align: center;
+
+      a,
+      img {
+        width: auto;
+      }
+
+      a {
+        @include inline-block();
+        padding-right: 20px;
+        text-align: center;
+      }
+    }
+  }
+
+  .submenu {
+    display: none;
+    padding: 15px 0;
+    position: relative;
+    width: 100%;
+
+    li {
+      a {
+        @extend %fontsize32;
+      }
+    }
+
+    .submenu {
+      padding: 0;
+
+      li {
+        a {
+          @extend %fontsize30;
+        }
+
+        &:last-child {
+          padding-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+.sub--open {
+  > .nav-arrow {
+    .fa {
+      @include rotate(90deg);
+      // color: $primary-color;
+    }
+  }
+}
+
+.menu-trigger {
+  cursor: pointer;
+  width: 35px;
+  z-index: 3;
+
+  .bars {
+    @include transition(all, 0.2s, ease, 0s);
+    background-color: $white;
+    height: 4px;
+    width: 100%;
+
+    + .bars {
+      margin-top: 7px;
+    }
+  }
+}
+
+.menu--open {
+  .bars {
+    &:first-child {
+      @include transform(translateY(11px) rotate(136deg));
+    }
+
+    &:last-child {
+      @include transform(translateY(-11px) rotate(-136deg));
+    }
+
+    &:nth-child(2) {
+      @include scale(0);
+    }
+  }
+
+  .navigation {
+    display: block;
+    opacity: 1;
+  }
+}
+
+@include media-breakpoint-up(sm) {
+  .header-main__search-form {
+    form {
+      max-width: 400px;
+
+      .form-control {
+        width: calc(100% - 50px);
+      }
+    }
+  }
+}
+@include media-breakpoint-up(md) {
+  .header-main__search-form {
+    form {
+      max-width: 600px;
+
+      .form-control {
+        width: calc(100% - 50px);
+      }
+    }
+  }
+}
+
+@include media-breakpoint-only(lg) {
+  .overlay-menu {
+    nav {
+      .menu-item {
+        width: 100%;
+
+        li {
+          padding: 15px;
+        }
+      }
+    }
+  }
+
+  .navigation {
+    .submenu {
+      li {
+        padding: 10px;
+      }
+    }
+  }
+}
+@include media-breakpoint-down(lg) {
+  .fixed-header {
+    header.page {
+      padding: 17px 10px 20px;
+    }
+  }
+
+  header.page {
+    padding: 20px 15px 25px;
+  }
+
+  .overlay-menu {
+    nav {
+      overflow: auto;
+
+      .menu-item {
+        li {
+          a {
+            padding-right: 20px;
+          }
+        }
+      }
+    }
+  }
+
+  .navigation {
+    .menu-item {
+      .nav-arrow {
+        .fa {
+          height: 25px;
+          width: 20px;
+        }
+      }
+    }
+  }
+}
+@include media-breakpoint-down(sm) {
+  .fixed-header {
+    header.page {
+      padding: 15px 0 20px;
+    }
+  }
+
+  header.page {
+    padding: 12px 0 15px;
+  }
+
+  .overlay-menu {
+    nav {
+      margin-top: 65px;
+
+      .menu-item {
+        width: 100%;
+
+        > li {
+          padding: 10px 0;
+          text-align: left;
+
+          + li {
+            border-top: 1px solid $white;
+          }
+
+          a {
+            font-weight: $regular-weight;
+            padding: 10px 3px;
+          }
+        }
+
+        li {
+          a {
+            padding-right: 10px;
+          }
+        }
+      }
+    }
+  }
+
+  .navigation {
+    .menu-item {
+      .language {
+        padding-top: 15px;
+
+        a {
+          padding: 10px 10px 0;
+        }
+      }
+    }
+
+    .submenu {
+      padding: 5px 0 5px 5px;
+
+      li {
+        padding: 5px 10px;
+
+        a {
+          padding: 0;
+        }
+      }
+    }
+  }
+}

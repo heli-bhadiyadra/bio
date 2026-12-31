@@ -1,0 +1,107 @@
+/*******************************************************************************
+* Pagination
+*******************************************************************************/
+.site-main {
+  .pagination {
+    @include border-radius(0);
+    @include flex-wrap(wrap);
+    @include justify-content(center);
+    @include align-items(center);
+    margin-top: 40px;
+
+    .page-item {
+      padding-left: 0;
+    }
+  }
+}
+
+.page-link {
+  @extend %fontsize19;
+  @include flexbox;
+  @include align-items(center);
+  @include justify-content(center);
+  @include border-radius(6px);
+  background-color: transparent;
+  border: 2px solid $primary-color;
+  color: $primary-color;
+  font-weight: $bold-weight;
+  height: 35px;
+  margin: 0 4px;
+  width: 35px;
+
+  &:hover,
+  &:focus {
+    @include box-shadow(none);
+    background-color: $secondary-color;
+    border-color: $secondary-color;
+    color: $white;
+  }
+}
+
+.page-item {
+  padding-left: 0;
+
+  &::before {
+    display: none;
+  }
+
+  &.active {
+    .page-link {
+      background-color: $primary-color;
+      border-color: $primary-color;
+      color: $white;
+    }
+  }
+
+  &:first-child {
+    margin-right: 0;
+  }
+
+  &:last-child {
+    margin-left: 0;
+  }
+
+  &.page-arrow {
+    text-align: center;
+    width: 100%;
+
+    a {
+      color: $secondary-color;
+      display: inline-block;
+      font-size: 18px;
+      font-weight: $bold-weight;
+      line-height: 45px;
+      text-transform: uppercase;
+
+      &:hover,
+      &:focus {
+        color: $primary-color;
+      }
+    }
+  }
+}
+
+@include media-breakpoint-up(sm) {
+  .page-item {
+    &.page-arrow {
+      margin-bottom: 10px;
+
+      &:first-child {
+        margin-right: 15px;
+      }
+
+      &:last-child {
+        margin-left: 15px;
+      }
+      
+      width: auto;
+    }
+  }
+}
+
+@include media-breakpoint-up(lg) {
+  .page-link {
+    height: 40px;
+    width: 40px;
+  }
+}

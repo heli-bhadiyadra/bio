@@ -1,0 +1,248 @@
+# Grab all the constant
+plugin {
+    ns_theme_t3bio {
+        settings {
+            footer_logo = {$ns_theme_t3bio.website.settings.footer_logo}
+            instagram = {$ns_theme_t3bio.website.settings.instagram}
+            favicon = {$ns_basetheme.website.settings.favicon}
+            seo_twitter_link = {$ns_basetheme.website.settings.seo_twitter_link}
+            seo_facebook_link = {$ns_basetheme.website.settings.seo_facebook_link}
+            seo_linkedin_link = {$ns_basetheme.website.settings.seo_linkedin_link}
+            primary-color = {$ns_theme_t3bio.website.settings.primary-color}
+            secondary-color = {$ns_theme_t3bio.website.settings.secondary-color}
+            body-color = {$ns_theme_t3bio.website.settings.body-color}
+            text-color = {$ns_theme_t3bio.website.settings.text-color}
+            input-color = {$ns_theme_t3bio.website.settings.input-color}
+            red-color = {$ns_theme_t3bio.website.settings.red-color}
+            boxedLayout = {$ns_theme_t3bio.website.settings.boxedLayout}
+            site-fonts = {$ns_theme_t3bio.website.settings.site-fonts}
+            reverseHeader = {$ns_theme_t3bio.website.settings.reverseHeader}
+            disabledLanguage = {$ns_theme_t3bio.website.settings.disabledLanguage}
+            body-font-size = {$ns_theme_t3bio.website.settings.body-font-size}
+            body-line-height = {$ns_theme_t3bio.website.settings.body-line-height}
+            back_to_top = {$ns_basetheme.website.settings.back_to_top}
+            hidePallats = {$ns_theme_t3bio.website.settings.hidePallats}
+
+        }
+        variables {
+            primary-color = {$ns_theme_t3bio.website.settings.primary-color}
+            secondary-color = {$ns_theme_t3bio.website.settings.secondary-color}
+            body-color = {$ns_theme_t3bio.website.settings.body-color}
+            text-color = {$ns_theme_t3bio.website.settings.text-color}
+            input-color = {$ns_theme_t3bio.website.settings.input-color}
+            red-color = {$ns_theme_t3bio.website.settings.red-color}
+            boxedLayout = {$ns_theme_t3bio.website.settings.boxedLayout}
+            site-fonts = {$ns_theme_t3bio.website.settings.site-fonts}
+            reverseHeader = {$ns_theme_t3bio.website.settings.reverseHeader}
+            disabledLanguage = {$ns_theme_t3bio.website.settings.disabledLanguage}
+            body-font-size = {$ns_theme_t3bio.website.settings.body-font-size}
+            body-line-height = {$ns_theme_t3bio.website.settings.body-line-height}
+            hidePallats = {$ns_theme_t3bio.website.settings.hidePallats}
+        }
+    }
+}
+//remove EXT:ke_search CSS
+plugin.tx_kesearch_pi1.cssFile >
+plugin.tx_kesearch_pi2.cssFile >
+
+// Check Boxed Layout is Enabled or Not
+[{$ns_theme_t3bio.website.settings.boxedLayout} == TRUE]
+    config.htmlTag.attributes.class = boxed-view
+[END]
+config.noPageTitle =  2
+config.moveJsFromHeaderToFooter >
+// Initiate Page Object
+page = PAGE
+page {
+    // Setup favion
+    shortcutIcon = {$ns_basetheme.website.settings.favicon}
+
+    // Set viewport
+    meta {
+        viewport = width=device-width,initial-scale=1, maximum-scale=1, user-scalable=no
+    }
+
+    bodyTag >	
+    bodyTagCObject = USER
+    bodyTagCObject.userFunc = NITSAN\NsThemeT3Bio\Utility\BodyTagHelper->buildBodyTag
+
+    // Page title
+    headerData.5 = COA
+    headerData.5 {
+        20 = TEXT
+        20.value.field = title
+        30 = TEXT
+        30.value = {$ns_basetheme.website.settings.seo_title_sufix}
+        30.value.stdWrap.noTrimWrap = |  -  ||
+        stdWrap.noTrimWrap = |<title>|</title>|
+    }
+
+    footerData >
+
+    // Initiate all the css-together
+    
+    includeCSS {
+       10 >
+        9901 >
+        110 = EXT:ns_theme_t3bio/Resources/Public/css/custom.css
+        170 = EXT:ns_theme_t3bio/Resources/Public/Build/dist/css/app.css
+
+        // 170.outputfile = EXT:ns_theme_t3bio/Resources/Public/css/main.css
+        // 170 = EXT:ns_theme_t3bio/Resources/Public/css/main.css
+    }
+    includeJS {
+        10 = EXT:ns_theme_t3bio/Resources/Public/js/plugin.js
+    }
+    // Initiate all the js-together
+    includeJSFooter {
+        10 >
+        20 >
+        9901 >
+  
+        1200 = EXT:ns_theme_t3bio/Resources/Public/js/script.js
+        60 = EXT:ns_theme_t3bio/Resources/Public/js/custom.js
+
+    }
+
+    # <body> class based on backend_layout
+    bodyTagCObject {
+        wrap = <body class="|">
+
+        10 = COA
+        10 {
+            # backend layout
+            50 = CASE
+            50 {
+                key {
+                    data = levelfield:-1, backend_layout_next_level, slide
+                    override.field = backend_layout
+                }
+
+                default = TEXT
+                default.value = default
+
+                pagets__content = TEXT
+                pagets__content.value = content
+            }
+        }
+    }
+
+    10 = FLUIDTEMPLATE
+    10 {
+        layoutRootPath = {$ns_theme_t3bio.website.paths.layoutRootPath}
+        partialRootPath = {$ns_theme_t3bio.website.paths.partialRootPath}
+        templateRootPath = {$ns_theme_t3bio.website.paths.templateRootPath}
+
+        dataProcessing {
+            // Language menu
+            140 = TYPO3\CMS\Frontend\DataProcessing\LanguageMenuProcessor
+            140 {
+                languages = auto
+                as = languages
+            }
+        }
+        
+        // Let's automatically choose backend layout and template
+        file.stdWrap.cObject = CASE
+        file.stdWrap.cObject {
+            key {
+                data = levelfield:-1, backend_layout_next_level, slide
+                override.field = backend_layout
+            }
+
+            default = TEXT
+            default.value = {$ns_theme_t3bio.website.paths.templateRootPath}Default.html
+
+            pagets__content = TEXT
+            pagets__content.value = {$ns_theme_t3bio.website.paths.templateRootPath}FullWIdth.html
+        }
+        settings < plugin.ns_basetheme.settings
+        settings.childSettings < plugin.ns_theme_t3bio.settings
+    }
+}
+
+[request && traverse(request.getQueryParams(), 'tx_news_pi1/news') > 0]
+    config.noPageTitle = 2
+    temp.newsTitle = RECORDS
+    temp.newsTitle {
+        dontCheckPid = 1
+        tables = tx_news_domain_model_news
+        source.data = GP:tx_news_pi1|news
+        source.intval = 1
+        conf.tx_news_domain_model_news = TEXT
+        conf.tx_news_domain_model_news {
+            field = title
+            htmlSpecialChars = 1
+        }
+        wrap = <title>| - {$ns_basetheme.website.settings.seo_title_sufix}</title>
+    }
+    page.headerData.5 >
+    page.headerData.5 < temp.newsTitle
+[global]
+
+
+# Get default content
+lib {
+    headerContent < lib.content
+    headerContent.select.where = colPos = 10
+
+    footerContent < lib.content
+    footerContent {
+        select.where = colPos = 1
+        slide = -1
+    }
+    currentURL= TEXT
+    currentURL.data = getIndpEnv:TYPO3_REQUEST_URL
+    
+    ke_search = COA_INT
+    ke_search {
+        10 < plugin.tx_kesearch_pi1
+        # result page
+        10.resultPage = 39
+        
+        10.templateLayout = 20
+        10.loadFlexformsFromOtherCE = 71
+    }
+
+    copyright >
+    copyright = COA
+    copyright {
+        stdWrap.wrap = |
+
+        1 = TEXT
+        1 {
+            current = 1
+            strftime = %Y
+            wrap = &copy;&nbsp;|&nbsp;
+        }
+
+        2 = TEXT
+        2 {
+            value = {$ns_basetheme.website.settings.copyright}
+            wrap = |
+        }
+    }
+
+    # Remove breadcrumb from EXT:ns_basetheme
+    breadcrumb >
+}
+
+ lib.searchBox = COA_INT
+    lib.searchBox {
+        10 < plugin.tx_kesearch_pi1
+        # result page
+        10.resultPage = 39
+        
+        10.templateLayout = 20
+        10.loadFlexformsFromOtherCE = 71
+    }
+
+
+# Remove menu from EXT:ns_basetheme
+menu {
+    main >
+    footer >
+}
+
+
+

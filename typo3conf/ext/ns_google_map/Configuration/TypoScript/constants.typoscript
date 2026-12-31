@@ -1,0 +1,48 @@
+plugin.tx_nsgooglemap_map {
+    view {
+        # cat=plugin.tx_nsgooglemap_map/file; type=string; label=Path to template root (FE)
+        templateRootPath = EXT:ns_google_map/Resources/Private/Templates/
+        # cat=plugin.tx_nsgooglemap_map/file; type=string; label=Path to template partials (FE)
+        partialRootPath = EXT:ns_google_map/Resources/Private/Partials/
+        # cat=plugin.tx_nsgooglemap_map/file; type=string; label=Path to template layouts (FE)
+        layoutRootPath = EXT:ns_google_map/Resources/Private/Layouts/
+    }
+    settings {
+        # cat=plugin.tx_nsgooglemap_map//a; type=text+; label = LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:apiKey
+        apiKey =
+
+        # cat=plugin.tx_nsgooglemap_map//b; type=text+; label = LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:language
+        language = en
+
+        # cat=plugin.tx_nsgooglemap_map//c; type=boolean; label = LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:jquery
+        jquery =
+
+        # cat=plugin.tx_nsgooglemap_map/100/0; type=boolean; label= LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.enableGdpr
+        enableGdpr = 0
+
+        # cat=plugin.tx_nsgooglemap_map/100/2; type=string; label=LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.noticeDescription
+        description = We've embedded content from Google Map here. As Google Map may collect personal data and track your viewing behaviour, we'll only load the map after you consent to their use of cookies and similar technologies as described in their privacy policy.
+
+        # cat=plugin.tx_nsgooglemap_map/100/3; type=color; label=LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.noticeColor
+        noticeColor = #000000
+
+        # cat=plugin.tx_nsgooglemap_map/100/4; type=string; label=LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.bgImage
+        bgImage =
+
+        # cat=plugin.tx_nsgooglemap_map/100/5; type=color; label=LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.bgColor
+        bgColor = #cfcfcf
+
+        # cat=plugin.tx_nsgooglemap_map/100/6; type=string; label=LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonText
+        buttonText = Active
+
+        # cat=plugin.tx_nsgooglemap_map/100/7; type=string; label=LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.activeAllButtonText
+        activeAllButtonText = Active All
+
+        # cat=plugin.tx_nsgooglemap_map/100/8; type=color; label=LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonTextColor
+        buttonTextColor = #ffffff
+
+        # cat=plugin.tx_nsgooglemap_map/100/9; type=color; label=LLL:EXT:ns_google_map/Resources/Private/Language/locallang_db.xlf:settings.buttonColor
+        buttonColor = #333030
+
+    }
+}

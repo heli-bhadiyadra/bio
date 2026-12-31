@@ -1,0 +1,104 @@
+
+renderingOptions:
+  submitButtonLabel: 'Submit Message'
+type: Form
+identifier: contact
+label: 'HAVE A QUESTIONS?'
+prototypeName: standard
+finishers:
+  -
+    options:
+      subject: 'T3 Photofashion: Your request is received.'
+      recipients:
+        '{email-1}': '{text-1}'
+      senderAddress: test.t3users@gmail.com
+      senderName: 'Admin: T3 Photofashion'
+      addHtmlPart: true
+      attachUploads: true
+      useFluidEmail: false
+      title: ''
+    identifier: EmailToSender
+  -
+    options:
+      subject: 'T3 Photofashion New Inquiry from visitor'
+      recipients:
+        test.t3users@gmail.com: 'Admin: T3-Photofashion '
+      senderAddress: '{email-1}'
+      senderName: '{text-1}'
+      addHtmlPart: true
+      attachUploads: true
+      translation:
+        language: Default
+      useFluidEmail: false
+      title: ''
+    identifier: EmailToReceiver
+  -
+    options:
+      pageUid: '87'
+      additionalParameters: ''
+    identifier: Redirect
+renderables:
+  -
+    renderingOptions:
+      previousButtonLabel: 'Previous step'
+      nextButtonLabel: 'Next step'
+    type: Page
+    identifier: page-1
+    label: 'WRITE TO  ME'
+    renderables:
+      -
+        type: GridRow
+        identifier: gridrow-1
+        label: 'Grid: Row'
+        renderables:
+          -
+            defaultValue: ''
+            type: Text
+            identifier: text-1
+            label: Name
+            properties:
+              fluidAdditionalAttributes:
+                required: required
+                placeholder: 'Name*'
+            validators:
+              -
+                identifier: NotEmpty
+          -
+            defaultValue: ''
+            type: Email
+            identifier: email-1
+            label: 'Email address'
+            properties:
+              fluidAdditionalAttributes:
+                placeholder: 'Email*'
+                required: required
+            validators:
+              -
+                identifier: EmailAddress
+              -
+                identifier: NotEmpty
+          -
+            defaultValue: ''
+            type: Url
+            identifier: url-1
+            label: Website
+            properties:
+              fluidAdditionalAttributes:
+                placeholder: 'Website*'
+                required: required
+            validators:
+              -
+                identifier: NotEmpty
+      -
+        type: GridRow
+        identifier: gridrow-2
+        label: 'Grid: Row'
+        renderables:
+          -
+            defaultValue: ''
+            type: Textarea
+            identifier: textarea-1
+            label: Message
+            properties:
+              fluidAdditionalAttributes:
+                placeholder: Message

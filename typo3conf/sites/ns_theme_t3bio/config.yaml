@@ -1,0 +1,117 @@
+background_color: '#3a85e6'
+base: 'https://bio13.ddev.site'
+display: standalone
+enabled: false
+entry_point: /
+errorHandling:
+  -
+    errorCode: 404
+    errorHandler: Page
+    errorContentSource: 't3://page?uid=4'
+icon: /fileadmin/pwa/pwa.png
+icon_144: /fileadmin/pwa/pwa.png
+icon_144_type: image/png
+icon_192: /fileadmin/pwa/pwa-192.png
+icon_192_type: image/png
+icon_512: /fileadmin/pwa/pwa-512.png
+icon_512_type: image/png
+languages:
+  -
+    title: English
+    enabled: true
+    base: /
+    typo3Language: default
+    locale: en_US.UTF-8
+    iso-639-1: en
+    websiteTitle: ''
+    navigationTitle: English
+    hreflang: en-US
+    direction: ''
+    flag: us
+    languageId: 0
+name: 'TYPO3 Agency'
+rootPageId: 1
+routeEnhancers:
+  NewsPlugin:
+    type: Extbase
+    limitToPages:
+      - 13
+      - 0
+      - 0
+    extension: News
+    plugin: Pi1
+    routes:
+      -
+        routePath: '/{news_title}'
+        _controller: 'News::detail'
+        _arguments:
+          news_title: news
+      -
+        routePath: '/{category_name}'
+        _controller: 'News::list'
+        _arguments:
+          category_name: overwriteDemand/categories
+      -
+        routePath: '/{tag_name}'
+        _controller: 'News::list'
+        _arguments:
+          tag_name: overwriteDemand/tags
+    defaultController: 'News::list'
+    aspects:
+      news_title:
+        type: PersistedAliasMapper
+        tableName: tx_news_domain_model_news
+        routeFieldName: path_segment
+      category_name:
+        type: PersistedAliasMapper
+        tableName: sys_category
+        routeFieldName: title
+      tag_name:
+        type: PersistedAliasMapper
+        tableName: tx_news_domain_model_tag
+        routeFieldName: title
+  News:
+    type: Extbase
+    extension: News
+    plugin: Pi1
+    routes:
+      -
+        routePath: '/{news-title}'
+        _controller: 'News::detail'
+        _arguments:
+          news-title: news
+    defaultController: 'News::list'
+    requirements:
+      news_title: '^[a-z0-9].*$'
+      page: \d+
+    aspects:
+      news-title:
+        type: PersistedPatternMapper
+        tableName: tx_news_domain_model_news
+        routeFieldPattern: '^(?P<path_segment>.+)$'
+        routeFieldName: path_segment
+        routeFieldResult: '{path_segment}'
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '1000'
+routes:
+  -
+    route: robots.txt
+    type: staticText
+    content: "User-agent: *\r\nDisallow: /typo3/\r\nDisallow: /typo3_src/\r\nAllow: /typo3/sysext/frontend/Resources/Public/*\r\n"
+  -
+    route: sitemap.xml
+    type: uri
+    source: 'https://bio13.ddev.site/?sitemap=pages&type=1533906435'
+scope: /
+short_name: NITSAN
+ss_icon_desktop: /fileadmin/pwa/screenshot.jpg
+ss_icon_desktop_type: image/jpg
+ss_icon_mobile: /fileadmin/pwa/screenshot-mobile.jpg
+ss_icon_mobile_type: image/jpg
+ss_icon_size_desktop: 2880x2880
+ss_icon_size_mobile: 2880x2880
+start_url: /
+theme_color: '#3a85e6'
+websiteTitle: 'T3P BIO'

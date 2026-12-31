@@ -1,0 +1,31 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:ns="http://typo3.org/ns/NITSAN/NsThemeT3Bio/ViewHelpers">
+    <!-- Footer -->
+    <footer class="page-footer">
+        <div class="container">
+            <div class="main-footer">
+                <div class="footer-logo">
+                    <f:link.page pageUid="{f:cObject(typoscriptObjectPath: 'lib.rootPageId')}" class="d-flex align-items-end justify-content-center wow slideInUp">
+                        <f:if condition="{settings.childSettings.footer_logo}">
+                            <f:image src="{settings.childSettings.footer_logo}" alt="logo" class="desktop-logo"  absolute="1"/>
+                        </f:if>
+                    </f:link.page>
+                </div>
+                <div class="footer-social-link wow slideInLeft">
+                    <f:if condition="{settings.childSettings.seo_facebook_link}"> <f:link.external uri="{settings.childSettings.seo_facebook_link}" target="_blank"><i class="fab fa-facebook-f"></i></f:link.external></f:if>                
+                    <f:if condition="{settings.childSettings.seo_twitter_link}"> <f:link.external uri="{settings.childSettings.seo_twitter_link}" target="_blank"><i class="fab fa-twitter"></i></f:link.external> </f:if>
+                    <f:if condition="{settings.childSettings.seo_linkedin_link}"> <f:link.external uri="{settings.childSettings.seo_linkedin_link}" target="_blank"><i class="fab fa-linkedin-in"></i></f:link.external> </f:if>              
+                    <f:if condition="{settings.childSettings.instagram}"> <f:link.external uri="{settings.childSettings.instagram}" target="_blank"><i class="fab fa-instagram"></i></f:link.external> </f:if>             
+                </div>
+                <div class="copyright">
+                    <div class="wow slideInUp"><f:format.html><f:cObject typoscriptObjectPath="lib.copyright"  /></f:format.html></div>
+                </div>
+                <f:if condition="{settings.childSettings.back_to_top}">
+                    <a href="javascript:;" class="goto-top"><i class="fa fa-angle-up"></i></a>
+                </f:if>
+            </div>
+        </div>
+    </footer>
+</html>
+
+

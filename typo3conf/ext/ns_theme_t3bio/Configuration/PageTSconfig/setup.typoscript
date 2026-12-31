@@ -1,0 +1,5 @@
+# Include the TceForm
+<INCLUDE_TYPOSCRIPT: source="DIR:EXT:ns_theme_t3bio/Configuration/PageTSconfig/TceForm" extensions="typoscript">
+
+// Include the ke_search
+<INCLUDE_TYPOSCRIPT: source="DIR:EXT:ns_theme_t3bio/Configuration/PageTSconfig/ke_search" extensions="typoscript">

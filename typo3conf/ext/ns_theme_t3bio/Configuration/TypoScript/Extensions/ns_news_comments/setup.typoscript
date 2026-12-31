@@ -1,0 +1,7 @@
+plugin.tx_nsnewscomments {
+	view {
+		templateRootPaths.0 =  EXT:ns_theme_t3bio/Resources/Private/Extensions/ns_news_comments/Templates/
+		partialRootPaths.0 = EXT:ns_theme_t3bio/Resources/Private/Extensions/ns_news_comments/Partials/
+		layoutRootPaths.0 = EXT:ns_theme_t3bio/Resources/Private/Extensions/ns_news_comments/Layouts/
+	}
+}

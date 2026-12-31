@@ -1,0 +1,79 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <script>
+      // Animation slider
+       $(document).ready(function () {
+            var animSlider = $('.anim-slider');
+            if (animSlider.length) {
+                if (animSlider.find('.anim-slide').length > 1) {
+                    animSlider.animateSlider({
+                        autoplay: true, //starts the autoplay
+                        interval: 6000,
+                        elemAnimate: true,
+                        animations: {
+                            <f:for each = "{content.slider}" as="slider" iteration = "i" >
+                                {i.index}: {
+                                    <f:if condition="{slider.image}">
+                                        ".banner-item": {
+                                            show: "fadeIn", 
+                                            hide: "fadeOut",
+                                            delayShow: "delay0-6s"
+                                    },
+                                    </f:if>
+                                    <f:if condition="{slider.heading} || {slider.subheading}">
+                                        h1: {
+                                            show: "slideInRight",
+                                            hide: "slideInLeft",
+                                            delayShow: "delay0-6s"
+                                        },
+                                    </f:if>
+                                },
+                            </f:for>
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+    <!-- Slider Start -->
+    <f:if condition="{content.slider}">
+        <section class="landing-banner-section frame-{data.frame_class} frame-type-{data.CType} frame-layout-{data.layout}{f:if(condition: data.space_before_class, then: ' frame-space-before-{data.space_before_class}')}{f:if(condition: data.space_after_class, then: ' frame-space-after-{data.space_after_class}')}" id="c{data.uid}">
+            <f:variable name="numItem" value="<f:count>{content.slider}</f:count>" />
+            <div class="anim-slider banner-carousel {f:if(condition: '{numItem}==1', then: 'anim-slider--one-item')}">
+                <f:for each="{content.slider}" as="item" iteration="iterator">
+                    <div class="anim-slide item">
+                        <f:if condition="{item.image}">
+                            <f:variable name="bannerImg">{f:uri.image(src: '{item.image}', maxWidth: '1920')}</f:variable>
+                        </f:if>
+                        <f:if condition="{iterator.isFirst}">
+                            <f:then>
+                                <div class="banner-item" style="background-image: url('{bannerImg}');"></div>
+                            </f:then>
+                            <f:else>
+                                <div class="banner-item lozad" data-background-image="{bannerImg}"></div>
+                            </f:else>
+                        </f:if>
+                        <div class="banner-content">
+                            <div class="container">
+                                <div class="banner-desc">
+                                    <f:if condition="{item.heading} || {item.subheading}">
+                                        <h1><span><f:format.nl2br>{item.heading}</f:format.nl2br></span> <f:format.nl2br>{item.subheading}</f:format.nl2br></h1>
+                                    </f:if>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </f:for>
+                <!--Scroll to bottom-->
+                <a href="javascript:;" class="scroll-bottom"></a>
+                <!-- Arrows -->
+                
+                <f:if condition="{numItem} > 1">
+                    <div class="anim-arrows">
+                        <span class="anim-arrows-prev"></span>
+                        <span class="anim-arrows-next"></span>
+                    </div>
+                </f:if>
+            </div>
+        </section>
+    </f:if>
+</html>

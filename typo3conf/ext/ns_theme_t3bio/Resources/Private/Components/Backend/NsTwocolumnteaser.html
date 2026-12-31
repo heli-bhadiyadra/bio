@@ -1,0 +1,114 @@
+<html data-namespace-typo3-fluid="true" xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+    <div class="ns-backend-preview">
+        <h2><f:translate key="LLL:EXT:ns_theme_t3bio/Resources/Private/Language/locallang_db.xlf:wizard.ns_twocolumnteaser"/></h2>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 {f:if(condition: flexformData.imageposition, then: 'col-md-push-6')}">
+                    <f:if condition="{image}">
+                        <f:for each="{image}" as="img">
+                            <f:image image="{img}" alt="{img.alternative}" title="{img.title}" width="500"/>
+                        </f:for>
+                    </f:if>
+                </div>
+                <div class="col-md-6 {f:if(condition: flexformData.imageposition, then: 'col-md-pull-6')}">
+                    <f:switch expression="{flexformData.type}">
+                        <f:case value="progressbar">
+                            <f:render section="Progressbar" arguments="{_all}" />
+                        </f:case>
+                        <f:case value="counter">
+                            <f:render section="Counter" arguments="{_all}" />
+                        </f:case>
+                        <f:case value="testimonial">
+                            <f:render section="Testimonial" arguments="{_all}" />
+                        </f:case>
+                    </f:switch>
+                </div>
+            </div>
+        </div>
+    </div>
+</html>
+
+<f:section name="Progressbar">
+    <f:if condition="{flexformData.content}">
+        <div class="row">
+            <div class="col-sm-12 text-center">
+                <f:format.raw>{flexformData.content}</f:format.raw>
+                <f:if condition="{flexformData.progressbar}">
+                    <f:for each="{flexformData.progressbar}" as="item" iteration="iterator">
+                        <f:if condition="{item.container.number}">
+                            <div class="progress">
+                                <div class="progress-bar progress-bar-success progress-bar-striped" role="progressbar"
+                                aria-valuenow="{item.container.number}" aria-valuemin="0" aria-valuemax="100" style="width:{item.container.number}%">
+                                    {item.container.number}% <f:if condition="{item.container.number}">{item.container.headline}</f:if>
+                                </div>
+                            </div>
+                        </f:if>
+                    </f:for>
+                </f:if>
+            </div>
+        </div>
+    </f:if>
+</f:section>
+
+<f:section name="Counter">
+    <div class="row">
+        <div class="col-sm-12 text-center">
+            <f:format.raw>{flexformData.content}</f:format.raw>
+            <f:if condition="{flexformData.counter}">
+                <div class="row ns-counter-row">
+                    <f:for each="{flexformData.counter}" as="item" iteration="iterator">
+                        <div class="col-sm-6 col-md-4">
+                            <div class="ns-counter-column text-center">
+                                <f:if condition="{item.container.icon}">
+                                    <p><em class="fa {item.container.icon}"></em></p>
+                                </f:if>
+                                <f:if condition="{item.container.number}">
+                                    <h2>{item.container.number}</h2>
+                                </f:if>
+                                <f:if condition="{item.container.headline}">
+                                    <h4>{item.container.headline}</h4>
+                                </f:if>
+                            </div>
+                        </div>
+                    </f:for>
+                </div>
+            </f:if>
+        </div>
+    </div>
+</f:section>
+
+<f:section name="Testimonial">
+    <f:if condition="{flexformData.testimonial}">
+        <div id="nsTestimonialSlider-{data.uid}" class="ns-testimonial-slider carousel slide" data-ride="carousel">
+            <!-- Indicators -->
+            <ol class="carousel-indicators">
+                <f:for each="{flexformData.testimonial}" as="item" iteration="iterator">
+                    <li data-target="#nsTestimonialSlider-{data.uid}" data-slide-to="{iterator.cycle - 1}" class="{f:if(condition: iterator.isFirst, then: 'active')}"></li>
+                </f:for>
+            </ol>
+            <div class="carousel-inner" role="listbox">
+                <f:for each="{flexformData.testimonial}" as="item" iteration="iterator">
+                    <div class="ns-testimonial-slide item {f:if(condition: iterator.isFirst, then: 'active')}">
+                        <f:if condition="{item.container.image}">
+                            <div class="ns-testimonial-slide__img">
+                                <f:image src="{item.container.image}" alt="{item.container.heading}" class="img-circle" width="130c" height="130c"/>
+                            </div>
+                        </f:if>
+                        <div class="ns-testimonial-slide__content">
+                            <f:if condition="{item.container.content}">
+                                <f:format.raw>{item.container.content}</f:format.raw>
+                            </f:if>
+                        </div>
+                    </div>
+                </f:for>
+            </div>
+            <!-- Controls -->
+            <a class="left carousel-control" href="#nsTestimonialSlider-{data.uid}" role="button" data-slide="prev">
+                <span class="fa fa-angle-left" aria-hidden="true"></span>
+            </a>
+            <a class="right carousel-control" href="#nsTestimonialSlider-{data.uid}" role="button" data-slide="next">
+                <span class="fa fa-angle-right" aria-hidden="true"></span>
+            </a>
+        </div>
+    </f:if>
+</f:section>

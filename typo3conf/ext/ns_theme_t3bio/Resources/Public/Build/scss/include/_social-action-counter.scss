@@ -1,0 +1,45 @@
+.social-action-block {
+  padding: 30px 10px;
+  text-align: center;
+
+  .social-action-icon {
+    @include border-radius(50%);
+    @include inline-block;
+    background-color: transparent;
+    border: solid 2px $primary-color;
+    color: $primary-color;
+    font-size: 25px;
+    height: 50px;
+    margin-bottom: 30px;
+    position: relative;
+    width: 50px;
+
+    i {
+      @include horizontal-vertical-align(absolute);
+    }
+  }
+
+  .animation-counter-number {
+    color: $primary-color;
+    font-size: 50px;
+    font-weight: $bold-weight;
+    line-height: 60px;
+  }
+
+  .animation-counter-text {
+    color: $body-color;
+    display: block;
+    font-family: $font-secondary;
+    font-weight: $light-weight;
+  }
+}
+@include media-breakpoint-up(md) {
+  .social-action-wrap {
+    @include flexbox;
+    height: 100%;
+  }
+
+  .social-action-block {
+    padding: 50px 40px 40px;
+  }
+}

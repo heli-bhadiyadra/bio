@@ -1,0 +1,82 @@
+{namespace esc=Nitsan\NsGoogleMap\ViewHelpers}
+<f:form.hidden name="maxZoom" value='{settings.zoom}' />
+<div class="add_sidebar {searchHideClass}" id="sidebar_map_{data.uid}">
+    <div class="address-list-container">
+        <f:for as="address" each="{locations}" iteration="i">
+            <div class="map-add" data-markerid="{i.index}">
+                <div class="title">
+                    <f:if condition="{address.logoImage}">
+                        <a href="{address.logoImage.originalResource.link}" target="_blank">
+                            <f:image src="{address.logoImage.originalResource.publicUrl}"
+                                alt="{address.logoImage.originalResource.alternative}"
+                                title="{address.logoImage.originalResource.title}" class="profile-avatar" />
+                        </a>
+                    </f:if>
+
+                    <f:if condition="{address.title}">
+                        <b>{address.title}</b>
+                    </f:if>
+
+                </div>
+                <div class="address">
+                    <f:format.raw>
+                        <f:format.htmlentitiesDecode>
+                            <f:format.html parseFuncTSPath="lib.parseFunc">
+                                {address.infocontent}
+                            </f:format.html>
+                        </f:format.htmlentitiesDecode>
+                    </f:format.raw>
+                </div>
+                <div class="contact">
+                    <f:if condition="{address.contact}">
+                        <f:format.raw>
+                            <f:format.htmlentitiesDecode>
+                                <f:format.html parseFuncTSPath="lib.parseFunc">
+                                    {address.contact}
+                                </f:format.html>
+                            </f:format.htmlentitiesDecode>
+                        </f:format.raw>
+                    </f:if>
+                </div>
+
+                <div class="more-info">
+                    <f:if condition="{address.moreInfo}">
+                        <f:format.raw>
+                            <f:format.htmlentitiesDecode>
+                                <f:format.html parseFuncTSPath="lib.parseFunc">
+                                    {address.moreInfo}
+                                </f:format.html>
+                            </f:format.htmlentitiesDecode>
+                        </f:format.raw>
+                    </f:if>
+                </div>
+            <div class="more-info">
+                <f:if condition="{address.websiteLink}">
+                    <f:if condition="{address.websiteTitle}">
+                        <f:then>
+                            <a href="{address.websiteLink}" target="_blank" rel="noopener noreferrer">
+                                {address.websiteTitle}
+                            </a>
+                        </f:then>
+                        <f:else>
+                            <a href="{address.websiteLink}" target="_blank" rel="noopener noreferrer">
+                                {address.websiteLink}
+                            </a>
+                        </f:else>
+                    </f:if>
+                </f:if>
+            </div>
+                <f:if condition="{address.maplink}">
+                    <f:link.external target="_blank"
+                        uri="https://maps.google.com/maps?daddr=<f:format.urlencode>{address.address}</f:format.urlencode>(<f:format.urlencode>{address.title}</f:format.urlencode>)">
+                        <span>
+                            <f:translate
+                                key="LLL:EXT:ns_google_map/Resources/Private/Language/locallang.xlf:tx_nsgooglemap_domain_model_address.maplink">
+                            </f:translate>
+                        </span>
+                    </f:link.external>
+                </f:if>
+            </div>
+        </f:for>
+    </div>
+</div>

@@ -1,0 +1,156 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	  xmlns:n="http://typo3.org/ns/GeorgRinger/News/ViewHelpers"
+	  data-namespace-typo3-fluid="true">
+    <!--
+        =====================
+            Partials/List/Item.html
+    -->
+
+    <n:excludeDisplayedNews newsItem="{newsItem}"/>
+    <f:if condition="{newsItem.color}">
+        <f:then>
+            <div class="col-md-6 grid-item">
+                <div class="overlay-two-col " style="background-color: {newsItem.color}">
+                    <div class="journal-content">
+                        <div class="journal-date"><f:format.date format="%B %d, %Y">{newsItem.datetime}</f:format.date></div>
+                        <n:link newsItem="{newsItem}" settings="{settings}" title="{newsItem.title}" additionalAttributes="{ target:'_self'}">
+                            <h4>{newsItem.title}</h4>
+                        </n:link>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 d-none d-md-block"></div>
+                        <div class="col-md-6">
+                            <div class="overlay-block after-overlay">
+                                <f:variable name="newsimage">
+                                    <f:if condition="{newsItem.mediaPreviews}">
+                                        <f:then>
+                                            <f:alias map="{mediaElement:newsItem.mediaPreviews.0}">
+                                                <f:if condition="{mediaElement.originalResource.type} == 2">
+                                                    <f:uri.image width="446c" image="{mediaElement}" />
+                                                </f:if>
+                                                <f:if condition="{mediaElement.originalResource.type} == 4">
+                                                    <f:render partial="Detail/MediaVideo" arguments="{mediaElement: mediaElement}" />
+                                                </f:if>
+                                                <f:if condition="{mediaElement.originalResource.type} == 5">
+                                                    <f:uri.image image="{mediaElement}" width="446c"/>
+                                                </f:if>
+                                            </f:alias>
+                                        </f:then>
+                                    </f:if>
+                                    <f:else>
+                                        <f:if condition="{settings.displayDummyIfNoMedia}">{settings.list.media.dummyImage}</f:if>
+                                    </f:else>
+                                </f:variable>
+                                <img class="lozad" src="data:," data-src="{newsimage}" alt="news__image">
+                                <div class="journal-category">
+                                    <f:for each="{newsItem.categories}" as="category" iteration="i">
+                                        <f:link.page title="{category.title}" pageUid="25" additionalParams="{tx_news_pi1:{overwriteDemand:{categories:category.uid}}}">{category.title}</f:link.page><f:if condition="{i.isLast}"><f:then></f:then><f:else>,</f:else></f:if>
+                                    </f:for>
+                                </div>
+                                <div class="circle-overlay"></div>
+                                <div class="circle-overlay-content top-content">
+                                    <n:removeMediaTags>
+                                        <f:if condition="{newsItem.teaser}">
+                                            <f:then>
+                                                {newsItem.teaser -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}',
+                                                respectWordBoundaries:'1')
+                                                -> f:format.html()}
+                                            </f:then>
+                                            <f:else>
+                                                {newsItem.bodytext -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}',
+                                                respectWordBoundaries:'1') -> f:format.html()}
+                                            </f:else>
+                                        </f:if>
+                                    </n:removeMediaTags>
+                                    <div class="share-icons-group">
+                                        <a href="javascript:;" class="btn-share"><i class="fa fa-share-alt"></i></a>
+                                        <div class="social-inline">
+                                            <f:link.external uri="https://twitter.com/intent/tweet?url=https://demo.t3terminal.com{sharelink}%2F&text={newsItem.title}.&hashtags=T3-Terminal,Typo3" target="_blank" >
+                                                <i class="fab fa-twitter"></i>
+                                            </f:link.external>
+                                            <f:link.external uri="https://www.facebook.com/sharer.php?u=https://demo.t3terminal.com{sharelink}%2F&text={newsItem.title}.&hashtags=T3-Terminal,Typo3" target="_blank" >
+                                            <i class="fab fa-facebook-f"></i>
+                                            </f:link.external>
+                                            <f:link.external uri="https://www.linkedin.com/shareArticle?mini=true&url=https://demo.t3terminal.com{sharelink}%2F&title=T3-Wonder+Gallery&summary={newsItem.title}.&source=T3-Terminal" target="_blank">
+                                                <i class="fab fa-linkedin-in"></i>
+                                            </f:link.external>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="col-md-6 grid-item">   
+                <div class="overlay-block after-overlay">
+                    <f:variable name="newsimage">
+                        <f:if condition="{newsItem.mediaPreviews}">
+                            <f:then>
+                                <f:alias map="{mediaElement:newsItem.mediaPreviews.0}">
+                                    <f:if condition="{mediaElement.originalResource.type} == 2">
+                                        <f:uri.image width="953c" height="953c" image="{mediaElement}" />
+                                    </f:if>
+                                    <f:if condition="{mediaElement.originalResource.type} == 4">
+                                        <f:render partial="Detail/MediaVideo" arguments="{mediaElement: mediaElement}" />
+                                    </f:if>
+                                    <f:if condition="{mediaElement.originalResource.type} == 5">
+                                        <f:uri.image image="{mediaElement}" width="953c" height="953c" />
+                                    </f:if>
+                                </f:alias>
+                            </f:then>
+                            <f:else>
+                                <f:if condition="{settings.displayDummyIfNoMedia}">{settings.list.media.dummyImage}</f:if>
+                            </f:else>
+                        </f:if>
+                    </f:variable>
+                    <img class="lozad" src="data:," data-src="{newsimage}" alt="news__image">
+                    <f:variable name="sharelink"><n:link newsItem="{newsItem}" settings="{settings}" uriOnly="1" /></f:variable>
+                    <div class="circle-overlay"></div>
+                    <div class="circle-overlay-content top-content">                                   
+                        <n:removeMediaTags>
+                            <f:if condition="{newsItem.teaser}">
+                                <f:then>
+                                    {newsItem.teaser -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}',
+                                    respectWordBoundaries:'1')
+                                    -> f:format.html()}
+                                </f:then>
+                                <f:else>
+                                    {newsItem.bodytext -> f:format.crop(maxCharacters: '{settings.cropMaxCharacters}',
+                                    respectWordBoundaries:'1') -> f:format.html()}
+                                </f:else>
+                            </f:if>
+                        </n:removeMediaTags>
+                        <div class="share-icons-group">
+                            <a href="javascript:;" class="btn-share"><i class="fa fa-share-alt"></i></a>
+                            <div class="social-inline">
+                                <f:link.external uri="https://twitter.com/intent/tweet?url={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&text=T3-Bio+News.&hashtags=T3-Terminal,Typo3" target="_blank" >
+                                    <i class="fab fa-twitter"></i>
+                                </f:link.external>
+                                <f:link.external uri="https://www.facebook.com/sharer.php?u={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&text=T3-Bio+News.&hashtags=T3-Terminal,Typo3" target="_blank" >
+                                <i class="fab fa-facebook-f"></i>
+                                </f:link.external>
+                                <f:link.external uri="https://www.linkedin.com/shareArticle?mini=true&url={f:cObject(typoscriptObjectPath: 'lib.currentURL')}%2F&title=T3-Terminal+Gallery&summary=T3-Bio+News.&source=T3-Terminal" target="_blank">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </f:link.external>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="journal-content">
+                        <div class="journal-date"><f:format.date format="%B %d, %Y">{newsItem.datetime}</f:format.date></div>
+                        <n:link newsItem="{newsItem}" settings="{settings}" title="{newsItem.title}" additionalAttributes="{ target:'_self'}">
+                            <h4>{newsItem.title}</h4>
+                        </n:link>
+                    </div> 
+                    <div class="journal-category">
+                        <f:for each="{newsItem.categories}" as="category" iteration="i">
+                            <f:link.page title="{category.title}" pageUid="25" additionalParams="{tx_news_pi1:{overwriteDemand:{categories:category.uid}}}">{category.title}</f:link.page><f:if condition="{i.isLast}"><f:then></f:then><f:else>,</f:else></f:if>
+                        </f:for>
+                    </div>                       
+                </div>
+            </div>
+        </f:else>
+    </f:if>
+</html>

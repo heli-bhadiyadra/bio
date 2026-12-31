@@ -1,0 +1,47 @@
+@import 'EXT:ns_google_map/Configuration/TypoScript/setup.typoscript'
+
+plugin.tx_nsgooglemap_map {
+    view {
+        templateRootPaths {
+            0 = EXT:ns_google_map/Resources/Private/Templates/
+            1 = {$nsGoogleMap.view.templateRootPath}
+        }
+        partialRootPaths {
+            0 = EXT:ns_google_map/Resources/Private/Partials/
+            1 = {$nsGoogleMap.view.partialRootPath}
+        }
+        layoutRootPaths {
+            0 = EXT:ns_google_map/Resources/Private/Layouts/
+            1 = {$nsGoogleMap.view.layoutRootPath}
+        }
+    }
+
+    settings {
+        apiKey = {$nsGoogleMap.settings.apiKey}
+        language = {$nsGoogleMap.settings.language}
+        jquery = {$nsGoogleMap.settings.jquery}
+        enableGdpr = {$nsGoogleMap.settings.enableGdpr}
+        description = {$nsGoogleMap.settings.description}
+        noticeColor = {$nsGoogleMap.settings.noticeColor}
+        bgImage = {$nsGoogleMap.settings.bgImage}
+        bgColor = {$nsGoogleMap.settings.bgColor}
+        buttonText = {$nsGoogleMap.settings.buttonText}
+        activeAllButtonText = {$nsGoogleMap.settings.activeAllButtonText}
+        buttonTextColor = {$nsGoogleMap.settings.buttonTextColor}
+        buttonColor = {$nsGoogleMap.settings.buttonColor}
+    }
+}
+
+page {
+    includeJSLibs {
+        nsgmapjquery = EXT:ns_google_map/Resources/Public/Js/jquery.min.js
+        nsgmapjquery.if.isTrue = {$nsGoogleMap.settings.jquery}
+    }
+    includeJSFooter {
+        apiKey = https://maps.google.com/maps/api/js?key={$nsGoogleMap.settings.apiKey}&language={$nsGoogleMap.settings.language}&libraries=places
+        apiKey.async = async
+        mapjs = EXT:ns_google_map/Resources/Public/Js/map.js
+        clusterCustom = EXT:ns_google_map/Resources/Public/Js/markerclusterer.js
+        mpaGdprJs = EXT:ns_google_map/Resources/Public/Js/map-gdpr.js
+    }
+}

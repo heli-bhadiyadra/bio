@@ -1,0 +1,337 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{extensions}">
+<div id="premium-section" class="extension-section">
+    <div class="catalog-list-heading d-flex align-items-center gap-2 mb-3">
+        <h3 class="h4 mb-0 catalog-section-heading">
+            <f:translate key="license-extensions.section-title-premium" extensionName="ns_license" />
+            ({f:count(subject: extensions)})
+        </h3>
+        <span class="small text-variant"><f:translate key="license-extensions.section-subtitle-premium" extensionName="ns_license" /></span>
+    </div>
+    <div class="row g-3 license-activation">
+            <f:for each="{extensions}" as="extension">
+                <f:if condition="{extension.details.license_key}">
+                    <f:variable name="extensionStatus" value="premium" />
+                    <f:if condition="{extension.details.is_life_time} == 0 && {extension.details.days} > 0">
+                        <f:variable name="extensionStatus" value="trial" />
+                    </f:if>
+                    <f:if condition="{extension.details.is_life_time}">
+                        <f:then>
+                            <f:variable name="extensionStatusType" value="active" />
+                        </f:then>
+                        <f:else if="0 > {extension.details.days}">
+                            <f:variable name="extensionStatusType" value="expired" />
+                        </f:else>
+                        <f:else>
+                            <f:variable name="extensionStatusType" value="trial" />
+                        </f:else>
+                    </f:if>
+                    <div class="col-md-6 col-xl-4 extension-card-wrapper extension-{extensionStatusType}" data-name="{extension.title}" data-key="{extension.key}" data-status="{extensionStatus}">
+                        <div class="card card-size-small h-100 w-100">
+                    <div class="card-header">
+                        <f:if condition="{extension.key}">
+                            <f:then>
+                                <button type="button"
+                                    class="card-icon catalog-card__media-btn t3js-product-detail-trigger"
+                                    data-extension-key="{extension.key}"
+                                    aria-label="{extension.title}">
+                                    <f:if condition="{extension.icon}">
+                                        <f:then><img src="{extension.icon}" alt="{extension.title}" width="32" height="32" /></f:then>
+                                        <f:else><core:icon identifier="actions-brand-typo3" size="medium" alternativeMarkupIdentifier="inline" /></f:else>
+                                    </f:if>
+                                </button>
+                            </f:then>
+                            <f:else>
+                                <div class="card-icon">
+                                    <f:if condition="{extension.icon}">
+                                        <f:then><img src="{extension.icon}" alt="{extension.title}" width="32" height="32" /></f:then>
+                                        <f:else><core:icon identifier="actions-brand-typo3" size="medium" alternativeMarkupIdentifier="inline" /></f:else>
+                                    </f:if>
+                                </div>
+                            </f:else>
+                        </f:if>
+                        <div class="card-header-body">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <f:if condition="{extension.key}">
+                                    <f:then>
+                                        <h2 class="card-title text-truncate mb-0">
+                                            <button type="button"
+                                                class="catalog-card__title-btn t3js-product-detail-trigger text-truncate"
+                                                data-extension-key="{extension.key}">
+                                                {extension.title}
+                                            </button>
+                                        </h2>
+                                    </f:then>
+                                    <f:else>
+                                        <h2 class="card-title text-truncate mb-0">{extension.title}</h2>
+                                    </f:else>
+                                </f:if>
+                                <f:if condition="{extension.key} == 'ns_t3af'">
+                                    <f:then>
+                                        <f:if condition="{extension.oss} || {extension.trial}">
+                                            <f:then>
+                                                <span class="badge badge-success flex-shrink-0"><f:translate key="license-activation.badge.free" extensionName="ns_license" /></span>
+                                            </f:then>
+                                            <f:else if="!{extension.oss}">
+                                                <span class="badge badge-success flex-shrink-0"><f:translate key="license-activation.badge.commercial" extensionName="ns_license" /></span>
+                                            </f:else>
+                                            <f:else>
+                                                <span class="badge badge-danger flex-shrink-0"><f:translate key="license-activation.badge.invalid" extensionName="ns_license" /></span>
+                                            </f:else>
+                                        </f:if>
+                                    </f:then>
+                                    <f:else>
+                                        <f:if condition="{extension.details.is_life_time}">
+                                            <f:then>
+                                                <span class="badge badge-success flex-shrink-0"><f:translate key="license-activation.badge.licensed" extensionName="ns_license" /></span>
+                                            </f:then>
+                                            <f:else if="{extension.details.days} <= 0">
+                                                <span class="badge badge-danger flex-shrink-0"><f:translate key="license-activation.expiration_date.expired" extensionName="ns_license" /></span>
+                                            </f:else>
+                                            <f:else if="{extension.details.days} > 0 && !{extension.trial}">
+                                                <span class="badge badge-success flex-shrink-0"><f:translate key="license-activation.badge.licensed" extensionName="ns_license" /></span>
+                                            </f:else>
+                                            <f:else>
+                                                <span class="badge badge-primary flex-shrink-0"><f:translate key="license-activation.badge.trial" extensionName="ns_license" /></span>
+                                            </f:else>
+                                        </f:if>
+                                    </f:else>
+                                </f:if>
+                            </div>
+                            <span class="card-subtitle">{extension.key}<f:if condition="{extension.version}"> · v{extension.version}</f:if></span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <f:if condition="{extension.description}">
+                            <p class="card-text">{extension.description}</p>
+                        </f:if>
+
+                        <div class="license-key-box mb-3">
+                            <div class="license-key-box__header">
+                                <span class="small text-variant"><f:translate key="license-activation.license" extensionName="ns_license" /></span>
+                                <button type="button" class="btn btn-link t3js-copy-license-key" data-license-key="{extension.details.license_key}" title="{f:translate(key: 'license-activation.license', extensionName: 'ns_license')}">
+                                    <core:icon identifier="actions-clipboard" size="small" />
+                                </button>
+                            </div>
+                            <code class="license-key-box__code">{f:if(condition: extension.details.license_key, then: '{extension.details.license_key}', else: '-')}</code>
+                        </div>
+
+                        <f:if condition="!{extension.packagePath} && {composer}">
+                            <div class="callout callout-info mb-3">
+                                <div class="callout-content">
+                                    <div class="callout-title"><f:translate key="license-activation.activated_composer_steps_title" extensionName="ns_license" /></div>
+                                    <div class="callout-body">
+                                        <p class="mb-0 small">
+                                            <f:format.raw>
+                                                <f:if condition="{extension.key} == 'ns_t3ac' || {extension.key} == 'ns_t3as'">
+                                                    <f:then>
+                                                        <f:translate key="license-activation.activated_composer_stepcs" extensionName="ns_license" arguments="{0: extension.composerPackage}"/>
+                                                    </f:then>
+                                                    <f:else>
+                                                        <f:if condition="{extension.key} == 'ns_t3ai' || {extension.key} == 'ns_t3aa'">
+                                                            <f:then>
+                                                                <f:translate key="license-activation.activated_composer_stepaf" extensionName="ns_license" arguments="{0: extension.composerPackage}"/>
+                                                            </f:then>
+                                                            <f:else>
+                                                                <f:translate key="license-activation.activated_composer_step1" extensionName="ns_license" arguments="{0: extension.composerPackage}"/>
+                                                            </f:else>
+                                                        </f:if>
+                                                    </f:else>
+                                                </f:if>
+                                                <f:translate key="license-activation.activated_composer_step2" extensionName="ns_license"/>
+                                                {extension.details.username} {extension.details.license_key}
+                                                <f:translate key="license-activation.activated_composer_step3" extensionName="ns_license" arguments="{0: extension.composerPackage}" />
+                                            </f:format.raw>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </f:if>
+
+                        <f:if condition="{extension.details.domains} || {extension.details.local_domains} || {extension.details.staging_domains}">
+                            <button type="button" class="btn btn-default w-100 mb-3 domains-button t3js-domains-modal-trigger d-flex align-items-center justify-content-between gap-2"
+                                data-bs-toggle="modal"
+                                data-ext-key="{extension.key}"
+                                data-license-key="{extension.details.license_key}"
+                                data-ext-name="{extension.title}"
+                                data-bs-target="#domains-modal"
+                                data-domains-count="{extension.domains}"
+                                data-href="{f:uri.action(action: 'fetchExtensionLogs', arguments: {extension:extension.details.license_key})}"
+                                data-domains-production="{extension.details.domains}"
+                                data-domains-staging="{extension.details.staging_domains}"
+                                data-domains-local="{extension.details.local_domains}">
+                                <span class="d-inline-flex align-items-center gap-2 text-start">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#30ab5d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                                    <span>
+                                        <span class="d-block">{extension.domains} <f:translate key="license-domains-active"/></span>
+                                        <span class="small text-variant"><f:translate key="license-click-to-manage-domains" /></span>
+                                    </span>
+                                </span>
+                                <f:if condition="{t3version} == 14">
+                                    <f:then>
+                                        <core:icon identifier="actions-chevron-end" size="small" />
+                                    </f:then>
+                                    <f:else>
+                                        <core:icon identifier="actions-chevron-right" size="small" />
+                                    </f:else>
+                                </f:if>
+                            </button>
+                        </f:if>
+
+                        <f:if condition="{extension.details.isUpdateAvail} && ({extension.details.days} > 0 || {extension.details.is_life_time})">
+                            <div class="callout callout-notice mb-3">
+                                <div class="callout-content">
+                                    <div class="callout-body">
+                                        <p class="mb-0"><f:translate key="license-new-update-version-available" arguments="{0: extension.details.lts_version}" extensionName="ns_license" /></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </f:if>
+
+                        <f:if condition="!{extension.details.is_life_time}">
+                            <f:if condition="{extension.details.days} <= 0">
+                                <f:then>
+                                    <div class="callout callout-danger mb-0">
+                                        <div class="callout-content">
+                                            <div class="callout-body">
+                                                <p class="mb-0"><f:translate key="license-expired" extensionName="ns_license" /></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </f:then>
+                                <f:else>
+                                    <div class="callout callout-success mb-0">
+                                        <div class="callout-content">
+                                            <div class="callout-body">
+                                                <p class="mb-0"><f:translate key="license-expire-days" arguments="{0: extension.details.days}" extensionName="ns_license" /></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </f:else>
+                            </f:if>
+                        </f:if>
+                    </div>
+                    <div class="card-footer">
+                        <div class="meta-info mb-2">
+                            <f:if condition="{extension.details.rating}">
+                                <div class="meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                                    <span>{extension.details.rating}/5</span>
+                                </div>
+                            </f:if>
+                            <f:if condition="{extension.details.downloads}">
+                                <div class="meta-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+                                    <span>{extension.details.downloads}</span>
+                                </div>
+                            </f:if>
+                            <f:if condition="{extension.details.documentation_link}">
+                                <div class="meta-item">
+                                    <a href="{extension.details.documentation_link}" target="_blank" rel="noopener noreferrer">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+                                        <span><f:translate key="license-documentation" /></span>
+                                    </a>
+                                </div>
+                            </f:if>
+                        </div>
+                        <div class="actions-wrapper d-flex flex-wrap gap-2">
+                            <f:if condition="{extension.details.isRepareRequired} && {extension.details.days} > 0 && {extension.packagePath}">
+                                <f:then>
+                                    <f:link.action action="reactivation" class="btn btn-warning license-reactivation-latest" arguments="{extension: extension.key}">
+                                        <core:icon identifier="actions-refresh" size="small" />
+                                        <f:translate key="license-reactivation.action" />
+                                    </f:link.action>
+                                </f:then>
+                                <f:else if="{extension.details.isRepareRequired} && {extension.details.is_life_time}">
+                                    <f:link.action action="reactivation" class="btn btn-warning license-reactivation-latest" arguments="{extension: extension.key}">
+                                        <core:icon identifier="actions-refresh" size="small" />
+                                        <f:translate key="license-reactivation.action" />
+                                    </f:link.action>
+                                </f:else>
+                                <f:else>
+                                    <f:if condition="!{extension.details.isUpdateAvail}">
+                                        <span class="btn btn-warning disabled btn-uptodate">
+                                            <core:icon identifier="actions-check" size="small" />
+                                            <f:translate key="license-reactivation.action" />
+                                        </span>
+                                    </f:if>
+                                </f:else>
+                            </f:if>
+                            <f:if condition="!{composer}">
+                                <f:if condition="{extension.details.isUpdateAvail} && ({extension.details.days} > 0 || {extension.details.is_life_time})">
+                                    <f:link.action action="update" class="btn btn-default license-activation-latest"
+                                        data-title="{f:translate(key: 'license-activation.update_extension', extensionName: 'ns_license')}"
+                                        data-content="{f:translate(key: 'license-activation.update_extension_msg', extensionName: 'ns_license')}"
+                                        data-confirm-text="{f:translate(key: 'license-activation.update_extension_btn_update', extensionName: 'ns_license')}"
+                                        arguments="{extension: {extension_key: extension.key, license_key: extension.details.license_key}}">
+                                        <core:icon identifier="actions-synchronize" size="small" />
+                                        <f:translate key="license-activation.updateTo" /> {extension.details.lts_version}
+                                    </f:link.action>
+                                </f:if>
+                            </f:if>
+                            <f:if condition="!{extension.details.is_life_time}">
+                                <f:if condition="{extension.trial}">
+                                    <f:then>
+                                        <f:if condition="!{extension.details.trial_extended} && {extension.details.days} <= 0">
+                                            <f:then>
+                                                <button type="button"
+                                                    class="btn btn-info js-trial-extend-trigger"
+                                                    data-title="{f:translate(key: 'license.trial.extend')}"
+                                                    data-content="{f:translate(key: 'license.trial.confirm_message', arguments: {0: extension.key})}"
+                                                    data-severity="info"
+                                                    data-href="{f:uri.action(action: 'extendTrial', arguments: {extension:extension.key})}"
+                                                    data-ext-key="{extension.key}">
+                                                    <core:icon identifier="actions-refresh" size="small" />
+                                                    <f:translate key="license.trial.extend" />
+                                                </button>
+                                            </f:then>
+                                            <f:else>
+                                                <button type="button"
+                                                    class="btn btn-info t3js-get-license-trigger"
+                                                    data-extension-key="{extension.key}"
+                                                    data-gl-mode="buy">
+                                                    <core:icon identifier="actions-link" size="small" />
+                                                    <f:translate key="license.buy" />
+                                                </button>
+                                            </f:else>
+                                        </f:if>
+                                    </f:then>
+                                    <f:else>
+                                        <f:if condition="{extension.details.days} <= 60">
+                                            <button type="button"
+                                                class="btn btn-success js-license-renew-trigger"
+                                                data-days="{extension.details.days}"
+                                                data-expiration-date="{extension.details.expiration_date}">
+                                                <core:icon identifier="actions-link" size="small" />
+                                                <f:translate key="license.renew" />
+                                            </button>
+                                        </f:if>
+                                    </f:else>
+                                </f:if>
+                            </f:if>
+                            <f:link.action action="deactivation" class="btn btn-danger license-deactivation-latest"
+                                data-title="{f:translate(key: 'license-deactivation.confirmation', extensionName: 'ns_license')}"
+                                data-content="{f:translate(key: 'license-deactivation.confirmation.message', extensionName: 'ns_license')}"
+                                data-confirm-text="{f:translate(key: 'license-deactivation.button', extensionName: 'ns_license')}"
+                                arguments="{extension: {extension_key: extension.key, license_key: extension.details.license_key}}">
+                                <core:icon identifier="actions-delete" size="small" />
+                                <f:translate key="license-deactivation.action" />
+                            </f:link.action>
+                            <f:if condition="{extension.key}">
+                                <button type="button" class="btn btn-default t3js-product-detail-trigger"
+                                    data-extension-key="{extension.key}">
+                                    <core:icon identifier="actions-document-view" size="small" />
+                                    <span><f:translate key="license-catalog.detail" extensionName="ns_license" /></span>
+                                </button>
+                            </f:if>
+                        </div>
+                    </div>
+                        </div>
+                    </div>
+                </f:if>
+            </f:for>
+    </div>
+</div>
+</f:if>
+</html>

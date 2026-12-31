@@ -1,0 +1,23 @@
+# Includes Basic Configuration of website
+@import 'EXT:ns_theme_t3bio/Configuration/TypoScript/Configuration/*.typoscript'
+
+# Includes EXT:Form Configuration
+@import 'EXT:ns_theme_t3bio/Configuration/TypoScript/Extensions/Form/*.typoscript'
+
+# Includes EXT:Fluid Configuration
+@import 'EXT:ns_theme_t3bio/Configuration/TypoScript/Extensions/Fluid/*.typoscript'
+
+# Includes EXT:Fluid Configuration
+@import 'EXT:ns_theme_t3bio/Configuration/TypoScript/Extensions/News/*.typoscript'
+
+# Includes Page Configuration
+@import 'EXT:ns_theme_t3bio/Configuration/TypoScript/Page/*.typoscript'
+
+# Includes EXT:Container Configuration
+@import 'EXT:ns_theme_t3bio/Configuration/TypoScript/Extensions/Container/*.typoscript'
+
+# Includes EXT:Ke_search Configuration
+@import 'EXT:ns_theme_t3bio/Configuration/TypoScript/Extensions/ke_search/*.typoscript'
+
+# Includes EXT:ns_news_comments Configuration
+@import 'EXT:ns_theme_t3bio/Configuration/TypoScript/Extensions/ns_news_comments/*.typoscript'
